@@ -1,0 +1,47 @@
+{
+  "schema_version": "bay_gt_v2",
+  "video_file": "WhatsApp Video 2026-11-25 at 8.38.22 PM.mp4",
+  "frame_index": 0,
+  "frame_width": 546,
+  "frame_height": 360,
+  "annotation_method": "Exact pixel cross-section peak measurement + clean outside-margin 20px grid on Frame 0 (546x360)",
+  "notes": "Re-verified all 4 corners directly against exact painted white line peaks without text-baseline offset. 7 bays clearly visible (R1-6, R1-8, R1-9, R2-2, R2-3, R2-4, R2-5); 25 bays partially/heavily occluded by parked vehicles.",
+  "bays": [
+    {"gt_id": "R1-6", "row": "R1", "visibility": "CLEARLY_VISIBLE", "clipped": false, "polygon_px": [[272, 49], [332, 47], [374, 95], [312, 96]]},
+    {"gt_id": "R1-8", "row": "R1", "visibility": "CLEARLY_VISIBLE", "clipped": false, "polygon_px": [[391, 46], [450, 44], [492, 93], [433, 94]]},
+    {"gt_id": "R1-9", "row": "R1", "visibility": "CLEARLY_VISIBLE", "clipped": true,  "polygon_px": [[450, 44], [509, 43], [545, 92], [492, 93]]},
+
+    {"gt_id": "R1-1", "row": "R1", "visibility": "PARTIALLY_OCCLUDED", "clipped": true,  "polygon_px": [[0, 52], [36, 51], [83, 98], [22, 99]]},
+    {"gt_id": "R1-2", "row": "R1", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[36, 51], [96, 50], [146, 98], [83, 98]]},
+    {"gt_id": "R1-3", "row": "R1", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[96, 50], [156, 50], [208, 97], [146, 98]]},
+    {"gt_id": "R1-4", "row": "R1", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[156, 50], [215, 49], [271, 97], [208, 97]]},
+    {"gt_id": "R1-5", "row": "R1", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[215, 49], [272, 49], [312, 96], [271, 97]]},
+    {"gt_id": "R1-7", "row": "R1", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[332, 47], [391, 46], [433, 94], [374, 95]]},
+
+    {"gt_id": "R2-2", "row": "R2", "visibility": "CLEARLY_VISIBLE", "clipped": false, "polygon_px": [[22, 99], [83, 98], [127, 147], [59, 148]]},
+    {"gt_id": "R2-3", "row": "R2", "visibility": "CLEARLY_VISIBLE", "clipped": false, "polygon_px": [[83, 98], [146, 98], [193, 145], [127, 147]]},
+    {"gt_id": "R2-4", "row": "R2", "visibility": "CLEARLY_VISIBLE", "clipped": false, "polygon_px": [[146, 98], [208, 97], [258, 144], [193, 145]]},
+    {"gt_id": "R2-5", "row": "R2", "visibility": "CLEARLY_VISIBLE", "clipped": false, "polygon_px": [[208, 97], [271, 97], [326, 142], [258, 144]]},
+
+    {"gt_id": "R2-6", "row": "R2", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[271, 97], [333, 96], [389, 140], [326, 142]]},
+    {"gt_id": "R2-7", "row": "R2", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[333, 96], [394, 95], [450, 138], [389, 140]]},
+    {"gt_id": "R2-8", "row": "R2", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[394, 95], [456, 94], [511, 136], [450, 138]]},
+    {"gt_id": "R2-9", "row": "R2", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[456, 94], [516, 93], [545, 132], [511, 136]]},
+
+    {"gt_id": "R3-1", "row": "R3", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[58, 200], [128, 198], [86, 260], [14, 262]]},
+    {"gt_id": "R3-2", "row": "R3", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[128, 198], [198, 195], [158, 257], [86, 260]]},
+    {"gt_id": "R3-3", "row": "R3", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[198, 195], [269, 193], [231, 254], [158, 257]]},
+    {"gt_id": "R3-4", "row": "R3", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[269, 193], [340, 190], [304, 251], [231, 254]]},
+    {"gt_id": "R3-5", "row": "R3", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[340, 190], [412, 188], [377, 248], [304, 251]]},
+    {"gt_id": "R3-6", "row": "R3", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[412, 188], [484, 185], [450, 245], [377, 248]]},
+    {"gt_id": "R3-7", "row": "R3", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[484, 185], [545, 183], [523, 242], [450, 245]]},
+    {"gt_id": "R3-8", "row": "R3", "visibility": "PARTIALLY_OCCLUDED", "clipped": true,  "polygon_px": [[545, 183], [545, 240], [523, 242], [545, 183]]},
+
+    {"gt_id": "R4-2", "row": "R4", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[86, 260], [158, 257], [102, 345], [15, 347]]},
+    {"gt_id": "R4-3", "row": "R4", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[158, 257], [231, 254], [190, 343], [102, 345]]},
+    {"gt_id": "R4-4", "row": "R4", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[231, 254], [304, 251], [277, 341], [190, 343]]},
+    {"gt_id": "R4-5", "row": "R4", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[304, 251], [377, 248], [364, 339], [277, 341]]},
+    {"gt_id": "R4-6", "row": "R4", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[377, 248], [450, 245], [450, 337], [364, 339]]},
+    {"gt_id": "R4-7", "row": "R4", "visibility": "PARTIALLY_OCCLUDED", "clipped": false, "polygon_px": [[450, 245], [523, 242], [536, 334], [450, 337]]}
+  ]
+}

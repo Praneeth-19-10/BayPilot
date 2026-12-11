@@ -1,0 +1,25 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Outer Bay Canopy Guide -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M31.5,67 L31.5,41 C31.5,34.65 36.65,29.5 43,29.5 L65,29.5 C71.35,29.5 76.5,34.65 76.5,41 L76.5,67"
+        android:strokeWidth="5.4"
+        android:strokeColor="#35C8F4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <!-- Pilot Navigation Chevron -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,37 L67.5,63 L54,56.5 L40.5,63 Z" />
+    <!-- Bay Entry Threshold Signal -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M40,75.5 L68,75.5"
+        android:strokeWidth="5.0"
+        android:strokeColor="#657BFF"
+        android:strokeLineCap="round" />
+</vector>

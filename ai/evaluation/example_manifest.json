@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "_note": "ILLUSTRATIVE EXAMPLE ONLY — not real recorded data. Replace video_filename, video_sha256, polygons and frame_annotations with values from your actual recording session.",
+  "video_filename": "EXAMPLE_garage_level_b1_20261125.mp4",
+  "video_sha256": null,
+  "evaluation_camera_id": "EVAL-CAM-B1-EXAMPLE",
+  "frame_width": 1280,
+  "frame_height": 720,
+  "fps": 25.0,
+  "is_synthetic": false,
+  "annotated_slots": ["B1-A01", "B1-A02"],
+  "polygons": [
+    {
+      "slot_code": "B1-A01",
+      "source": "MANUAL",
+      "calibrated_for": "EXAMPLE_garage_level_b1_20261125.mp4",
+      "points": [[0.10, 0.20], [0.28, 0.20], [0.28, 0.72], [0.10, 0.72]]
+    },
+    {
+      "slot_code": "B1-A02",
+      "source": "MANUAL",
+      "calibrated_for": "EXAMPLE_garage_level_b1_20261125.mp4",
+      "points": [[0.31, 0.20], [0.49, 0.20], [0.49, 0.72], [0.31, 0.72]]
+    }
+  ],
+  "frame_annotations": [
+    {
+      "frame_index": 0,
+      "timestamp_seconds": 0.0,
+      "boxes_annotated": true,
+      "bay_states": {"B1-A01": "AVAILABLE", "B1-A02": "AVAILABLE"},
+      "vehicle_boxes": {},
+      "occluded_slots": [],
+      "notes": "Start of recording — both bays empty."
+    },
+    {
+      "frame_index": 75,
+      "timestamp_seconds": 3.0,
+      "boxes_annotated": true,
+      "bay_states": {"B1-A01": "OCCUPIED", "B1-A02": "AVAILABLE"},
+      "vehicle_boxes": {
+        "B1-A01": [
+          {"x1": 128, "y1": 144, "x2": 358, "y2": 518, "vehicle_class": "car", "annotator_confidence": 0.98}
+        ]
+      },
+      "occluded_slots": [],
+      "notes": "Car has fully entered bay B1-A01."
+    },
+    {
+      "frame_index": 500,
+      "timestamp_seconds": 20.0,
+      "boxes_annotated": true,
+      "bay_states": {"B1-A01": "AVAILABLE", "B1-A02": "AVAILABLE"},
+      "vehicle_boxes": {},
+      "occluded_slots": [],
+      "notes": "Car has fully exited bay B1-A01."
+    }
+  ],
+  "transitions": [
+    {
+      "slot_code": "B1-A01",
+      "transition_type": "ENTRY",
+      "frame_index": 62,
+      "timestamp_seconds": 2.48,
+      "from_state": "AVAILABLE",
+      "to_state": "OCCUPIED",
+      "notes": "Car nose enters bay polygon at frame 62."
+    },
+    {
+      "slot_code": "B1-A01",
+      "transition_type": "EXIT",
+      "frame_index": 487,
+      "timestamp_seconds": 19.48,
+      "from_state": "OCCUPIED",
+      "to_state": "AVAILABLE",
+      "notes": "Car tail clears bay polygon at frame 487."
+    }
+  ],
+  "uncertain_intervals": [
+    {
+      "slot_code": "B1-A01",
+      "start_frame": 60,
+      "end_frame": 74,
+      "reason": "Vehicle partially overlapping bay boundary during entry manoeuvre."
+    }
+  ],
+  "notes": "This is an illustrative example manifest. All values are fabricated and must not be used as real evaluation data."
+}

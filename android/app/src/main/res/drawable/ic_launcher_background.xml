@@ -1,0 +1,37 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Deep Dark Automotive Background -->
+    <path android:pathData="M0,0h108v108h-108z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="108"
+                android:endY="108"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item
+                    android:color="#080B12"
+                    android:offset="0.0" />
+                <item
+                    android:color="#111C33"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Subtle Mobility Telemetry Grid -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M27,0L27,108 M54,0L54,108 M81,0L81,108 M0,27L108,27 M0,54L108,54 M0,81L108,81"
+        android:strokeWidth="0.7"
+        android:strokeColor="#162742" />
+    <!-- Subtle Inner Safe-Zone Frame -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,14 A40,40 0 1,0 54,94 A40,40 0 1,0 54,14"
+        android:strokeWidth="0.9"
+        android:strokeColor="#1E3A5F" />
+</vector>

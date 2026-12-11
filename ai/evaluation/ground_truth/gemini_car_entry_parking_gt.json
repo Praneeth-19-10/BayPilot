@@ -1,0 +1,132 @@
+{
+  "schema_version": "tracking_eval_gt_v1",
+  "video_file": "gemini_car_entry_parking.mp4",
+  "domain_category": "GENERATIVE_VIDEO",
+  "frame_width": 1280,
+  "frame_height": 720,
+  "fps": 24.0,
+  "total_frames": 240,
+  "gt_unique_vehicles": 1,
+  "static_occupied_bays": [],
+  "notes": "Independently calibrated from visual normalized grids (gemini_bays_f0_v2.png & gemini_gt_grid.png). Silver sedan (GT-1) enters aisle at f=48 (2.00s), drives past F-15..F-18, turns and stops inside F-12 by ~9.0-9.96s.",
+  "bays": [
+    {"slot_code": "DRAFT-F15", "polygon_norm": [[0.0652, 0.3330], [0.1360, 0.3935], [0.3644, 0.2385], [0.2873, 0.1920]]},
+    {"slot_code": "DRAFT-F16", "polygon_norm": [[0.1360, 0.3935], [0.2070, 0.4565], [0.4535, 0.2980], [0.3644, 0.2385]]},
+    {"slot_code": "DRAFT-F17", "polygon_norm": [[0.2070, 0.4565], [0.2740, 0.5160], [0.5499, 0.3645], [0.4535, 0.2980]]},
+    {"slot_code": "DRAFT-F18", "polygon_norm": [[0.2740, 0.5160], [0.3700, 0.5990], [0.6502, 0.4325], [0.5499, 0.3645]]},
+    {"slot_code": "DRAFT-F12", "polygon_norm": [[0.3700, 0.5990], [0.4910, 0.7035], [0.7610, 0.5065], [0.6502, 0.4325]]},
+    {"slot_code": "DRAFT-F13", "polygon_norm": [[0.4910, 0.7035], [0.6400, 0.8365], [0.8735, 0.5795], [0.7610, 0.5065]]},
+    {"slot_code": "DRAFT-B18", "polygon_norm": [[0.2873, 0.1920], [0.3644, 0.2385], [0.4734, 0.1110], [0.3880, 0.0645]]},
+    {"slot_code": "DRAFT-B17", "polygon_norm": [[0.3644, 0.2385], [0.4535, 0.2980], [0.5580, 0.1575], [0.4734, 0.1110]]},
+    {"slot_code": "DRAFT-B14", "polygon_norm": [[0.4535, 0.2980], [0.5499, 0.3645], [0.6489, 0.2065], [0.5580, 0.1575]]},
+    {"slot_code": "DRAFT-B15", "polygon_norm": [[0.5499, 0.3645], [0.6502, 0.4325], [0.7466, 0.2585], [0.6489, 0.2065]]},
+    {"slot_code": "DRAFT-B16", "polygon_norm": [[0.6502, 0.4325], [0.7610, 0.5065], [0.8540, 0.3155], [0.7466, 0.2585]]},
+    {"slot_code": "DRAFT-B13", "polygon_norm": [[0.7610, 0.5065], [0.8735, 0.5795], [0.9803, 0.3820], [0.8540, 0.3155]]}
+  ],
+  "expected_transitions": [
+    {"draft_space_id": "DRAFT-F12", "timestamp_seconds": 9.0, "previous_state": "AVAILABLE", "new_state": "OCCUPIED"}
+  ],
+  "frames": [
+    {
+      "frame_index": 24,
+      "timestamp_seconds": 1.0,
+      "boxes_annotated": true,
+      "vehicles": [],
+      "bay_states": {
+        "DRAFT-F15": "AVAILABLE", "DRAFT-F16": "AVAILABLE", "DRAFT-F17": "AVAILABLE",
+        "DRAFT-F18": "AVAILABLE", "DRAFT-F12": "AVAILABLE", "DRAFT-F13": "AVAILABLE",
+        "DRAFT-B18": "AVAILABLE", "DRAFT-B17": "AVAILABLE", "DRAFT-B14": "AVAILABLE",
+        "DRAFT-B15": "AVAILABLE", "DRAFT-B16": "AVAILABLE", "DRAFT-B13": "AVAILABLE"
+      }
+    },
+    {
+      "frame_index": 48,
+      "timestamp_seconds": 2.0,
+      "boxes_annotated": true,
+      "vehicles": [
+        {"gt_track_id": "GT-1", "vehicle_class": "car", "box_px": [0, 281, 64, 403], "expected_bay_id": null, "expected_motion": "MOVING"}
+      ],
+      "bay_states": {
+        "DRAFT-F15": "AVAILABLE", "DRAFT-F16": "AVAILABLE", "DRAFT-F17": "AVAILABLE",
+        "DRAFT-F18": "AVAILABLE", "DRAFT-F12": "AVAILABLE", "DRAFT-F13": "AVAILABLE"
+      }
+    },
+    {
+      "frame_index": 72,
+      "timestamp_seconds": 3.0,
+      "boxes_annotated": true,
+      "vehicles": [
+        {"gt_track_id": "GT-1", "vehicle_class": "car", "box_px": [26, 259, 243, 490], "expected_bay_id": null, "expected_motion": "MOVING"}
+      ],
+      "bay_states": {
+        "DRAFT-F15": "AVAILABLE", "DRAFT-F16": "AVAILABLE", "DRAFT-F17": "AVAILABLE",
+        "DRAFT-F18": "AVAILABLE", "DRAFT-F12": "AVAILABLE", "DRAFT-F13": "AVAILABLE"
+      }
+    },
+    {
+      "frame_index": 96,
+      "timestamp_seconds": 4.0,
+      "boxes_annotated": true,
+      "vehicles": [
+        {"gt_track_id": "GT-1", "vehicle_class": "car", "box_px": [51, 295, 448, 533], "expected_bay_id": null, "expected_motion": "MOVING"}
+      ],
+      "bay_states": {
+        "DRAFT-F15": "AVAILABLE", "DRAFT-F16": "AVAILABLE", "DRAFT-F17": "AVAILABLE",
+        "DRAFT-F18": "AVAILABLE", "DRAFT-F12": "AVAILABLE", "DRAFT-F13": "AVAILABLE"
+      }
+    },
+    {
+      "frame_index": 120,
+      "timestamp_seconds": 5.0,
+      "boxes_annotated": true,
+      "vehicles": [
+        {"gt_track_id": "GT-1", "vehicle_class": "car", "box_px": [141, 310, 589, 533], "expected_bay_id": null, "expected_motion": "MOVING"}
+      ],
+      "bay_states": {
+        "DRAFT-F15": "AVAILABLE", "DRAFT-F16": "AVAILABLE", "DRAFT-F17": "AVAILABLE",
+        "DRAFT-F18": "AVAILABLE", "DRAFT-F12": "AVAILABLE", "DRAFT-F13": "AVAILABLE"
+      }
+    },
+    {
+      "frame_index": 168,
+      "timestamp_seconds": 7.0,
+      "boxes_annotated": true,
+      "must_be_associated": false,
+      "vehicles": [
+        {"gt_track_id": "GT-1", "vehicle_class": "car", "box_px": [320, 266, 781, 482], "expected_bay_id": "DRAFT-F12", "expected_motion": "MOVING"}
+      ],
+      "bay_states": {
+        "DRAFT-F15": "AVAILABLE", "DRAFT-F16": "AVAILABLE", "DRAFT-F17": "AVAILABLE",
+        "DRAFT-F18": "AVAILABLE", "DRAFT-F13": "AVAILABLE"
+      }
+    },
+    {
+      "frame_index": 216,
+      "timestamp_seconds": 9.0,
+      "boxes_annotated": true,
+      "vehicles": [
+        {"gt_track_id": "GT-1", "vehicle_class": "car", "box_px": [474, 223, 858, 425], "expected_bay_id": "DRAFT-F12", "expected_motion": "STATIONARY"}
+      ],
+      "bay_states": {
+        "DRAFT-F15": "AVAILABLE", "DRAFT-F16": "AVAILABLE", "DRAFT-F17": "AVAILABLE",
+        "DRAFT-F18": "AVAILABLE", "DRAFT-F12": "OCCUPIED", "DRAFT-F13": "AVAILABLE",
+        "DRAFT-B18": "AVAILABLE", "DRAFT-B17": "AVAILABLE", "DRAFT-B14": "AVAILABLE",
+        "DRAFT-B15": "AVAILABLE", "DRAFT-B16": "AVAILABLE", "DRAFT-B13": "AVAILABLE"
+      }
+    },
+    {
+      "frame_index": 236,
+      "timestamp_seconds": 9.8333,
+      "boxes_annotated": true,
+      "vehicles": [
+        {"gt_track_id": "GT-1", "vehicle_class": "car", "box_px": [499, 216, 870, 418], "expected_bay_id": "DRAFT-F12", "expected_motion": "STATIONARY"}
+      ],
+      "bay_states": {
+        "DRAFT-F15": "AVAILABLE", "DRAFT-F16": "AVAILABLE", "DRAFT-F17": "AVAILABLE",
+        "DRAFT-F18": "AVAILABLE", "DRAFT-F12": "OCCUPIED", "DRAFT-F13": "AVAILABLE",
+        "DRAFT-B18": "AVAILABLE", "DRAFT-B17": "AVAILABLE", "DRAFT-B14": "AVAILABLE",
+        "DRAFT-B15": "AVAILABLE", "DRAFT-B16": "AVAILABLE", "DRAFT-B13": "AVAILABLE"
+      }
+    }
+  ]
+}

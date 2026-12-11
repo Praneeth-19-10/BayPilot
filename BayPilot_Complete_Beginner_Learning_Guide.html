@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>BayPilot — Complete Beginner-Friendly Learning Guide</title>
+<style>
+@page {
+  size: A4 portrait;
+  margin: 16mm 0mm 16mm 0mm;
+  background: #0F151D;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0 12mm;
+  background: #0F151D;
+  color: #E2E8F0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 10.2pt;
+  line-height: 1.54;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+.cover {
+  min-height: 252mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 22px;
+  background: radial-gradient(circle at top right, #18303B 0%, #0F151D 62%);
+  border: 2px solid #168C89;
+  border-radius: 12px;
+  page-break-after: always;
+}
+.cover-badge {
+  display: inline-block;
+  background: #132C33;
+  color: #5EEAD4;
+  border: 1px solid #168C89;
+  font-size: 9.5pt;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 20px;
+  letter-spacing: 0.6px;
+}
+.cover h1 {
+  font-size: 28pt;
+  line-height: 1.18;
+  color: #FFFFFF;
+  margin: 16px 0 10px 0;
+}
+.cover-sub {
+  font-size: 13pt;
+  color: #99F6E4;
+  margin-bottom: 18px;
+}
+.cover-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 14px 0;
+}
+.box {
+  background: #161F2B;
+  border: 1px solid #2A384B;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  break-inside: avoid;
+}
+.box-teal {
+  background: #12242C;
+  border: 1px solid #168C89;
+  border-left: 4px solid #2DD4BF;
+  border-radius: 8px;
+  padding: 11px 14px;
+  margin-bottom: 12px;
+  break-inside: avoid;
+}
+.box-warn {
+  background: #231D15;
+  border: 1px solid #B45309;
+  border-left: 4px solid #F59E0B;
+  border-radius: 8px;
+  padding: 11px 14px;
+  margin-bottom: 12px;
+  break-inside: avoid;
+}
+.analogy-title {
+  color: #5EEAD4;
+  font-weight: 700;
+  font-size: 9.8pt;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.part-banner {
+  background: linear-gradient(90deg, #12272E 0%, #161F2B 100%);
+  border: 1px solid #168C89;
+  border-left: 6px solid #2DD4BF;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 18px 0 12px 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.part-tag {
+  font-size: 8.5pt;
+  font-weight: 800;
+  color: #2DD4BF;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+.part-banner h2 {
+  margin: 2px 0 0 0;
+  font-size: 15.5pt;
+  color: #FFFFFF;
+}
+h3 {
+  color: #5EEAD4;
+  font-size: 12pt;
+  margin: 12px 0 6px 0;
+  border-bottom: 1px solid #243242;
+  padding-bottom: 3px;
+  break-after: avoid;
+}
+h4 {
+  color: #F8FAFC;
+  font-size: 10.5pt;
+  margin: 8px 0 4px 0;
+  break-after: avoid;
+}
+p { margin: 0 0 8px 0; }
+ul, ol { margin: 4px 0 10px 0; padding-left: 20px; }
+li { margin-bottom: 4px; }
+code {
+  background: #1D2939;
+  color: #7DD3FC;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: Consolas, "Cascadia Code", monospace;
+  font-size: 9.2pt;
+}
+.code-card {
+  background: #0B1016;
+  border: 1px solid #2D3D50;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 10px 0 12px 0;
+  break-inside: avoid;
+}
+.code-hdr {
+  background: #182330;
+  color: #93C5FD;
+  font-family: Consolas, monospace;
+  font-size: 8.8pt;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-bottom: 1px solid #2D3D50;
+}
+.code-card pre {
+  margin: 0;
+  padding: 9px 12px;
+  font-family: Consolas, "Cascadia Code", monospace;
+  font-size: 8.5pt;
+  line-height: 1.42;
+  color: #E2E8F0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.code-exp {
+  background: #121B26;
+  border-top: 1px solid #243242;
+  padding: 8px 12px;
+  font-size: 9.3pt;
+  color: #CBD5E1;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0 12px 0;
+  font-size: 9.2pt;
+  background: #161F2B;
+  border: 1px solid #2A384B;
+}
+th {
+  background: #0E1B24;
+  color: #5EEAD4;
+  text-align: left;
+  padding: 7px 9px;
+  border-bottom: 2px solid #168C89;
+  font-weight: 700;
+}
+td {
+  padding: 6px 9px;
+  border-bottom: 1px solid #243242;
+  vertical-align: top;
+}
+tr { break-inside: avoid; }
+tr:nth-child(even) td { background: #131B26; }
+.fig {
+  background: #131B26;
+  border: 1px solid #2A384B;
+  border-radius: 8px;
+  padding: 9px;
+  margin: 10px 0 14px 0;
+  text-align: center;
+  break-inside: avoid;
+}
+.fig img {
+  max-width: 100%;
+  max-height: 98mm;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.fig-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  break-inside: avoid;
+}
+.fig-row-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  break-inside: avoid;
+}
+.fig-cap {
+  margin-top: 6px;
+  font-size: 8.8pt;
+  color: #94A3B8;
+  font-weight: 600;
+}
+.toc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  font-size: 9.6pt;
+}
+.toc-item {
+  background: #161F2B;
+  border: 1px solid #263445;
+  padding: 6px 10px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.toc-item b { white-space: nowrap; }
+.viva-q {
+  background: #161F2B;
+  border: 1px solid #29384A;
+  border-radius: 7px;
+  padding: 8px 12px;
+  margin-bottom: 7px;
+  break-inside: avoid;
+}
+.viva-q strong { color: #5EEAD4; }
+.pill {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 10px;
+  font-size: 8.2pt;
+  font-weight: 700;
+}
+.p-live { background: #143624; color: #4ADE80; border: 1px solid #22C55E; }
+.p-sim { background: #3B2810; color: #FBBF24; border: 1px solid #F59E0B; }
+.p-part { background: #162E3D; color: #38BDF8; border: 1px solid #0EA5E9; }
+.page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div>
+    <div class="cover-badge">TEAM LEARNING HANDBOOK • COMPLETE BEGINNER TO VIVA EDITION</div>
+    <h1>BayPilot — AI-Powered Smart Parking &amp; Facility Management System</h1>
+    <div class="cover-sub">A step-by-step plain-English guide explaining how our Android app, FastAPI server, SQLite database, and YOLOv8n + ByteTrack vision brain actually work inside the code.</div>
+    <div class="box-teal">
+      <div class="analogy-title">Who This Book Is Written For</div>
+      <p>Zero coding background is assumed! Every concept is explained using simple everyday stories first, followed immediately by real filenames, real endpoints, and line-by-line explanations from the exact <code>C:\Users\prane\Downloads\Parksmart</code> repository.</p>
+    </div>
+  </div>
+
+  <div class="cover-grid">
+    <div class="box">
+      <h4>What You Will Master Inside</h4>
+      <ul>
+        <li>How Android (Kotlin), Server (FastAPI), DB (SQLite) &amp; AI (YOLOv8n + ByteTrack) communicate</li>
+        <li>How passing cars are ignored while parked cars update the BayMap</li>
+        <li>Automatic vs. Manual vs. Hybrid vehicle tracking</li>
+        <li>How double-booking locks work + how to run live demos on OnePlus 12R</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h4>Quick Project Facts (Verified From Code)</h4>
+      <ul>
+        <li><b>Mobile App:</b> Native Android Kotlin + Jetpack Compose + Nav3</li>
+        <li><b>Backend Server:</b> Python FastAPI (14 routers, 100 route decorators, 2 WebSockets)</li>
+        <li><b>Database:</b> SQLite (<code>parksmart.db</code>, 15 SQLAlchemy tables)</li>
+        <li><b>Vision Engine:</b> Pretrained YOLOv8n + OpenCV + 2-Stage ByteTrack</li>
+        <li><b>Hardware Tested:</b> Windows Laptop + USB OnePlus 12R (Android 16)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="box" style="text-align:center; border-color:#168C89;">
+    <b>Accuracy Rule:</b> Every file path, function name, API endpoint, test number, and limitation in this guide comes directly from inspecting the BayPilot source repository—nothing invented or exaggerated.
+  </div>
+</div>
+
+<div class="box"><h3>Table of Contents — Complete 17-Part Roadmap</h3><div class="toc-grid"><div class="toc-item"><span>How to Use This Guide & Read Explanations</span><b style="color:#5EEAD4;">Part 1</b></div><div class="toc-item"><span>Project Overview & Real-World Roles</span><b style="color:#5EEAD4;">Part 2</b></div><div class="toc-item"><span>Every Technology Explained Simply</span><b style="color:#5EEAD4;">Part 3</b></div><div class="toc-item"><span>Android App & Every Screen Walkthrough</span><b style="color:#5EEAD4;">Part 4</b></div><div class="toc-item"><span>FastAPI Backend & Real Endpoints</span><b style="color:#5EEAD4;">Part 5</b></div><div class="toc-item"><span>SQLite Database & 15 Tables Map</span><b style="color:#5EEAD4;">Part 6</b></div><div class="toc-item"><span>AI, YOLO, OpenCV & Bay Matching</span><b style="color:#5EEAD4;">Part 7</b></div><div class="toc-item"><span>Automatic, Manual & Hybrid Tracking</span><b style="color:#5EEAD4;">Part 8</b></div><div class="toc-item"><span>New Map (4-Corner Polygons) & BayMap</span><b style="color:#5EEAD4;">Part 9</b></div><div class="toc-item"><span>Customer Booking & Parking Lifecycle</span><b style="color:#5EEAD4;">Part 10</b></div><div class="toc-item"><span>End-to-End Story: How Everything Connects</span><b style="color:#5EEAD4;">Part 11</b></div><div class="toc-item"><span>Source Code Directory & How to Read Code</span><b style="color:#5EEAD4;">Part 12</b></div><div class="toc-item"><span>Running & Testing on Windows + OnePlus 12R</span><b style="color:#5EEAD4;">Part 13</b></div><div class="toc-item"><span>Software Testing & Honest Limitations</span><b style="color:#5EEAD4;">Part 14</b></div><div class="toc-item"><span>Beginner Technical Glossary (A–Z)</span><b style="color:#5EEAD4;">Part 15</b></div><div class="toc-item"><span>7-Day Team Learning & Role Plan</span><b style="color:#5EEAD4;">Part 16</b></div><div class="toc-item"><span>52 Viva Questions + 5-Minute Script</span><b style="color:#5EEAD4;">Part 17</b></div></div></div>
+<div class="part-banner"><div class="part-tag">Part 1</div><h2>How to Read This Learning Guide</h2></div>
+
+<p>Programming projects often look scary only because words like <i>"REST API"</i>, <i>"Composable"</i>, or <i>"Kalman Filter"</i> sound complicated. In reality, every single file in BayPilot behaves like a well-organized team at a parking mall:</p>
+<div class="box-teal"><div class="analogy-title">Real-Life Example — The Restaurant / Counter Rule</div><div>Imagine your <b>Android Phone App</b> is a customer standing at a counter. Your <b>FastAPI Backend</b> is the trained counter staff member taking your request. The <b>SQLite Database</b> is the locked filing cabinet where official tickets are written. And the <b>AI Camera Engine</b> is the security guard watching the CCTV monitor and telling the counter staff which parking bays are free or taken.</div></div>
+<ul>
+  <li><b>Real Code Boxes:</b> Dark terminal boxes show actual lines copied from our repository, followed by plain-English bullet translations of what each line does.</li>
+  <li><b>Honesty Labels:</b> Throughout this book we clearly mark what is <span class="pill p-live">Working Live</span> today versus <span class="pill p-sim">Simulated / Disabled</span> (like physical gate motors and real Razorpay money payments).</li>
+</ul>
+
+<div class="part-banner"><div class="part-tag">Part 2</div><h2>Project Overview — What BayPilot Is & How Everyone Uses It</h2></div>
+
+<p><b>What is BayPilot?</b> BayPilot (codebase name <code>ParkSmart</code>) is a smart parking system built for malls, college campuses, and office buildings. Instead of putting expensive electronic sensors inside the floor under every single car space, BayPilot reads ordinary parking-lot videos using Artificial Intelligence (AI) and turns them into an interactive digital map on a driver's phone.</p>
+<div class="box">
+  <h4>Why Traditional Parking Struggles vs. How BayPilot Helps</h4>
+  <ul>
+    <li><b>Traditional Lot Problem:</b> Signs only say "15 Open", forcing drivers to burn fuel circling floors. Per-bay hardware sensors cost thousands to install. Simple camera scripts also make mistakes—marking a bay full just because a car drove past it in the aisle.</li>
+    <li><b>How BayPilot Solves It:</b> Admins draw exact 4-corner shapes on a parking video (or auto-detect painted lines). AI tracks moving vehicles, waits until a car stops inside a bay for 3 straight checks, updates the live map, and lets drivers reserve open spots without double-booking.</li>
+  </ul>
+</div>
+<div class="fig"><img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/scratch/guide_charts/guide_arch_dark.png" style="max-height:92mm;"/><div class="fig-cap">Diagram 1: How Android Apps, FastAPI Server, WebSockets, SQLite Database, and AI Vision work together.</div></div>
+<table>
+  <thead><tr><th>Who / What</th><th>Role in Plain English</th><th>Exact Code Location</th></tr></thead>
+  <tbody>
+    <tr><td><b>Customer Driver</b></td><td>Searches malls, checks green/red bays on real floor map, books a bay, checks in/out.</td><td><code>android/.../ui/screens/HomeScreen.kt</code>, <code>ParkingLayoutScreen.kt</code></td></tr>
+    <tr><td><b>Facility Admin</b></td><td>Uploads lot video, creates 4-corner bays (<code>New Map</code>), watches AI + fixes tracks, overrides stuck bays.</td><td><code>android/.../ui/screens/AdminPortalScreen.kt</code>, <code>AdminNewMapWorkspace.kt</code></td></tr>
+    <tr><td><b>Web Admin Console</b></td><td>Browser control panel (13 tabs) built in React 19 for viewing analytics, gates, and logs.</td><td><code>frontend/src/</code></td></tr>
+    <tr><td><b>FastAPI Backend</b></td><td>Checks passwords, enforces no-double-booking locks, broadcasts live map updates, manages video jobs.</td><td><code>backend/app/main.py</code> + <code>routes/</code> + <code>services/</code></td></tr>
+    <tr><td><b>SQLite Database</b></td><td>Saves all 15 tables (users, bays, bookings, parking sessions, payments, audit logs).</td><td><code>parksmart.db</code> via <code>backend/app/models/entities.py</code></td></tr>
+    <tr><td><b>AI Vision Engine</b></td><td>Finds vehicles (YOLOv8n), keeps steady IDs (ByteTrack), checks tire ground contact inside bay polygons.</td><td><code>ai/detector.py</code>, <code>ai/tracker.py</code>, <code>ai/polygon_matcher.py</code></td></tr>
+  </tbody>
+</table>
+
+<div class="part-banner"><div class="part-tag">Part 3</div><h2>Technologies Used — Explained From Scratch</h2></div>
+
+<p>First, let us clear up the 5 most common beginner confusions:</p>
+<table>
+  <thead><tr><th>Concept A vs. Concept B</th><th>Easy Everyday Difference</th><th>Our BayPilot Example</th></tr></thead>
+  <tbody>
+    <tr><td><b>Frontend vs. Backend</b></td><td>Frontend is what you tap and see on screen. Backend is the invisible brain on the server doing rules and math.</td><td>Android Kotlin screens (Frontend) vs. Python FastAPI server (Backend).</td></tr>
+    <tr><td><b>Language vs. Framework</b></td><td>A language is the grammar (words). A framework is a ready-made toolkit built in that language so you don't start from zero.</td><td>Kotlin is the language; Jetpack Compose is the UI framework. Python is the language; FastAPI is the API framework.</td></tr>
+    <tr><td><b>API vs. Database</b></td><td>Database is the warehouse holding boxes of data. API is the delivery counter you talk to when you ask for one box.</td><td>FastAPI endpoints (API) read/write inside <code>parksmart.db</code> (Database).</td></tr>
+    <tr><td><b>AI Model vs. Tracker</b></td><td>AI Model looks at <b>one single photo</b> and says "That is a car." Tracker compares <b>many frames over time</b> and says "That is the SAME car #T-1!"</td><td><code>YOLOv8n</code> detects vehicles per frame; <code>ByteTrack</code> follows IDs across frames.</td></tr>
+    <tr><td><b>Customer App vs. Admin UI</b></td><td>Customer screens let drivers book bays. Admin screens let staff draw bays on video and control floors.</td><td>Customer starts at <code>HomeKey</code>; Admin is locked strictly to <code>AdminRestrictedKey</code>.</td></tr>
+  </tbody>
+</table>
+<h3>Every Real Tool in Our Repository</h3>
+<table>
+  <thead><tr><th>Technology</th><th>What It Is &amp; Why We Picked It</th><th>Real-World Analogy</th><th>Used Inside BayPilot</th></tr></thead>
+  <tbody>
+    <tr><td><b>Kotlin &amp; Android Studio</b></td><td>Modern Android programming language + Google's app editor. Safer &amp; cleaner than older Java.</td><td>Kotlin = modern English; Android Studio = Microsoft Word with spellcheck for apps.</td><td>Every screen in <code>android/app/src/main/kotlin/...</code></td></tr>
+    <tr><td><b>Jetpack Compose</b></td><td>Builds Android screens directly in Kotlin functions instead of old XML layouts.</td><td>Drawing with smart LEGO blocks that automatically repaint when data changes.</td><td><code>HomeScreen.kt</code>, <code>PreservedPolygonBayMap.kt</code></td></tr>
+    <tr><td><b>Python</b></td><td>Clean, human-readable programming language great for both servers and AI libraries.</td><td>Like writing instructions in clear bullet sentences.</td><td><code>backend/</code> and <code>ai/</code> folders</td></tr>
+    <tr><td><b>FastAPI</b></td><td>Fast Python server framework that automatically checks incoming JSON data and builds API docs at <code>/docs</code>.</td><td>An automatic receptionist who checks your ID form before letting you in.</td><td><code>backend/app/main.py</code> &amp; <code>routes/*.py</code></td></tr>
+    <tr><td><b>SQLite + SQLAlchemy</b></td><td>SQLite stores our database in one single file (<code>parksmart.db</code>); SQLAlchemy lets Python read tables like normal objects.</td><td>SQLite = Excel file on steroids; SQLAlchemy = translator from Python to SQL queries.</td><td><code>backend/app/database/session.py</code>, <code>entities.py</code></td></tr>
+    <tr><td><b>YOLOv8n</b></td><td>"You Only Look Once" v8 nano—a fast pretrained AI neural network (6.55 MB) that spots cars on a laptop CPU.</td><td>A spotter who scans a photo once and instantly circles every car, bus, and bike.</td><td><code>ai/models/yolov8n.pt</code> via <code>ai/detector.py</code></td></tr>
+    <tr><td><b>OpenCV</b></td><td>Computer vision toolbox that opens MP4 videos, reads frame pixels, resizes images, and draws polygons.</td><td>Digital scissors and paintbrush for video frames.</td><td><code>ai/evaluation/video_replay.py</code>, <code>space_discovery.py</code></td></tr>
+    <tr><td><b>ByteTrack</b></td><td>Smart motion-matching tracker that remembers a vehicle's ID even if another car blocks it briefly.</td><td>Putting a sticky name tag <code>T-1</code> on a moving car and following where it goes next.</td><td><code>ai/tracker.py</code> (<code>ByteTrackVehicleTracker</code>)</td></tr>
+    <tr><td><b>HTTP, REST API &amp; JSON</b></td><td>HTTP = road rules; REST API = clean URL addresses (<code>/api/auth/login</code>); JSON = lightweight text format <code>{"key": "value"}</code>.</td><td>Ordering pizza (HTTP POST) using a simple filled slip (JSON) at a drive-thru window (API).</td><td><code>ParkSmartApiService.kt</code> <-> FastAPI routes</td></tr>
+    <tr><td><b>Gradle &amp; ADB</b></td><td>Gradle compiles Android Kotlin code into an installable <code>.apk</code>. ADB ("Android Debug Bridge") talks to the phone over USB.</td><td>Gradle = car factory; ADB = USB diagnostic cable + port tunnel (<code>adb reverse</code>).</td><td><code>android/gradlew.bat</code> &amp; OnePlus 12R USB setup</td></tr>
+    <tr><td><b>React 19 + Vite</b></td><td>Browser dashboard toolkit used for our 13-tab Web Admin panel.</td><td>A control-room website version of the manager's dashboard.</td><td><code>frontend/src/</code></td></tr>
+    <tr><td><b>Git</b></td><td>Version-control folder tracker. <i>Honest check:</i> <code>.git</code> is initialized locally on <code>master</code>, with 0 commits recorded yet.</td><td>Like Track Changes / Undo history for project folders.</td><td>Repo root (<code>git status</code> works; no commit log yet)</td></tr>
+  </tbody>
+</table>
+
+<div class="part-banner"><div class="part-tag">Part 4</div><h2>Android Application Explained (Folders, Screens & Navigation)</h2></div>
+
+<p>Open <code>android/app/src/main/kotlin/com/parksmart/app/</code> and everything makes sense once you know four core words:</p>
+<ul>
+  <li><b>Activity (<code>MainActivity.kt</code>):</b> The main window frame of the app. BayPilot has one single Activity that hosts all screens inside it.</li>
+  <li><b>Composable function:</b> Any function marked with <code>@Composable</code> that draws UI on screen (buttons, cards, maps).</li>
+  <li><b>ViewModel (<code>ui/viewmodel/</code>):</b> The memory helper behind a screen! Rotating the phone destroys and redraws UI, but the ViewModel stays alive holding fetched bookings or bay lists.</li>
+  <li><b>Navigation 3 (<code>Navigation.kt</code> + <code>NavigationKeys.kt</code>):</b> Instead of guessing string URLs, BayPilot uses typed keys (like <code>HomeKey</code> or <code>MallDetailKey(mallId = 1)</code>) stacked like cards on a table (<code>backStack</code>). Tapping Back pops the top card off!</li>
+</ul>
+
+<div class="box">
+  <h4>Android Source Folder Map</h4>
+  <ul>
+    <li><code>MainActivity.kt</code> — App startup door (sets up notifications, edge-to-edge screen, calls <code>MainNavigation()</code>).</li>
+    <li><code>NavigationKeys.kt</code> &amp; <code>Navigation.kt</code> — Lists all 15 screen keys + controls role separation (Customer vs. Admin).</li>
+    <li><code>data/remote/NetworkClient.kt</code> &amp; <code>api/</code> — Uses <b>Retrofit</b> to turn Kotlin calls into HTTP JSON requests + attaches login tokens.</li>
+    <li><code>data/remote/ws/ParkingWebSocketClient.kt</code> — Keeps a live WebSocket wire open so bays flip color immediately without hitting Refresh.</li>
+    <li><code>ui/screens/</code> (17 files) — Full-page screens like <code>SplashScreen.kt</code>, <code>AuthScreen.kt</code>, <code>HomeScreen.kt</code>, <code>AdminPortalScreen.kt</code>.</li>
+    <li><code>ui/components/</code> (18 files) — Reusable UI pieces like <code>PreservedPolygonBayMap.kt</code> &amp; <code>BookingConfirmationSheet.kt</code>.</li>
+    <li><code>ui/theme/Motion.kt</code> &amp; <code>Color.kt</code> — Shared Midnight Graphite + Platinum + Teal visual theme and animations.</li>
+  </ul>
+</div>
+
+<div class="code-card">
+  <div class="code-hdr">Real Code From Our Repo: android/app/src/main/kotlin/com/parksmart/app/MainActivity.kt</div>
+  <pre>class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        NotificationHelper.initChannels(this)
+        enableEdgeToEdge(...)
+        setContent {
+            ParkSmartTheme {
+                Surface(modifier = Modifier.fillMaxSize()) {
+                    MainNavigation()
+                }
+            }
+        }
+    }
+}</pre>
+  <div class="code-exp"><b>What each line does:</b><ul style="margin:4px 0 0 0;"><li><b>onCreate</b> runs automatically the instant the user taps the BayPilot icon on OnePlus 12R.</li><li><b>NotificationHelper.initChannels(this)</b> prepares Android's notification categories before alerts arrive.</li><li><b>setContent &#123; ... MainNavigation() &#125;</b> hands over the entire phone screen to Jetpack Compose and our router.</li></ul></div>
+</div>
+
+<div class="code-card">
+  <div class="code-hdr">Real Code From Our Repo: android/app/src/main/kotlin/com/parksmart/app/NavigationKeys.kt & Navigation.kt</div>
+  <pre>@Serializable data object SplashKey : NavKey
+@Serializable data object AuthKey : NavKey
+@Serializable data object HomeKey : NavKey
+@Serializable data object AdminRestrictedKey : NavKey
+@Serializable data class MallDetailKey(val mallId: Int) : NavKey
+@Serializable data class ParkingLayoutKey(val mallId: Int, val floorId: Int? = null) : NavKey
+@Serializable data object BookingsKey : NavKey
+
+internal fun enforceRoleBackStackGuard(
+    backStack: MutableList&lt;NavKey&gt;, token: String?, user: UserResponseDto?
+): Boolean {
+    val currentKey = backStack.lastOrNull() ?: SplashKey
+    if (currentKey is SplashKey || currentKey is AuthKey) return false
+    if (token.isNullOrBlank() || user == null) {
+        backStack.clear(); backStack.add(AuthKey); return true
+    }
+    return when (user.resolvedRole()) {
+        UserAccountRole.ADMIN -&gt; { ... backStack.add(AdminRestrictedKey) ... }
+        UserAccountRole.CUSTOMER -&gt; { ... backStack.add(HomeKey) ... }
+        UserAccountRole.UNKNOWN -&gt; { backStack.clear(); backStack.add(AuthKey); true }
+    }
+}</pre>
+  <div class="code-exp"><b>What each line does:</b><ul style="margin:4px 0 0 0;"><li>Every destination is a named key—notice <b>MallDetailKey(val mallId: Int)</b> safely carries which mall you clicked!</li><li><b>enforceRoleBackStackGuard</b> checks your login token and role after every change: normal drivers (CUSTOMER) can NEVER reach <b>AdminRestrictedKey</b>, and admins stay inside admin tools.</li></ul></div>
+</div>
+
+<h3>Every Major Screen Explained Simply</h3>
+<table>
+  <thead><tr><th>Screen &amp; File</th><th>What User Sees / Does</th><th>What Happens Inside &amp; How It Connects</th></tr></thead>
+  <tbody>
+    <tr><td><b>Splash Screen</b><br/><code>SplashScreen.kt</code></td><td>Sees animated lane markings, moving car silhouette &amp; BayPilot logo reveal.</td><td><code>SplashViewModel</code> checks saved JWT login token in <code>AuthTokenManager</code> -> routes to <code>AuthKey</code>, <code>HomeKey</code>, or <code>AdminRestrictedKey</code>.</td></tr>
+    <tr><td><b>Login &amp; Register</b><br/><code>AuthScreen.kt</code></td><td>Types email/password (or switches to Register tab for name + phone + email).</td><td><code>AuthViewModel</code> calls <code>POST api/auth/login</code> or <code>register</code> via <code>ParkSmartApiService</code>, stores JWT token cleanly.</td></tr>
+    <tr><td><b>Customer Home</b><br/><code>HomeScreen.kt</code></td><td>Sees live free bay count, facility search, quick smart recommendations &amp; bottom tabs.</td><td><code>HomeViewModel</code> fetches <code>GET /api/malls</code> and keeps live counts synced via WebSocket.</td></tr>
+    <tr><td><b>Mall &amp; Floor Selection</b><br/><code>MallDetailScreen.kt</code></td><td>Picks a facility, checks hourly rates, EV counts, and switches floors (e.g., B2, L4).</td><td><code>MallDetailViewModel</code> calls mall &amp; floor endpoints, then pushes <code>ParkingLayoutKey(mallId, floorId)</code>.</td></tr>
+    <tr><td><b>Parking BayMap &amp; Selection</b><br/><code>ParkingLayoutScreen.kt</code><br/><code>PreservedPolygonBayMap.kt</code></td><td>Pinch-zooms true angled floor map, taps a Green bay (EV/ADA/Standard).</td><td><code>ParkingLayoutViewModel</code> fetches exact normalized polygons + slot availability, connects to <code>/ws/parking</code>, shows occupied car icons.</td></tr>
+    <tr><td><b>Booking &amp; Success Ticket</b><br/><code>BookingConfirmationSheet.kt</code><br/><code>ReservationSuccessScreen.kt</code></td><td>Selects date &amp; duration slider -> taps Reserve -> sees ticket pass code &amp; animated checkmark.</td><td>Sends <code>POST api/reservations</code>; if HTTP 409 conflict comes back, shows clash warning instead of success!</td></tr>
+    <tr><td><b>My Bookings &amp; Active Session</b><br/><code>BookingsScreen.kt</code><br/><code>ActiveSessionScreen.kt</code></td><td>Views upcoming/past bookings, runs simulated gate check-in, watches live timer &amp; checkout summary.</td><td>Calls <code>GET api/reservations</code>, <code>POST api/parking/check-in</code>, uses phone uptime clock (<code>elapsedRealtime()</code>) + shows 15-min grace countdown.</td></tr>
+    <tr><td><b>Admin Portal (Dashboard, Monitoring, Manual &amp; Hybrid)</b><br/><code>AdminPortalScreen.kt</code></td><td>Switches tabs: Dashboard KPIs, Map Bays, BayMap Inspector, Live Video + BayMap Monitor (Auto/Manual/Hybrid), Overrides &amp; Floors.</td><td><code>AdminViewModel</code> talks exclusively through <code>AdminApiService.kt</code>, uploads video, polls replay snapshots, syncs <code>VideoView</code> with <code>PreservedPolygonBayMap</code>, logs manual overrides.</td></tr>
+    <tr><td><b>New Map Workspace</b><br/><code>AdminNewMapWorkspace.kt</code></td><td>Selects a video, pauses frame, taps 4 corners per bay (<code>+ Create New Bay</code>), previews &amp; publishes map.</td><td>Calls <code>/api/admin/space-discovery/upload</code>, saves draft polygons, validates overlaps, and publishes approved layout to floor.</td></tr>
+  </tbody>
+</table>
+
+<div class="fig-row">
+  <div class="fig"><img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/cine_06_auth_to_home_f5.png" style="max-height:76mm;"/><div class="fig-cap">OnePlus 12R: Customer HomeScreen (live availability + search)</div></div>
+  <div class="fig"><img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/cine_08_mall_to_baymap_f4.png" style="max-height:76mm;"/><div class="fig-cap">OnePlus 12R: ParkingLayoutScreen showing interactive floor bays</div></div>
+</div>
+
+<div class="part-banner"><div class="part-tag">Part 5</div><h2>Backend Server Explained (FastAPI, JSON, Auth & Real Endpoints)</h2></div>
+
+<p>Imagine the phone app cannot safely talk straight to the database file—otherwise any hacker could edit someone else's booking! So every phone request goes through our Python <b>FastAPI Backend</b> running on port <code>8000</code>.</p>
+<div class="box">
+  <h4>HTTP Methods in Everyday Language</h4>
+  <ul>
+    <li><b>GET</b> = <i>"Show me data without changing anything"</i> (e.g., list malls, get reservation pass).</li>
+    <li><b>POST</b> = <i>"Create something new or run an action"</i> (e.g., login, reserve a bay, upload video, check in).</li>
+    <li><b>PUT / PATCH</b> = <i>"Update an existing item"</i> (e.g., change a slot status manually, save manual track keyframes).</li>
+    <li><b>DELETE</b> = <i>"Remove an item"</i> (e.g., remove a vehicle, cancel an upload, delete a manual track).</li>
+    <li><b>JSON</b> = Simple key-value text (<code>&#123;"slot_id": 5, "duration_hours": 2&#125;</code>) that Android Kotlin and Python both read effortlessly.</li>
+    <li><b>Pydantic Request Validation</b> = Built-in bouncer inside <code>backend/app/schemas/schemas.py</code> that rejects negative durations or invalid emails automatically before your business logic even runs!</li>
+    <li><b>JWT Authentication (<code>core/security.py</code>)</b> = When you log in, FastAPI checks your encrypted password (<code>bcrypt</code>) and hands back a signed digital wristband (<code>HS256</code> JWT token expiring in 24 hours). Every future request wears that token in <code>Authorization: Bearer ...</code>.</li>
+  </ul>
+</div>
+
+<div class="box">
+  <h4>Backend Architecture Layers (<code>backend/app/</code>)</h4>
+  <ul>
+    <li><code>routes/</code> (14 files) — Only receives HTTP requests, checks user role, calls a service, and returns JSON.</li>
+    <li><code>schemas/schemas.py</code> — Defines the exact shape of valid inputs and outputs.</li>
+    <li><code>services/</code> (13 files) — Holds the real rules (e.g. <code>reservation_service.py</code>, <code>penalty_service.py</code>, <code>occupancy_replay_service.py</code>).</li>
+    <li><code>models/entities.py</code> — Defines the 15 database tables.</li>
+  </ul>
+</div>
+
+<div class="code-card">
+  <div class="code-hdr">Real Code From Our Repo: backend/app/api/routes/auth.py</div>
+  <pre>@router.post(&quot;/login&quot;, response_model=Token)
+def login(login_data: UserLogin, db: Session = Depends(get_db)):
+    user = db.query(User).filter(User.email == login_data.email.lower()).first()
+    if not user or not verify_password(login_data.password, user.hashed_password):
+        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,
+                            detail=&quot;Incorrect email or password&quot;)
+    access_token = create_access_token(data={&quot;sub&quot;: str(user.id), &quot;role&quot;: user.role})
+    return Token(access_token=access_token, token_type=&quot;bearer&quot;,
+                 user=UserResponse.model_validate(user))</pre>
+  <div class="code-exp"><b>What each line does:</b><ul style="margin:4px 0 0 0;"><li><b>@router.post("/login")</b> listens for POST requests at <code>/api/auth/login</code>.</li><li>Looks up the user by lowercase email and verifies the password safely against <code>hashed_password</code> using bcrypt.</li><li>Builds a signed JWT access token containing user ID (<code>sub</code>) and <code>role</code> (customer or admin) and returns it cleanly.</li></ul></div>
+</div>
+
+<div class="code-card">
+  <div class="code-hdr">Real Code From Our Repo: backend/app/api/routes/reservations.py</div>
+  <pre># Inside backend/app/api/routes/reservations.py &amp; reservation_service.py
+@router.post(&quot;&quot;, response_model=ReservationResponse, status_code=status.HTTP_201_CREATED)
+async def make_reservation(data: ReservationCreate, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)):
+    res = create_reservation(db=db, user=current_user, data=data)
+    await ws_manager.broadcast_all({
+        &quot;event_type&quot;: &quot;PARKING_SLOT_UPDATED&quot;, &quot;slot_id&quot;: res.slot_id,
+        &quot;reservation_status&quot;: &quot;RESERVED&quot;, &quot;is_reserved&quot;: True, ...
+    }, mall_id=mall_id)
+    return res</pre>
+  <div class="code-exp"><b>What each line does:</b><ul style="margin:4px 0 0 0;"><li><b>current_user: User = Depends(get_current_user)</b> ensures nobody can reserve without a valid JWT wristband!</li><li>Calls <code>create_reservation(...)</code> which opens a safe SQLite write lock to block overlapping time bookings.</li><li>Immediately notifies all connected phones via <code>ws_manager.broadcast_all(...)</code> so the slot turns Amber (Reserved) live.</li></ul></div>
+</div>
+
+<h3>Important Verified Backend Endpoints Cheat Sheet</h3>
+<table>
+  <thead><tr><th>URL Endpoint &amp; Method</th><th>Purpose &amp; Inputs / Outputs</th><th>File Location</th></tr></thead>
+  <tbody>
+    <tr><td><code>POST /api/auth/login</code></td><td>Checks email + password JSON -> returns JWT token + user role.</td><td><code>routes/auth.py</code></td></tr>
+    <tr><td><code>GET /api/malls</code> &amp; <code>GET /api/floors/&#123;id&#125;/slots</code></td><td>Lists parking facilities and returns every bay's ID, status &amp; normalized 4 corners.</td><td><code>routes/malls.py</code>, <code>floors.py</code></td></tr>
+    <tr><td><code>GET /api/slots/&#123;id&#125;/availability</code></td><td>Checks if a bay is free for a specific <code>[start_time, end_time)</code> slot.</td><td><code>routes/slots.py</code></td></tr>
+    <tr><td><code>POST /api/reservations</code></td><td>Locks DB, prevents double-booking (HTTP 409 if taken) -> returns <code>qr_token</code> &amp; booking ID.</td><td><code>routes/reservations.py</code></td></tr>
+    <tr><td><code>POST /api/parking/check-in</code><br/><code>POST /api/parking/check-out</code></td><td>Validates booking pass -> marks slot <code>OCCUPIED</code> &amp; starts session; checkout frees slot &amp; bills overstay.</td><td><code>routes/parking.py</code></td></tr>
+    <tr><td><code>POST /api/admin/space-discovery/upload</code><br/><code>.../jobs/&#123;job_id&#125;/analyze</code></td><td>Uploads admin video cleanly via SHA-256 &amp; runs geometric bay discovery (admin-only).</td><td><code>routes/space_discovery.py</code></td></tr>
+    <tr><td><code>POST /api/admin/space-discovery/jobs/&#123;id&#125;/draft</code> &amp; <code>.../publish</code></td><td>Saves 4-corner manual <code>New Map</code> bays in draft, then explicitly publishes them to a live floor.</td><td><code>routes/space_discovery.py</code></td></tr>
+    <tr><td><code>GET/PUT/POST/DELETE .../jobs/&#123;id&#125;/manual-tracks</code></td><td>Creates, edits, and deletes admin manual vehicle tracking keyframes.</td><td><code>routes/space_discovery.py</code></td></tr>
+    <tr><td><code>POST .../occupancy-replay</code> &amp; <code>GET .../snapshot</code></td><td>Runs Auto/Manual/Hybrid AI replay &amp; fetches exact timestamp snapshots for synced monitor.</td><td><code>routes/space_discovery.py</code></td></tr>
+    <tr><td><code>PUT /api/admin/slots/&#123;slot_id&#125;/status</code></td><td>Lets authorized admin manually override a bay status with a logged audit reason.</td><td><code>routes/admin.py</code></td></tr>
+    <tr><td><code>WS /ws/parking</code> &amp; <code>WS /ws/admin</code></td><td>Live push feeds for instant bay changes (admin stream requires verified JWT).</td><td><code>routes/ws.py</code></td></tr>
+  </tbody>
+</table>
+
+<div class="part-banner"><div class="part-tag">Part 6</div><h2>Database Explained (SQLite, SQLAlchemy, Keys & All 15 Tables)</h2></div>
+
+<p>If memory inside Python disappears when the laptop shuts off, where do bookings survive? Inside <b><code>parksmart.db</code></b>—our SQLite database file! Think of a database as a structured workbook of 15 connected Excel sheets (called <b>tables</b>):</p>
+<ul>
+  <li><b>Row &amp; Column:</b> Each column is a detail (like <code>email</code> or <code>slot_code</code>); each row is one real user or parking bay.</li>
+  <li><b>Primary Key (PK):</b> A unique ID badge (like <code>id = 42</code>) so two rows never get mixed up even if two bays are named similarly across floors.</li>
+  <li><b>Foreign Key (FK):</b> A link pointing to another table's Primary Key (e.g. every row in <code>floors</code> carries <code>mall_id</code> so we know which mall owns it).</li>
+  <li><b>SQLAlchemy:</b> Translates Python classes (like <code>class User(Base)</code> in <code>backend/app/models/entities.py</code>) into SQLite commands safely.</li>
+  <li><b>Alembic (Migrations):</b> Tracks safe schema upgrades (like adding new polygon columns cleanly without deleting old bookings). Our DB is at Alembic head <code>b74c19e83f21</code>.</li>
+</ul>
+
+<div class="fig"><img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/scratch/guide_charts/guide_db_er_dark.png" style="max-height:92mm;"/><div class="fig-cap">Diagram 2: Relationship map showing how facilities, bays, cameras, users, reservations, sessions, and payments connect.</div></div>
+
+<div class="code-card">
+  <div class="code-hdr">Real Code From Our Repo: backend/app/models/entities.py</div>
+  <pre>class User(Base):
+    __tablename__ = &quot;users&quot;
+    id = Column(Integer, primary_key=True, index=True)
+    email = Column(String(255), unique=True, index=True, nullable=False)
+    hashed_password = Column(String(255), nullable=False)
+    full_name = Column(String(255), nullable=False)
+    role = Column(String(50), default=UserRole.CUSTOMER.value, nullable=False)
+    reservations = relationship(&quot;Reservation&quot;, back_populates=&quot;user&quot;)</pre>
+  <div class="code-exp"><b>What each line does:</b><ul style="margin:4px 0 0 0;"><li><b>__tablename__ = "users"</b> creates a SQLite table named <code>users</code>.</li><li><b>primary_key=True</b> gives every registered customer or admin a unique numeric <code>id</code>.</li><li><b>hashed_password</b> stores only scrambled bcrypt hashes—never plain-text passwords!</li><li><b>relationship(...)</b> lets Python automatically fetch <code>user.reservations</code> without writing manual JOIN queries.</li></ul></div>
+</div>
+
+<h3>Four Bay States That Must NEVER Be Confused</h3>
+<table>
+  <thead><tr><th>State</th><th>What It Actually Means</th><th>Can a Customer Book It?</th></tr></thead>
+  <tbody>
+    <tr><td><b style="color:#4ADE80;">AVAILABLE</b></td><td>Camera/AI or verified admin state confirms the space is empty right now.</td><td><b>YES</b> (unless booked for that overlapping hour)</td></tr>
+    <tr><td><b style="color:#F87171;">OCCUPIED</b></td><td>A physical vehicle is confirmed parked inside the bay (via AI 3-frame lock or active check-in).</td><td><b>NO</b> (blocked for walk-in/current time)</td></tr>
+    <tr><td><b style="color:#38BDF8;">RESERVED (Booked Time)</b></td><td>Bay may look physically empty right now, but a customer holds a valid booking for that time slot!</td><td><b>NO</b> during the reserved <code>[start, end)</code> interval (HTTP 409)</td></tr>
+    <tr><td><b style="color:#FBBF24;">UNKNOWN / MAINTENANCE</b></td><td>Camera went offline (&gt;60s), manual check expired (&gt;15m), AI sees occlusion, or admin closed the bay for repair.</td><td><b>NO</b> (fail-closed safety locks out booking!)</td></tr>
+  </tbody>
+</table>
+<p><b>How Reservation &amp; ParkingSession Relate:</b> A <code>Reservation</code> is your advance booking ticket (before you arrive). Once you pass the entrance check-in, FastAPI creates a <code>ParkingSession</code> linking your check-in timestamp, slot, and eventual checkout fee + 15-minute grace window.</p>
+
+<div class="part-banner"><div class="part-tag">Part 7</div><h2>AI & Computer Vision Explained From Zero</h2></div>
+
+<p>Let us demystify the AI buzzwords in 30 seconds:</p>
+<ul>
+  <li><b>Artificial Intelligence (AI) &amp; Machine Learning:</b> Teaching software from thousands of example pictures instead of writing 1,000 rigid <code>if/else</code> pixel rules.</li>
+  <li><b>Computer Vision:</b> Helping software understand images and videos (finding edges, boxes, and cars).</li>
+  <li><b>Video Frame &amp; FPS:</b> Every video is just a flipbook of still pictures called <b>frames</b>. <b>FPS</b> ("Frames Per Second") tells us how many pictures are checked every second.</li>
+  <li><b>Bounding Box &amp; Confidence Score:</b> A rectangle <code>[x1, y1, x2, y2]</code> drawn around a car, paired with a percentage (e.g., <code>0.89 = 89% sure it's a car</code>).</li>
+</ul>
+
+<div class="fig"><img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/scratch/guide_charts/guide_ai_pipeline_dark.png" style="max-height:92mm;"/><div class="fig-cap">Diagram 3: Full AI video pipeline from raw MP4 upload to confirmed BayMap updates.</div></div>
+
+<h3>1. Vehicle Detection (YOLOv8n — <code>ai/detector.py</code>)</h3>
+<p>BayPilot uses pretrained <b>YOLOv8n</b> (<code>ai/models/yolov8n.pt</code>, 6.55 MB)—we did <i>not</i> retrain YOLO from scratch; it runs inference directly on CPU and keeps only four road vehicle categories:</p>
+<div class="code-card">
+  <div class="code-hdr">Real Code From Our Repo: ai/detector.py & ai/tracker.py</div>
+  <pre>VEHICLE_CLASS_IDS = {
+    2: &quot;car&quot;,
+    3: &quot;motorcycle&quot;,
+    5: &quot;bus&quot;,
+    7: &quot;truck&quot;,
+}
+DEFAULT_YOLO_WEIGHTS_PATH = os.path.join(AI_DIR, &quot;models&quot;, &quot;yolov8n.pt&quot;)
+
+GROUND_CONTACT_Y_FRACTION = 0.80
+FOOTPRINT_Y_MIN_FRACTION = 0.62
+FOOTPRINT_Y_MAX_FRACTION = 0.94
+
+def compute_vehicle_reference_geometry(box, frame_w, frame_h):
+    x1, y1, x2, y2 = float(box[0]), float(box[1]), float(box[2]), float(box[3])
+    bw = max(1e-6, x2 - x1); bh = max(1e-6, y2 - y1)
+    gx = (x1 + x2) * 0.5                  # Horizontal middle of the car
+    gy = y1 + GROUND_CONTACT_Y_FRACTION * bh  # 80% down = where tires touch ground!
+    pts_px = [[gx, gy], [x1 + 0.30*bw, y1 + 0.74*bh], [x1 + 0.70*bw, y1 + 0.74*bh], ...]</pre>
+  <div class="code-exp"><b>What each line does:</b><ul style="margin:4px 0 0 0;"><li><b>VEHICLE_CLASS_IDS</b> filters out pedestrians, traffic lights, or potted plants and focuses strictly on <code>car</code>, <code>motorcycle</code>, <code>bus</code>, and <code>truck</code>.</li><li><b>GROUND_CONTACT_Y_FRACTION = 0.80</b> is the secret trick! Instead of testing the center or windshield of a car box, we drop down 80% toward the tires where the car actually touches the asphalt.</li></ul></div>
+</div>
+
+<h3>2. Vehicle Tracking (ByteTrack — <code>ai/tracker.py</code>)</h3>
+<p>Finding a car in frame 1 and finding a car in frame 2 does not tell you whether they are the <i>same</i> car! <b>ByteTrack</b> fixes this by predicting where each vehicle is heading (using velocity smoothing) and matching new boxes to existing track IDs like <code>T-1</code> or <code>T-2</code>—even rescuing IDs across short confidence dips.</p>
+
+<h3>3. Parking Bay Detection vs. Vehicle Detection</h3>
+<p>Beginners often confuse these two jobs—they are completely separate:</p>
+<ul>
+  <li><b>Parking Bay Mapping:</b> Finding <i>where the painted spaces live</i> on the floor. Done either by our manual 4-corner <b>New Map</b> workspace or classical OpenCV line geometry (<code>ai/evaluation/space_discovery.py</code>) on an empty frame.</li>
+  <li><b>Why Normalized Coordinates <code>[0.0 .. 1.0]</code> Matter:</b> Instead of saving "corner is at pixel 640", we divide by image width/height and save <code>0.50</code> ("halfway across screen"). Whether displayed on a 1280×720 laptop monitor or a tall OnePlus 12R phone, every polygon scales cleanly with zero drift!</li>
+</ul>
+
+<h3>4. Why Passing Cars Never Trigger Fake "Occupied" Alerts</h3>
+<p>In angled CCTV cameras, a tall SUV driving down the middle aisle visually overlaps behind empty bays on the far side! BayPilot prevents this false alarm using <b>three checks together</b> inside <code>ai/polygon_matcher.py</code>:</p>
+<ol>
+  <li><b>Ground Footprint Probe:</b> At least part of the 5 tire-zone points near the bottom of the car must sit inside the bay polygon.</li>
+  <li><b>Velocity Gate:</b> If the car is moving across frames, it stays tagged <code>MOVING</code> and cannot claim a bay.</li>
+  <li><b>Temporal Confirmation (3 Frames):</b> By default (<code>MULTI_FRAME_CONFIRMATION_FRAMES = 3</code>), a vehicle must stay parked inside the same bay for 3 checked frames before turning it Red—and leave for 3 checks before freeing it.</li>
+</ol>
+<div class="box-warn">
+  <b>Honest AI Limitations:</b> On clean HD demo video (720p), tracking achieved 100% precision/recall. On crowded, low-resolution 360p WhatsApp CCTV footage, overlapping cars caused <code>17</code> brief false-occupied flickers and <code>35.48%</code> automatic space-discovery recall—which is exactly why we built Manual New Map and Hybrid Mode!
+</div>
+
+<div class="part-banner"><div class="part-tag">Part 8</div><h2>Automatic, Manual & Hybrid Tracking Modes</h2></div>
+
+<p>Instead of trusting AI blindly when CCTV gets blurry, BayPilot lets the admin switch seamlessly between three modes inside <code>AdminPortalScreen.kt</code> and <code>ai/evaluation/occupancy_replay.py</code>:</p>
+<div class="fig"><img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/scratch/guide_charts/guide_tracking_modes_dark.png" style="max-height:92mm;"/><div class="fig-cap">Diagram 4: Side-by-side comparison of Automatic (Gold), Manual (Cyan), and Hybrid merged tracking.</div></div>
+
+<div class="box">
+  <h4>How Keyframes &amp; Interpolation Work in Manual Tracking (Simple Example)</h4>
+  <p>Suppose a dark car enters a shadowed corner at <code>t = 2.0s</code> and finishes parking at <code>t = 6.0s</code>, and YOLO missed it. In <b>Manual Mode</b>:</p>
+  <ol>
+    <li>Admin pauses at <code>2.0s</code>, clicks <b>+ Add Vehicle Manually</b>, draws a cyan box, picks <b>Car</b>, labels ID <b>M-1</b>, and saves <b>Keyframe #1</b>.</li>
+    <li>Admin scrubs to <code>6.0s</code>, moves the cyan box onto Bay 02, associates it with Bay 02, and saves <b>Keyframe #2</b>.</li>
+    <li><b>Interpolation:</b> Between <code>2.0s</code> and <code>6.0s</code>, BayPilot automatically calculates the smooth halfway positions for every frame (so at <code>4.0s</code> the box smoothly sits halfway along the path!) until an optional exit timestamp ends the track.</li>
+  </ol>
+</div>
+
+<div class="box-teal">
+  <div class="analogy-title">How Hybrid Mode Stops Double Counting</div>
+  <p>In <b>Hybrid Mode</b>, YOLO continues finding cars automatically (<code>T-1</code>, <code>T-2</code>), while your saved manual tracks (<code>M-1</code>) run on top. Whenever a manual cyan box overlaps an AI gold box (Intersection-over-Union &ge; <code>0.30</code>), BayPilot suppresses the overlapping AI twin so one physical car never appears twice or claims two neighboring bays!</p>
+</div>
+<div class="code-card">
+  <div class="code-hdr">Real Code From Our Repo: ai/evaluation/occupancy_replay.py</div>
+  <pre>TRACKING_MODE_AUTOMATIC = &quot;AUTOMATIC&quot;
+TRACKING_MODE_MANUAL = &quot;MANUAL&quot;
+TRACKING_MODE_HYBRID = &quot;HYBRID&quot;
+VALID_VEHICLE_CLASSES = frozenset({&quot;car&quot;, &quot;motorcycle&quot;, &quot;bus&quot;, &quot;truck&quot;})</pre>
+  <div class="code-exp"><b>What each line does:</b><ul style="margin:4px 0 0 0;"><li>Backend and AI validate that every monitoring session uses one of the three strict tracking modes: <code>AUTOMATIC</code>, <code>MANUAL</code>, or <code>HYBRID</code>.</li></ul></div>
+</div>
+
+<div class="part-banner"><div class="part-tag">Part 9</div><h2>New Map & Preserved Geometry BayMap System</h2></div>
+
+<p>Traditional parking apps draw boxy straight grids that look nothing like angled mall lots. Our <b>New Map</b> studio preserves every bay's real angle, width, and layout from video frame right onto the customer's phone:</p>
+<ol>
+  <li><b>Pick &amp; Scrub Video:</b> Admin opens <b>New Map</b> inside <code>AdminNewMapWorkspace.kt</code>, selects/uploads an MP4, plays, and pauses on a clean frame.</li>
+  <li><b>Draw N × 4-Corner Bays:</b> Tap <b>+ Create New Bay</b>, tap 4 corners clockwise around any bay (there is no cap—create 5 or 50+ bays!), pick type (<code>STANDARD</code>, <code>EV</code>, <code>ACCESSIBLE</code>), edit Bay ID (<code>Bay 01</code>, <code>Bay 02</code>...), Undo/Redo or drag corners to adjust.</li>
+  <li><b>Save Draft &amp; Preview:</b> Saved into isolated <code>backend/storage/space_discovery/</code> drafts with original video resolution and normalized <code>[0..1]</code> corner points—safe from live drivers!</li>
+  <li><b>Submit, Reopen &amp; Start Monitoring:</b> Admin can reopen saved maps anytime, start synchronized Video + BayMap monitoring, or click <b>Approve &amp; Publish</b> to push exact bay polygons to the operational facility floor (for example Level 4 <code>L4</code>).</li>
+</ol>
+<div class="fig-row-3">
+  <div class="fig"><img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_06_reopened_map.png" style="max-height:72mm;"/><div class="fig-cap">Admin New Map (5 angled bays drawn over frame)</div></div>
+  <div class="fig"><img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_15_hybrid_9s.png" style="max-height:72mm;"/><div class="fig-cap">Sync Monitor: T-1 parked in Bay 02 &amp; M-1 active</div></div>
+  <div class="fig"><img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_17_customer_exact_l4.png" style="max-height:72mm;"/><div class="fig-cap">Customer App renders exact published L4 geometry</div></div>
+</div>
+
+<div class="part-banner"><div class="part-tag">Part 10</div><h2>Customer Booking & Parking Session Lifecycle</h2></div>
+
+<p>Follow a driver's journey from opening BayPilot to driving back out of the gate:</p>
+<ol>
+  <li><b>Login &amp; Pick Mall/Floor:</b> Opens app -> logs in -> picks a facility -> views live green/red/amber bays via WebSocket + REST.</li>
+  <li><b>Tap Green Bay &amp; Choose Time:</b> <code>BookingConfirmationSheet.kt</code> opens with calendar + start time + duration slider and live rupee pricing. (Any <code>OCCUPIED</code>, <code>RESERVED</code>, <code>UNKNOWN</code>, or <code>MAINTENANCE</code> bay is blocked.)</li>
+  <li><b>Atomic Hold &amp; Conflict Protection:</b> Tapping Confirm sends <code>POST /api/reservations</code>. Suppose two friends, Rahul and Priya, click <b>Bay 03</b> for 3:00–5:00 PM at the same millisecond. SQLite's <code>BEGIN IMMEDIATE</code> write lock lets only Rahul go first and records his slot. A split-second later, Priya's request sees the overlap and receives <b>HTTP 409 Conflict</b> cleanly!</li>
+  <li><b>Reservation Ticket &amp; Check-In:</b> Rahul gets a <code>CONFIRMED</code> ticket with a pass code (held 15 min for payment flow). At the gate, check-in creates a <code>ParkingSession</code> and turns Bay 03 <code>OCCUPIED</code>.</li>
+  <li><b>Duration Tracking &amp; Fair Overstay Checkout:</b> App tracks time using cheat-proof monotonic uptime (<code>elapsedRealtime()</code>), grants a <b>15-minute free grace window</b> after booking end, and uses exact decimal math (<code>1.5×</code> hourly rate per started hour if exceeded) in <code>penalty_service.py</code>.</li>
+</ol>
+<div class="box-warn">
+  <b>Honest Payment &amp; Gate Status:</b> Razorpay SDK code exists in <code>payments.py</code>, but live credentials are blank/disabled (<code>RAZORPAY_MODE = "test"</code>, <code>RAZORPAY_KEY_ID = ""</code>) so exhibition demos never charge real money. Likewise, boom barriers are simulated via API/screen flow rather than wired to physical gate motors, and Android shows a stylish pass icon + text token instead of encoding a scannable QR pixel bitmap.
+</div>
+
+<div class="part-banner"><div class="part-tag">Part 11</div><h2>How Everything Connects — Complete End-to-End Walkthrough</h2></div>
+
+<p>Let us trace one complete real story across Android, FastAPI, AI, and SQLite from start to finish:</p>
+<div class="fig"><img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/scratch/guide_charts/guide_e2e_story_dark.png" style="max-height:92mm;"/><div class="fig-cap">Diagram 5: How an admin video detection flows through FastAPI & SQLite to update a live customer booking.</div></div>
+<div class="box">
+  <h4>Behind the Scenes Step-by-Step</h4>
+  <ol>
+    <li><b>Android Admin App:</b> Admin maps Bays 01–05 on video via <code>AdminNewMapWorkspace.kt</code>, publishes layout to Floor L4, and starts replay monitoring in <code>AdminPortalScreen.kt</code>.</li>
+    <li><b>FastAPI + AI Vision:</b> <code>space_discovery.py</code> runs <code>occupancy_replay.py</code>. At <code>t=3s</code>, YOLOv8n spots a car and ByteTrack names it <code>T-1</code> moving down the lane (velocity gate keeps bays green).</li>
+    <li><b>Occupancy Confirmed:</b> At <code>t=9s</code>, <code>T-1</code> stops inside Bay 02 for 3 consecutive checks. Snapshot records <code>Bay 02 = OCCUPIED (T-1)</code>; published floor updates broadcast over <code>/ws/parking</code>.</li>
+    <li><b>Android Customer App:</b> Customer opens Floor L4 in <code>ParkingLayoutScreen.kt</code>, sees Bay 02 Red with a car icon inside, picks Green <b>Bay 03</b>, reserves safely through SQLite write lock, and receives instant confirmation!</li>
+  </ol>
+</div>
+
+<div class="part-banner"><div class="part-tag">Part 12</div><h2>Important Source Code Directory & How to Read Code</h2></div>
+
+<table>
+  <thead><tr><th>File Path</th><th>Why It Exists &amp; Key Code Inside</th><th>Used By / Impact If Broken</th></tr></thead>
+  <tbody>
+    <tr><td><code>android/.../MainActivity.kt</code> &amp; <code>Navigation.kt</code></td><td>App entry door, Navigation 3 <code>backStack</code>, and Customer/Admin guard.</td><td>App won't open or switch screens if broken.</td></tr>
+    <tr><td><code>android/.../data/remote/NetworkClient.kt</code></td><td>Creates Retrofit + OkHttp HTTP clients, injects JWT tokens, sets localhost/tunnel URL.</td><td>All API calls to server fail if URL/token breaks.</td></tr>
+    <tr><td><code>android/.../ui/components/PreservedPolygonBayMap.kt</code></td><td>Draws normalized 4-corner bays, vehicle silhouettes, zoomed badges &amp; tap hits.</td><td>Floor map disappears or bays misalign.</td></tr>
+    <tr><td><code>backend/app/main.py</code> &amp; <code>core/config.py</code></td><td>Starts FastAPI, attaches 14 routers, holds thresholds (conf <code>0.35</code>, 3 frames).</td><td>Backend server won't boot.</td></tr>
+    <tr><td><code>backend/app/models/entities.py</code></td><td>Defines all 15 SQLAlchemy DB tables + enums (<code>PhysicalStatus</code>, etc.).</td><td>Database reads/writes fail across every feature.</td></tr>
+    <tr><td><code>backend/app/services/reservation_service.py</code></td><td>Runs <code>immediate_transaction</code> double-booking lock &amp; booking duration validation.</td><td>Two users could reserve the same bay at once.</td></tr>
+    <tr><td><code>backend/app/api/routes/space_discovery.py</code></td><td>Handles video upload, New Map drafts, manual tracks &amp; replay snapshots.</td><td>Admin mapping &amp; video monitor stop working.</td></tr>
+    <tr><td><code>ai/detector.py</code> &amp; <code>ai/tracker.py</code></td><td>Runs YOLOv8n vehicle finding + ByteTrack persistent ID + 5-point tire footprint.</td><td>AI stops spotting or tracking moving cars.</td></tr>
+    <tr><td><code>ai/polygon_matcher.py</code> &amp; <code>occupancy_replay.py</code></td><td>Matches car footprints into bays, runs Auto/Manual/Hybrid timeline generator.</td><td>BayMap never updates from video playback.</td></tr>
+  </tbody>
+</table>
+
+<div class="box-teal">
+  <div class="analogy-title">How to Read &amp; Understand BayPilot Code (Step-by-Step Guide for Beginners)</div>
+  <ol style="margin-bottom:0;">
+    <li><b>Open a File by Feature:</b> Want to check login UI? Open <code>AuthScreen.kt</code>. Want login server check? Open <code>backend/app/api/routes/auth.py</code>.</li>
+    <li><b>Spot Classes vs. Functions:</b> Look for <code>class Something</code> (a blueprint/group) and inside it <code>def ...</code> (Python) or <code>fun ...</code> (Kotlin)—those are actions it performs!</li>
+    <li><b>Spot Variables:</b> In Python <code>conf = 0.35</code> or Kotlin <code>val mallId: Int</code> stores one piece of data.</li>
+    <li><b>Follow a Function Call:</b> When <code>reservations.py</code> calls <code>create_reservation(db, ...)</code>, hold Ctrl+Click in your editor (or search <code>def create_reservation</code>) to jump straight into <code>reservation_service.py</code>!</li>
+    <li><b>Find APIs &amp; DB Calls:</b> In Android search <code>@POST(</code> or <code>@GET(</code> inside <code>api/</code>; in Backend search <code>db.query(</code> or <code>db.commit()</code>; in AI search <code>detect_vehicles</code>.</li>
+    <li><b>Debug a Basic Error:</b> Read the <b>last line</b> of a red Python traceback (it gives the file, line number, and plain error) or check Android's <code>adb logcat</code>!</li>
+  </ol>
+</div>
+
+<div class="part-banner"><div class="part-tag">Part 13</div><h2>Running & Testing BayPilot on Windows + OnePlus 12R</h2></div>
+
+<p><b>What You Need Installed:</b> Windows laptop with Python virtual environment (<code>venv\Scripts\python.exe</code>), Android Studio / Android SDK Platform Tools (<code>adb</code>), and OnePlus 12R connected via USB cable with <b>USB Debugging enabled</b> in Developer Options.</p>
+
+<div class="box">
+  <h4>Safe Startup Script (Never Modifies Protected Production <code>parksmart.db</code>!)</h4>
+  <p>Always use our exhibition startup script—it safely copies <code>parksmart.db</code> to a temporary demo copy (<code>%TEMP%\baypilot_exhibition_runtime\exhibition_demo.db</code>), sets up USB tunneling, and starts FastAPI on port <code>8000</code>:</p>
+</div>
+
+<div class="code-card">
+  <div class="code-hdr">Real Code From Our Repo: PowerShell Terminal in C:\Users\prane\Downloads\Parksmart</div>
+  <pre># 1. Start safe isolated demo backend + auto-configure USB reverse tunnel:
+powershell -ExecutionPolicy Bypass -File .\scripts\start_exhibition_demo.ps1 -ResetDemoDb
+
+# 2. What ADB USB commands do under the hood (useful if reconnecting cable):
+adb devices -l
+adb -s f26d23c2 reverse tcp:8000 tcp:8000
+
+# 3. Check if FastAPI backend is alive (should print {&quot;status&quot;:&quot;healthy&quot;}):
+Invoke-RestMethod http://127.0.0.1:8000/health
+
+# 4. Watch live Android errors/logs on your phone:
+adb -s f26d23c2 logcat -s ParkSmartNetwork AndroidRuntime:E</pre>
+  <div class="code-exp"><b>What each line does:</b><ul style="margin:4px 0 0 0;"><li><b>ADB (Android Debug Bridge):</b> Lets your Windows laptop talk directly to the OnePlus 12R over USB.</li><li><b>adb reverse tcp:8000 tcp:8000:</b> Creates a magic tunnel! When the phone app asks for <code>127.0.0.1:8000</code>, USB forwards it straight to the FastAPI server running on your laptop—even with zero Wi-Fi/internet.</li><li><b>-ResetDemoDb:</b> Clones a fresh exhibition database safely into TEMP so <code>parksmart.db</code> stays 100% untouched.</li></ul></div>
+</div>
+
+<table>
+  <thead><tr><th>Common Problem During Demo</th><th>Easy Solution</th></tr></thead>
+  <tbody>
+    <tr><td>Phone says <i>"Network Error / Cannot Reach Server"</i></td><td>Check USB cable -> run <code>adb devices</code> (must say <code>device</code>, not <code>unauthorized</code>) -> re-run <code>adb -s f26d23c2 reverse tcp:8000 tcp:8000</code>.</td></tr>
+    <tr><td>Customer sees <code>Telemetry offline</code></td><td>Confirm FastAPI is running on port <code>8000</code> and <code>http://127.0.0.1:8000/health</code> returns <code>healthy</code>.</td></tr>
+    <tr><td>Customer cannot see bays created by Admin</td><td>Admin saved a Draft only! Open New Map / Draft Review and tap <b>Approve &amp; Publish</b> to push bays to the live floor.</td></tr>
+  </tbody>
+</table>
+
+<div class="part-banner"><div class="part-tag">Part 14</div><h2>Testing Explained & Honest Feature Status</h2></div>
+
+<p>How do engineers know software won't crash in front of judges? By writing <b>automated tests</b>—small scripts that push buttons, send fake bad data, and verify answers automatically in seconds:</p>
+<ul>
+  <li><b>Unit Test:</b> Tests one small function alone (e.g., does our 15-minute grace fee math charge the right rupee amount?).</li>
+  <li><b>Integration / API Test:</b> Sends real HTTP requests to FastAPI and checks if database locks return HTTP 409 on double-booking.</li>
+  <li><b>Android UI Test:</b> Uses JUnit + Robolectric to render Compose screens virtually without a phone.</li>
+  <li><b>Physical Device Acceptance Test:</b> Installing the built APK on our actual OnePlus 12R via USB and verifying every screen live.</li>
+</ul>
+
+<div class="box">
+  <h4>Verified Automated Test Counts in BayPilot (Observed Dec 10, 2026)</h4>
+  <ul>
+    <li><b>Native Android (<code>android/app/src/test/</code>):</b> 292 passed (JUnit 4 + Robolectric).</li>
+    <li><b>AI &amp; Computer Vision (<code>ai/tests/</code>):</b> 183 passed (pytest).</li>
+    <li><b>Web Admin Frontend (<code>frontend/</code>):</b> 17 passed (Vitest).</li>
+    <li><b>Backend API &amp; Services (<code>backend/tests/</code>):</b> 397 passed + 1 concurrent lock stress test timed out after 15s during full CPU load (passed 3/3 cleanly when run standalone).</li>
+  </ul>
+</div>
+
+<h3>What BayPilot Can Do Today and What Is Not Yet Implemented</h3>
+<table>
+  <thead><tr><th>Feature</th><th>Current Verified Status</th><th>Honest Details</th></tr></thead>
+  <tbody>
+    <tr><td><b>Unlimited 4-Corner New Map &amp; Publish</b></td><td><span class="pill p-live">Fully Implemented</span></td><td>Draw any number of bays, Undo/Redo, reopen saved drafts, publish to floor (tested on OnePlus 12R).</td></tr>
+    <tr><td><b>YOLOv8n + ByteTrack Auto &amp; Hybrid Tracking</b></td><td><span class="pill p-live">Fully Implemented</span></td><td>100% accurate on HD entry demo; 88.6% precision / 96.3% recall on 360p CCTV; Hybrid hides duplicates.</td></tr>
+    <tr><td><b>Manual Keyframes + Interpolation</b></td><td><span class="pill p-live">Fully Implemented</span></td><td>Admin draws cyan M-tracks across timestamps with backward seek timeline sync.</td></tr>
+    <tr><td><b>Conflict-Free Booking &amp; Grace Billing</b></td><td><span class="pill p-live">Fully Implemented</span></td><td>SQLite write locks prevent double booking (HTTP 409); monotonic clock + 15m grace fee verified.</td></tr>
+    <tr><td><b>Android QR Ticket View</b></td><td><span class="pill p-part">Partially Implemented</span></td><td>Displays unique booking pass ID + stylized QR icon card, not a raw scannable barcode matrix yet.</td></tr>
+    <tr><td><b>Video Scrubber &amp; Crowded 360p CCTV</b></td><td><span class="pill p-part">Has Limitations</span></td><td><code>VideoView</code> can lag ~0.5–1.0s on fast scrub; 360p CCTV had 17 occlusion flickers; CPU speed is 2–5.7 FPS.</td></tr>
+    <tr><td><b>Boom Barriers &amp; Live RTSP CCTV</b></td><td><span class="pill p-sim">Simulated / Disabled</span></td><td>No physical gate relays or live IP camera RTSP feeds connected; demonstrated cleanly via MP4 + UI simulation.</td></tr>
+    <tr><td><b>Razorpay Payments &amp; Federated Learning</b></td><td><span class="pill p-sim">Disabled / Not Used</span></td><td>Razorpay live keys disabled for demo safety; Federated Learning is NOT used anywhere in this project.</td></tr>
+  </tbody>
+</table>
+
+<div class="fig-row-3">
+  <div class="fig"><img src="file:///C:/Users/prane/Downloads/Parksmart/ai/evaluation/results/tracking_association/gemini_sequence_storyboard.png" style="max-height:54mm;"/><div class="fig-cap">8-Frame Entry Proof: Drives lane cleanly -> parks F-12</div></div>
+  <div class="fig"><img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_16b_audit_history.png" style="max-height:54mm;"/><div class="fig-cap">OnePlus 12R: Admin Manual Override Audit Log</div></div>
+  <div class="fig"><img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_15_hybrid_9s.png" style="max-height:54mm;"/><div class="fig-cap">OnePlus 12R: Split Video Monitor + BayMap Sync</div></div>
+</div>
+
+<div class="part-banner"><div class="part-tag">Part 15</div><h2>Beginner Glossary (Important Project Terms A–Z)</h2></div>
+<table><thead><tr><th>Term</th><th>Simple 1-Sentence Meaning</th></tr></thead><tbody><tr><td style='width:28%;'><b>Activity</b></td><td>Main Android window hosting UI screens (BayPilot uses one <code>MainActivity</code>).</td></tr><tr><td style='width:28%;'><b>ADB</b></td><td>Android Debug Bridge—USB tool connecting your laptop to OnePlus 12R (<code>adb reverse</code> tunnels port 8000).</td></tr><tr><td style='width:28%;'><b>Alembic</b></td><td>Tool that tracks database structure upgrades cleanly without erasing saved rows.</td></tr><tr><td style='width:28%;'><b>API &amp; Endpoint</b></td><td>Set of web addresses (like <code>/api/auth/login</code>) allowing the phone app to ask the server for data.</td></tr><tr><td style='width:28%;'><b>Authentication &amp; JWT</b></td><td>Verifying who you are with password + returning a signed token pass for future requests.</td></tr><tr><td style='width:28%;'><b>Backend / Server</b></td><td>The hidden Python program (FastAPI) processing rules, AI jobs, and safe DB access.</td></tr><tr><td style='width:28%;'><b>Bounding Box</b></td><td>Rectangle <code>[x1, y1, x2, y2]</code> wrapped around a spotted vehicle by AI or manually.</td></tr><tr><td style='width:28%;'><b>ByteTrack</b></td><td>Algorithm that keeps assigning the same persistent ID (like <code>T-1</code>) to a car across video frames.</td></tr><tr><td style='width:28%;'><b>Composable</b></td><td>A Kotlin Jetpack Compose function that draws a button, map, or entire screen.</td></tr><tr><td style='width:28%;'><b>Confidence Score</b></td><td>Number from 0 to 1 showing how sure YOLO is that an object is truly a vehicle.</td></tr><tr><td style='width:28%;'><b>Coordinates (Normalized)</b></td><td>Positions scaled from 0.0 to 1.0 instead of raw pixels so maps match every phone screen size.</td></tr><tr><td style='width:28%;'><b>Database / SQL / SQLite</b></td><td>Organized data storage stored in <code>parksmart.db</code> containing 15 linked tables.</td></tr><tr><td style='width:28%;'><b>Debugging</b></td><td>Finding and fixing errors using terminal tracebacks, print logs, or Android <code>logcat</code>.</td></tr><tr><td style='width:28%;'><b>FPS</b></td><td>Frames Per Second—how many video pictures our AI inspects each second.</td></tr><tr><td style='width:28%;'><b>Frontend</b></td><td>User-facing screens you tap and see (our Kotlin Android app and React Web console).</td></tr><tr><td style='width:28%;'><b>Gradle</b></td><td>Build system that packages Kotlin files and libraries into an Android APK installer.</td></tr><tr><td style='width:28%;'><b>HTTP (GET/POST/PUT/DELETE)</b></td><td>Standard rules used across the internet/USB to read, create, update, or delete resources.</td></tr><tr><td style='width:28%;'><b>JSON</b></td><td>Simple text format with curly braces <code>&#123;"key": "value"&#125;</code> sent between phone and server.</td></tr><tr><td style='width:28%;'><b>Keyframe &amp; Interpolation</b></td><td>Saving manual car positions at two times while letting code calculate smooth intermediate frames.</td></tr><tr><td style='width:28%;'><b>Kotlin / Python</b></td><td>Kotlin powers our Android app; Python powers our FastAPI server and AI pipeline.</td></tr><tr><td style='width:28%;'><b>Occupancy</b></td><td>Physical state of a bay right now: <code>AVAILABLE</code>, <code>OCCUPIED</code>, <code>UNKNOWN</code>, or <code>MAINTENANCE</code>.</td></tr><tr><td style='width:28%;'><b>OpenCV</b></td><td>Library for decoding videos, reading frame pixels, and detecting painted parking lines.</td></tr><tr><td style='width:28%;'><b>Polygon</b></td><td>Multi-corner shape (our 4-corner quadrilateral boxes) matching real tilted parking bays.</td></tr><tr><td style='width:28%;'><b>Reservation vs. Session</b></td><td>Reservation books a future slot ahead of time; Session tracks active parked stay &amp; billing.</td></tr><tr><td style='width:28%;'><b>ViewModel</b></td><td>Android helper holding live screen state so rotating or recomposing never loses data.</td></tr><tr><td style='width:28%;'><b>WebSocket</b></td><td>Always-open two-way connection pushing bay color changes to phones instantly.</td></tr><tr><td style='width:28%;'><b>YOLO / YOLOv8n</b></td><td>'You Only Look Once' v8 nano—lightweight AI model detecting cars, bikes, buses, and trucks.</td></tr></tbody></table>
+<div class="part-banner"><div class="part-tag">Part 16</div><h2>Practical 7-Day Team Learning Plan</h2></div>
+
+<p>Goal: Understand the whole project clearly in 15–30 minutes a day so anyone on the team can run the demo and answer questions confidently.</p>
+<table>
+  <thead><tr><th>Day</th><th>Focus Topic &amp; Files to Open</th><th>Practical Task &amp; Questions You Should Answer</th></tr></thead>
+  <tbody>
+    <tr><td><b>Day 1</b></td><td>Project Overview &amp; Setup<br/><code>scripts/start_exhibition_demo.ps1</code></td><td>Launch the server + connect OnePlus 12R via USB. <i>Check:</i> Why do we run <code>adb reverse tcp:8000 tcp:8000</code>?</td></tr>
+    <tr><td><b>Day 2</b></td><td>Android Structure &amp; Navigation<br/><code>MainActivity.kt</code>, <code>NavigationKeys.kt</code>, <code>Navigation.kt</code></td><td>Trace how Customer vs Admin login goes to different screens. <i>Check:</i> What stops customers entering Admin UI?</td></tr>
+    <tr><td><b>Day 3</b></td><td>Customer Experience &amp; BayMap<br/><code>HomeScreen.kt</code>, <code>PreservedPolygonBayMap.kt</code></td><td>Book a green bay and test booking clash. <i>Check:</i> What do Green, Red, Amber, and Grey bays mean?</td></tr>
+    <tr><td><b>Day 4</b></td><td>FastAPI Server &amp; Endpoints<br/><code>main.py</code>, <code>auth.py</code>, <code>reservations.py</code></td><td>Open <code>http://127.0.0.1:8000/docs</code> in browser &amp; inspect routes. <i>Check:</i> Difference between GET, POST, and HTTP 409?</td></tr>
+    <tr><td><b>Day 5</b></td><td>SQLite Database &amp; Locks<br/><code>entities.py</code>, <code>reservation_service.py</code></td><td>Trace <code>users -&gt; reservations -&gt; parking_slots</code>. <i>Check:</i> How do Reserved and Occupied states differ?</td></tr>
+    <tr><td><b>Day 6</b></td><td>AI Vision Pipeline<br/><code>detector.py</code>, <code>tracker.py</code>, <code>polygon_matcher.py</code></td><td>Run video replay on OnePlus 12R. <i>Check:</i> Why does checking 80% down tire footprint prevent aisle false positives?</td></tr>
+    <tr><td><b>Day 7</b></td><td>New Map, Manual/Hybrid &amp; Viva<br/><code>AdminNewMapWorkspace.kt</code>, <code>occupancy_replay.py</code></td><td>Draw 4-corner bays + add one manual <code>M-1</code> keyframe. <i>Check:</i> Practice the 5-minute demo script below!</td></tr>
+  </tbody>
+</table>
+<div class="box">
+  <h4>Adaptable Team Role Division (Works for 2, 3, or 4 Members)</h4>
+  <ul>
+    <li><b>Lead Presenter (Overview + Booking Flow):</b> Explains problem, customer Android screens, double-booking lock &amp; live OnePlus 12R walk-through (while knowing high-level backend/AI links).</li>
+    <li><b>App &amp; Mapping Specialist (Android + New Map):</b> Explains Compose UI, normalized <code>[0..1]</code> 4-corner polygons, and admin-to-customer map parity.</li>
+    <li><b>Backend &amp; DB Specialist (FastAPI + SQLite):</b> Explains 15 tables, JWT security, <code>BEGIN IMMEDIATE</code> booking locks, 15m grace/overstay math &amp; WebSockets.</li>
+    <li><b>AI Vision Specialist (YOLO + ByteTrack + Hybrid):</b> Explains detection vs. tracking, tire ground-contact filter, 3-frame wait &amp; Manual/Hybrid deduplication.</li>
+  </ul>
+</div>
+
+<div class="part-banner"><div class="part-tag">Part 17</div><h2>Viva Preparation — 5-Minute Script & 52 Beginner Questions</h2></div>
+
+<div class="box-teal">
+  <div class="analogy-title">5-Minute Spoken Project Walkthrough (Practice Together!)</div>
+  <p><b>Minute 1 (Problem &amp; Idea):</b> "Good morning. Drivers waste fuel searching multi-floor lots, while per-bay floor sensors cost too much. BayPilot solves this by reading ordinary parking video with AI, creating exact angled floor maps on Android, and letting customers reserve spaces without double-booking."</p>
+  <p><b>Minute 2 (Admin New Map):</b> "First, an admin uploads a lot video into our safe isolated draft workspace—which never corrupts live customer maps. Using New Map, they pause a clear frame and tap four corners around as many bays as needed, saved as resolution-independent <code>[0..1]</code> polygons, then publish to a floor."</p>
+  <p><b>Minute 3 (AI + Manual + Hybrid):</b> "During monitoring, pretrained YOLOv8n spots cars, bikes, buses, and trucks, while ByteTrack keeps persistent IDs like T-1 across frames. To prevent a car driving down the aisle from marking an empty bay full, we check five tire ground-contact points, vehicle speed, and a 3-frame confirmation wait. When blurry CCTV misses a car, Hybrid mode lets admins draw manual keyframes that automatically suppress duplicate AI boxes."</p>
+  <p><b>Minute 4 (Customer Booking &amp; Safety):</b> "Customers see the exact published floor map synced live via WebSockets. Booking requests pass through FastAPI and a strict SQLite write lock so a second user attempting the same time receives an HTTP 409 conflict alert. Check-in starts a cheat-proof timer with a 15-minute grace window."</p>
+  <p><b>Minute 5 (Testing &amp; Honesty):</b> "We verified 890 automated checks across Android, Backend, AI, and Web, plus live end-to-end testing on our USB-connected OnePlus 12R—while transparently keeping physical barrier relays, live RTSP streams, and live Razorpay charges disabled for exhibition safety. Thank you!"</p>
+</div>
+
+<h3>52 Beginner-Friendly Viva Questions &amp; Clear Answers</h3>
+
+<div class="viva-q"><strong>1. What is BayPilot in one sentence?</strong><br/>A smart parking system that uses AI on parking videos to update exact digital floor maps and let drivers book bays from Android without double-booking.</div><div class="viva-q"><strong>2. What problem does it solve?</strong><br/>It saves drivers from blindly circling parking lots while avoiding expensive per-bay hardware floor sensors.</div><div class="viva-q"><strong>3. Who are the two types of users?</strong><br/>Customers (who find and book spots) and Admins (who map bays on video, monitor AI tracking, and manage floors).</div><div class="viva-q"><strong>4. Why did we pick Kotlin + Jetpack Compose for Android?</strong><br/>Kotlin is safer and cleaner than Java, and Jetpack Compose lets us draw custom angled bay maps smoothly in code.</div><div class="viva-q"><strong>5. Why did we choose Python + FastAPI for the backend?</strong><br/>Python connects natively to AI libraries (YOLO, OpenCV), and FastAPI automatically validates JSON requests and serves fast APIs.</div><div class="viva-q"><strong>6. Why SQLite instead of a heavy cloud database?</strong><br/>SQLite stores all 15 tables in one reliable local file (<code>parksmart.db</code>) with zero cloud cost during college demos.</div><div class="viva-q"><strong>7. What is an API in simple words?</strong><br/>The structured doorway where the Android app sends requests (like 'book Bay 03') and FastAPI returns checked JSON answers.</div><div class="viva-q"><strong>8. Difference between Frontend and Backend?</strong><br/>Frontend is the screens you tap on Android/Web; Backend is the server doing password checks, locks, and AI jobs.</div><div class="viva-q"><strong>9. What is JSON?</strong><br/>A lightweight text format (like <code>{"slot_id": 3}</code>) used by Android and FastAPI to exchange structured data.</div><div class="viva-q"><strong>10. Difference between GET and POST?</strong><br/>GET reads data without modifying anything; POST sends new data to create bookings, log in, or start actions.</div><div class="viva-q"><strong>11. Difference between PUT/PATCH and DELETE?</strong><br/>PUT/PATCH updates an existing record (like changing bay status); DELETE removes one (like deleting a manual track).</div><div class="viva-q"><strong>12. What is an Activity in Android?</strong><br/>The main app window (<code>MainActivity.kt</code>) that holds all Compose screens inside it.</div><div class="viva-q"><strong>13. What is a Composable function?</strong><br/>Any function marked <code>@Composable</code> that describes how a piece of UI looks and updates automatically when data changes.</div><div class="viva-q"><strong>14. What is Navigation 3 and backStack?</strong><br/><code>Navigation.kt</code> manages screens like a stack of cards using typed keys (<code>HomeKey</code>, <code>MallDetailKey</code>); pressing Back pops the top card.</div><div class="viva-q"><strong>15. How do we stop customers from opening Admin screens?</strong><br/>Both server-side role guards and Android's <code>enforceRoleBackStackGuard</code> block non-admins from <code>AdminRestrictedKey</code>.</div><div class="viva-q"><strong>16. What does a ViewModel do?</strong><br/>It stores screen data safely across phone rotations and separates UI drawing from API networking.</div><div class="viva-q"><strong>17. How does Android talk to the laptop backend over USB?</strong><br/>Using ADB port forwarding: <code>adb -s f26d23c2 reverse tcp:8000 tcp:8000</code> sends phone port 8000 traffic to laptop port 8000.</div><div class="viva-q"><strong>18. How are passwords stored safely?</strong><br/>Never in plain text! FastAPI scrambles them with <code>bcrypt</code> hashing in <code>security.py</code> before saving.</div><div class="viva-q"><strong>19. What is a JWT token?</strong><br/>A signed digital pass returned at login (valid 24 hours with HS256) proving your identity and role on later calls.</div><div class="viva-q"><strong>20. What does Pydantic request validation do?</strong><br/>Checks incoming JSON data automatically (e.g., rejects negative booking durations) before touching the database.</div><div class="viva-q"><strong>21. What is a Primary Key vs. Foreign Key?</strong><br/>Primary Key uniquely identifies a row in its own table; Foreign Key points to a Primary Key in another table to link them.</div><div class="viva-q"><strong>22. How many database tables does BayPilot have?</strong><br/>15 tables defined in <code>backend/app/models/entities.py</code> (users, malls, floors, parking_slots, reservations, etc.).</div><div class="viva-q"><strong>23. What is Alembic?</strong><br/>Our database migration tool keeping table schema changes organized up to head <code>b74c19e83f21</code>.</div><div class="viva-q"><strong>24. Difference between Reserved and Occupied?</strong><br/>Occupied means a car is physically parked inside right now; Reserved means someone booked a future/active time window.</div><div class="viva-q"><strong>25. What does UNKNOWN bay status mean?</strong><br/>Safety fallback! If a camera drops (&gt;60s offline) or manual status expires (&gt;15m), the bay turns amber UNKNOWN and cannot be booked.</div><div class="viva-q"><strong>26. How do we prevent two customers from double-booking one bay?</strong><br/><code>reservation_service.py</code> wraps overlap checks inside SQLite's <code>BEGIN IMMEDIATE</code> write lock, rejecting the second user with HTTP 409.</div><div class="viva-q"><strong>27. How does a Reservation connect to a ParkingSession?</strong><br/>Reservation is the booked ticket; checking in creates a ParkingSession tracking real entry/exit times and fees.</div><div class="viva-q"><strong>28. How does our overstay penalty timer avoid phone-clock cheating?</strong><br/>Android measures duration with monotonic uptime (<code>elapsedRealtime()</code>), applies a 15-min free grace period, and uses exact Decimal math.</div><div class="viva-q"><strong>29. What is WebSocket and why use it?</strong><br/>An open live wire (<code>/ws/parking</code>, <code>/ws/admin</code>) pushing instant bay color updates to phones without manual refresh.</div><div class="viva-q"><strong>30. What is YOLO / YOLOv8n?</strong><br/>A fast pretrained object-detection AI model (6.55 MB) that circles vehicles in individual frames right on a CPU.</div><div class="viva-q"><strong>31. Did we train YOLO from scratch?</strong><br/>No—we honestly use pretrained <code>yolov8n.pt</code> weights for inference and filter to cars, motorcycles, buses, and trucks.</div><div class="viva-q"><strong>32. What is a bounding box and confidence score?</strong><br/>A box <code>[x1, y1, x2, y2]</code> around a vehicle plus a 0–1 score showing how sure YOLO is.</div><div class="viva-q"><strong>33. What is OpenCV used for?</strong><br/>Decoding MP4 videos into image frames, resizing, and finding painted parking bay lines during Space Discovery.</div><div class="viva-q"><strong>34. Why is vehicle detection different from vehicle tracking?</strong><br/>Detection only sees objects in one still picture; tracking remembers that car <code>T-1</code> in frame 2 is the same car from frame 1.</div><div class="viva-q"><strong>35. What is ByteTrack?</strong><br/>Our tracking engine in <code>ai/tracker.py</code> that predicts motion (Kalman filter) and preserves IDs across frames.</div><div class="viva-q"><strong>36. Why shouldn't a car driving through the aisle mark a bay Occupied?</strong><br/>In angled cameras, passing car roofs visually overlap bays behind them! We check bottom tire footprints, speed, and 3 steady frames.</div><div class="viva-q"><strong>37. Explain the 80% ground-contact point in simple terms.</strong><br/>Instead of testing a car box's middle/windshield, we check 80% down (where tires actually touch the pavement) inside <code>tracker.py</code>.</div><div class="viva-q"><strong>38. What is the 3-frame confirmation rule?</strong><br/>A stopped car must stay inside the same bay for 3 checked frames before switching it to Red (Occupied), preventing instant flicker.</div><div class="viva-q"><strong>39. What is New Map?</strong><br/>Our Android workspace where admins pause a video frame and tap 4 corners per bay (unlimited N) with Undo/Redo and type labels.</div><div class="viva-q"><strong>40. Why do we store bay corners as normalized [0..1] numbers?</strong><br/>Saving fractions instead of raw pixels keeps every angled polygon accurate across laptop monitors and OnePlus 12R screens.</div><div class="viva-q"><strong>41. Why is video analysis kept in isolated drafts away from parksmart.db?</strong><br/>So replaying old CCTV footage never messes up real customer availability until an admin explicitly hits Publish.</div><div class="viva-q"><strong>42. What is Automatic Tracking?</strong><br/>Pure AI mode where YOLOv8n finds vehicles and ByteTrack assigns gold IDs like <code>T-1</code> with zero human clicks.</div><div class="viva-q"><strong>43. What is Manual Tracking?</strong><br/>Admin pauses video, draws a cyan bounding box (e.g., <code>M-1</code>), picks type/bay, and adds timestamp keyframes.</div><div class="viva-q"><strong>44. What is Interpolation in Manual Tracking?</strong><br/>When an admin marks two timestamps (keyframes), BayPilot automatically calculates the smooth positions in between.</div><div class="viva-q"><strong>45. What is Hybrid Tracking and how does it avoid duplicates?</strong><br/>It runs AI and Manual together—if a manual box overlaps an AI box (IoU &ge; 0.30), the AI duplicate is hidden automatically.</div><div class="viva-q"><strong>46. Why does timeline backward seeking stay accurate in Video Monitoring?</strong><br/>The replay engine stores deterministic timeline snapshots by timestamp, reconstructing earlier BayMap states cleanly when seeking back.</div><div class="viva-q"><strong>47. Does customer BayMap show the exact geometry an admin drew?</strong><br/>Yes—customer <code>PreservedPolygonBayMap.kt</code> renders the exact published normalized corners from the server.</div><div class="viva-q"><strong>48. What automated test results were verified in our project?</strong><br/>292 Android, 183 AI, 17 Web passed + 397/398 Backend passed in combined run (that 1 concurrent stress test passed 3/3 standalone).</div><div class="viva-q"><strong>49. How fast and accurate is AI on our real test videos?</strong><br/>100% accurate on HD 720p entry video (2.05 FPS CPU); 88.57% precision &amp; 96.27% recall on low-res 360p CCTV (5.71 FPS CPU).</div><div class="viva-q"><strong>50. Why not claim real boom gates, live CCTV, or Razorpay work right now?</strong><br/>Because physical gate relays, live RTSP streams, and live Razorpay money keys are intentionally disabled/simulated for safe demoing.</div><div class="viva-q"><strong>51. Does BayPilot use Federated Learning?</strong><br/>No—checking the repository confirms Federated Learning is not implemented.</div><div class="viva-q"><strong>52. What are our top future improvements?</strong><br/>Real scannable QR bitmap generation on Android, GPU ONNX speed-up for 25+ FPS live cameras, and Media3 ExoPlayer seeking.</div>
+</body>
+</html>

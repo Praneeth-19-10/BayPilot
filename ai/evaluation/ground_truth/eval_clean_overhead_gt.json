@@ -1,0 +1,393 @@
+{
+  "schema_version": "bay_gt_v1",
+  "video_file": "eval_clean_overhead.mp4",
+  "frame_index": 0,
+  "frame_width": 960,
+  "frame_height": 540,
+  "bays": [
+    {
+      "gt_id": "N-01",
+      "row": "N",
+      "visibility": "CLEARLY_VISIBLE",
+      "clipped": false,
+      "polygon_px": [
+        [
+          130.45,
+          65.67
+        ],
+        [
+          218.63,
+          66.25
+        ],
+        [
+          217.82,
+          164.4
+        ],
+        [
+          129.36,
+          163.87
+        ]
+      ]
+    },
+    {
+      "gt_id": "N-02",
+      "row": "N",
+      "visibility": "PARTIALLY_OCCLUDED",
+      "clipped": false,
+      "polygon_px": [
+        [
+          218.63,
+          66.25
+        ],
+        [
+          306.74,
+          66.82
+        ],
+        [
+          306.2,
+          164.94
+        ],
+        [
+          217.82,
+          164.4
+        ]
+      ]
+    },
+    {
+      "gt_id": "N-03",
+      "row": "N",
+      "visibility": "CLEARLY_VISIBLE",
+      "clipped": false,
+      "polygon_px": [
+        [
+          306.74,
+          66.82
+        ],
+        [
+          394.78,
+          67.39
+        ],
+        [
+          394.51,
+          165.47
+        ],
+        [
+          306.2,
+          164.94
+        ]
+      ]
+    },
+    {
+      "gt_id": "N-04",
+      "row": "N",
+      "visibility": "CLEARLY_VISIBLE",
+      "clipped": false,
+      "polygon_px": [
+        [
+          394.78,
+          67.39
+        ],
+        [
+          482.74,
+          67.96
+        ],
+        [
+          482.75,
+          166.0
+        ],
+        [
+          394.51,
+          165.47
+        ]
+      ]
+    },
+    {
+      "gt_id": "N-05",
+      "row": "N",
+      "visibility": "PARTIALLY_OCCLUDED",
+      "clipped": false,
+      "polygon_px": [
+        [
+          482.74,
+          67.96
+        ],
+        [
+          570.63,
+          68.53
+        ],
+        [
+          570.91,
+          166.53
+        ],
+        [
+          482.75,
+          166.0
+        ]
+      ]
+    },
+    {
+      "gt_id": "N-06",
+      "row": "N",
+      "visibility": "CLEARLY_VISIBLE",
+      "clipped": false,
+      "polygon_px": [
+        [
+          570.63,
+          68.53
+        ],
+        [
+          658.45,
+          69.1
+        ],
+        [
+          659.0,
+          167.07
+        ],
+        [
+          570.91,
+          166.53
+        ]
+      ]
+    },
+    {
+      "gt_id": "N-07",
+      "row": "N",
+      "visibility": "CLEARLY_VISIBLE",
+      "clipped": false,
+      "polygon_px": [
+        [
+          658.45,
+          69.1
+        ],
+        [
+          746.19,
+          69.67
+        ],
+        [
+          747.02,
+          167.6
+        ],
+        [
+          659.0,
+          167.07
+        ]
+      ]
+    },
+    {
+      "gt_id": "N-08",
+      "row": "N",
+      "visibility": "CLEARLY_VISIBLE",
+      "clipped": false,
+      "polygon_px": [
+        [
+          746.19,
+          69.67
+        ],
+        [
+          833.86,
+          70.24
+        ],
+        [
+          834.97,
+          168.13
+        ],
+        [
+          747.02,
+          167.6
+        ]
+      ]
+    },
+    {
+      "gt_id": "S-01",
+      "row": "S",
+      "visibility": "CLEARLY_VISIBLE",
+      "clipped": false,
+      "polygon_px": [
+        [
+          127.74,
+          310.33
+        ],
+        [
+          216.61,
+          310.8
+        ],
+        [
+          215.75,
+          414.49
+        ],
+        [
+          126.59,
+          414.06
+        ]
+      ]
+    },
+    {
+      "gt_id": "S-02",
+      "row": "S",
+      "visibility": "CLEARLY_VISIBLE",
+      "clipped": false,
+      "polygon_px": [
+        [
+          216.61,
+          310.8
+        ],
+        [
+          305.4,
+          311.28
+        ],
+        [
+          304.83,
+          414.92
+        ],
+        [
+          215.75,
+          414.49
+        ]
+      ]
+    },
+    {
+      "gt_id": "S-03",
+      "row": "S",
+      "visibility": "CLEARLY_VISIBLE",
+      "clipped": false,
+      "polygon_px": [
+        [
+          305.4,
+          311.28
+        ],
+        [
+          394.12,
+          311.75
+        ],
+        [
+          393.84,
+          415.36
+        ],
+        [
+          304.83,
+          414.92
+        ]
+      ]
+    },
+    {
+      "gt_id": "S-04",
+      "row": "S",
+      "visibility": "PARTIALLY_OCCLUDED",
+      "clipped": false,
+      "polygon_px": [
+        [
+          394.12,
+          311.75
+        ],
+        [
+          482.77,
+          312.23
+        ],
+        [
+          482.78,
+          415.79
+        ],
+        [
+          393.84,
+          415.36
+        ]
+      ]
+    },
+    {
+      "gt_id": "S-05",
+      "row": "S",
+      "visibility": "CLEARLY_VISIBLE",
+      "clipped": false,
+      "polygon_px": [
+        [
+          482.77,
+          312.23
+        ],
+        [
+          571.34,
+          312.7
+        ],
+        [
+          571.64,
+          416.22
+        ],
+        [
+          482.78,
+          415.79
+        ]
+      ]
+    },
+    {
+      "gt_id": "S-06",
+      "row": "S",
+      "visibility": "CLEARLY_VISIBLE",
+      "clipped": false,
+      "polygon_px": [
+        [
+          571.34,
+          312.7
+        ],
+        [
+          659.84,
+          313.17
+        ],
+        [
+          660.43,
+          416.65
+        ],
+        [
+          571.64,
+          416.22
+        ]
+      ]
+    },
+    {
+      "gt_id": "S-07",
+      "row": "S",
+      "visibility": "PARTIALLY_OCCLUDED",
+      "clipped": false,
+      "polygon_px": [
+        [
+          659.84,
+          313.17
+        ],
+        [
+          748.26,
+          313.65
+        ],
+        [
+          749.14,
+          417.09
+        ],
+        [
+          660.43,
+          416.65
+        ]
+      ]
+    },
+    {
+      "gt_id": "S-08",
+      "row": "S",
+      "visibility": "CLEARLY_VISIBLE",
+      "clipped": false,
+      "polygon_px": [
+        [
+          748.26,
+          313.65
+        ],
+        [
+          836.61,
+          314.12
+        ],
+        [
+          837.78,
+          417.52
+        ],
+        [
+          749.14,
+          417.09
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2272 @@
+{
+  "schema_version": "tracking_eval_gt_v1",
+  "video_file": "WhatsApp Video 2026-11-25 at 8.38.22 PM.mp4",
+  "domain_category": "REAL_CCTV",
+  "frame_width": 546,
+  "frame_height": 360,
+  "fps": 29.97,
+  "total_frames": 1367,
+  "gt_unique_vehicles": 25,
+  "static_occupied_bays": [
+    "DRAFT-R1-1",
+    "DRAFT-R1-2",
+    "DRAFT-R1-3",
+    "DRAFT-R1-4",
+    "DRAFT-R1-5",
+    "DRAFT-R1-7",
+    "DRAFT-R2-6",
+    "DRAFT-R2-7",
+    "DRAFT-R2-8",
+    "DRAFT-R2-9",
+    "DRAFT-R3-1",
+    "DRAFT-R3-2",
+    "DRAFT-R3-3",
+    "DRAFT-R3-4",
+    "DRAFT-R3-5",
+    "DRAFT-R3-6",
+    "DRAFT-R3-7",
+    "DRAFT-R3-8",
+    "DRAFT-R4-2",
+    "DRAFT-R4-3",
+    "DRAFT-R4-4",
+    "DRAFT-R4-5",
+    "DRAFT-R4-6",
+    "DRAFT-R4-7"
+  ],
+  "notes": "Manually calibrated on 7 keyframes (f=0,445,690,975,1280,1315,1365): 22 static parked vehicles + WA-R1-5 exit at f=690 + WA-MOV-1 aisle pass at f=445 + WA-ENT-1 approach/park in DRAFT-R2-5 at f=1280..1365.",
+  "expected_transitions": [
+    {
+      "draft_space_id": "DRAFT-R1-5",
+      "timestamp_seconds": 23.0,
+      "previous_state": "OCCUPIED",
+      "new_state": "AVAILABLE"
+    },
+    {
+      "draft_space_id": "DRAFT-R2-5",
+      "timestamp_seconds": 43.0,
+      "previous_state": "AVAILABLE",
+      "new_state": "OCCUPIED"
+    }
+  ],
+  "frames": [
+    {
+      "frame_index": 0,
+      "timestamp_seconds": 0.0,
+      "boxes_annotated": true,
+      "must_be_associated": true,
+      "vehicles": [
+        {
+          "gt_track_id": "WA-R1-1",
+          "vehicle_class": "car",
+          "box_px": [
+            10,
+            44,
+            65,
+            96
+          ],
+          "expected_bay_id": "DRAFT-R1-1",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-2",
+          "vehicle_class": "car",
+          "box_px": [
+            66,
+            40,
+            126,
+            94
+          ],
+          "expected_bay_id": "DRAFT-R1-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-3",
+          "vehicle_class": "car",
+          "box_px": [
+            128,
+            39,
+            189,
+            91
+          ],
+          "expected_bay_id": "DRAFT-R1-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-4",
+          "vehicle_class": "car",
+          "box_px": [
+            190,
+            42,
+            254,
+            94
+          ],
+          "expected_bay_id": "DRAFT-R1-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-7",
+          "vehicle_class": "car",
+          "box_px": [
+            355,
+            31,
+            428,
+            92
+          ],
+          "expected_bay_id": "DRAFT-R1-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-6",
+          "vehicle_class": "car",
+          "box_px": [
+            298,
+            91,
+            365,
+            134
+          ],
+          "expected_bay_id": "DRAFT-R2-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-7",
+          "vehicle_class": "car",
+          "box_px": [
+            357,
+            83,
+            429,
+            129
+          ],
+          "expected_bay_id": "DRAFT-R2-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-8",
+          "vehicle_class": "car",
+          "box_px": [
+            421,
+            86,
+            483,
+            127
+          ],
+          "expected_bay_id": "DRAFT-R2-8",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-9",
+          "vehicle_class": "car",
+          "box_px": [
+            479,
+            84,
+            545,
+            126
+          ],
+          "expected_bay_id": "DRAFT-R2-9",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-1",
+          "vehicle_class": "car",
+          "box_px": [
+            2,
+            192,
+            91,
+            261
+          ],
+          "expected_bay_id": "DRAFT-R3-1",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-2",
+          "vehicle_class": "car",
+          "box_px": [
+            82,
+            189,
+            175,
+            258
+          ],
+          "expected_bay_id": "DRAFT-R3-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-3",
+          "vehicle_class": "car",
+          "box_px": [
+            149,
+            197,
+            236,
+            263
+          ],
+          "expected_bay_id": "DRAFT-R3-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-4",
+          "vehicle_class": "car",
+          "box_px": [
+            227,
+            190,
+            316,
+            260
+          ],
+          "expected_bay_id": "DRAFT-R3-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-5",
+          "vehicle_class": "car",
+          "box_px": [
+            310,
+            168,
+            408,
+            249
+          ],
+          "expected_bay_id": "DRAFT-R3-5",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-6",
+          "vehicle_class": "car",
+          "box_px": [
+            395,
+            182,
+            476,
+            249
+          ],
+          "expected_bay_id": "DRAFT-R3-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-7",
+          "vehicle_class": "car",
+          "box_px": [
+            480,
+            175,
+            546,
+            243
+          ],
+          "expected_bay_id": "DRAFT-R3-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-2",
+          "vehicle_class": "car",
+          "box_px": [
+            58,
+            256,
+            155,
+            326
+          ],
+          "expected_bay_id": "DRAFT-R4-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-3",
+          "vehicle_class": "car",
+          "box_px": [
+            145,
+            254,
+            245,
+            328
+          ],
+          "expected_bay_id": "DRAFT-R4-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-4",
+          "vehicle_class": "car",
+          "box_px": [
+            241,
+            247,
+            329,
+            321
+          ],
+          "expected_bay_id": "DRAFT-R4-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-5",
+          "vehicle_class": "car",
+          "box_px": [
+            315,
+            249,
+            409,
+            322
+          ],
+          "expected_bay_id": "DRAFT-R4-5",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-6",
+          "vehicle_class": "car",
+          "box_px": [
+            412,
+            249,
+            495,
+            314
+          ],
+          "expected_bay_id": "DRAFT-R4-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-7",
+          "vehicle_class": "car",
+          "box_px": [
+            486,
+            252,
+            546,
+            322
+          ],
+          "expected_bay_id": "DRAFT-R4-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-5",
+          "vehicle_class": "car",
+          "box_px": [
+            251,
+            31,
+            313,
+            88
+          ],
+          "expected_bay_id": "DRAFT-R1-5",
+          "expected_motion": "STATIONARY"
+        }
+      ],
+      "bay_states": {
+        "DRAFT-R1-6": "AVAILABLE",
+        "DRAFT-R1-8": "AVAILABLE",
+        "DRAFT-R1-9": "AVAILABLE",
+        "DRAFT-R1-1": "OCCUPIED",
+        "DRAFT-R1-2": "OCCUPIED",
+        "DRAFT-R1-3": "OCCUPIED",
+        "DRAFT-R1-4": "OCCUPIED",
+        "DRAFT-R1-5": "OCCUPIED",
+        "DRAFT-R1-7": "OCCUPIED",
+        "DRAFT-R2-2": "AVAILABLE",
+        "DRAFT-R2-3": "AVAILABLE",
+        "DRAFT-R2-4": "AVAILABLE",
+        "DRAFT-R2-5": "AVAILABLE",
+        "DRAFT-R2-6": "OCCUPIED",
+        "DRAFT-R2-7": "OCCUPIED",
+        "DRAFT-R2-8": "OCCUPIED",
+        "DRAFT-R2-9": "OCCUPIED",
+        "DRAFT-R3-1": "OCCUPIED",
+        "DRAFT-R3-2": "OCCUPIED",
+        "DRAFT-R3-3": "OCCUPIED",
+        "DRAFT-R3-4": "OCCUPIED",
+        "DRAFT-R3-5": "OCCUPIED",
+        "DRAFT-R3-6": "OCCUPIED",
+        "DRAFT-R3-7": "OCCUPIED",
+        "DRAFT-R3-8": "OCCUPIED",
+        "DRAFT-R4-2": "OCCUPIED",
+        "DRAFT-R4-3": "OCCUPIED",
+        "DRAFT-R4-4": "OCCUPIED",
+        "DRAFT-R4-5": "OCCUPIED",
+        "DRAFT-R4-6": "OCCUPIED",
+        "DRAFT-R4-7": "OCCUPIED"
+      }
+    },
+    {
+      "frame_index": 445,
+      "timestamp_seconds": 14.8482,
+      "boxes_annotated": true,
+      "must_be_associated": true,
+      "vehicles": [
+        {
+          "gt_track_id": "WA-R1-1",
+          "vehicle_class": "car",
+          "box_px": [
+            10,
+            44,
+            65,
+            96
+          ],
+          "expected_bay_id": "DRAFT-R1-1",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-2",
+          "vehicle_class": "car",
+          "box_px": [
+            66,
+            40,
+            126,
+            94
+          ],
+          "expected_bay_id": "DRAFT-R1-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-3",
+          "vehicle_class": "car",
+          "box_px": [
+            128,
+            39,
+            189,
+            91
+          ],
+          "expected_bay_id": "DRAFT-R1-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-4",
+          "vehicle_class": "car",
+          "box_px": [
+            190,
+            42,
+            254,
+            94
+          ],
+          "expected_bay_id": "DRAFT-R1-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-7",
+          "vehicle_class": "car",
+          "box_px": [
+            355,
+            31,
+            428,
+            92
+          ],
+          "expected_bay_id": "DRAFT-R1-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-6",
+          "vehicle_class": "car",
+          "box_px": [
+            298,
+            91,
+            365,
+            134
+          ],
+          "expected_bay_id": "DRAFT-R2-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-7",
+          "vehicle_class": "car",
+          "box_px": [
+            357,
+            83,
+            429,
+            129
+          ],
+          "expected_bay_id": "DRAFT-R2-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-8",
+          "vehicle_class": "car",
+          "box_px": [
+            421,
+            86,
+            483,
+            127
+          ],
+          "expected_bay_id": "DRAFT-R2-8",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-9",
+          "vehicle_class": "car",
+          "box_px": [
+            479,
+            84,
+            545,
+            126
+          ],
+          "expected_bay_id": "DRAFT-R2-9",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-1",
+          "vehicle_class": "car",
+          "box_px": [
+            2,
+            192,
+            91,
+            261
+          ],
+          "expected_bay_id": "DRAFT-R3-1",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-2",
+          "vehicle_class": "car",
+          "box_px": [
+            82,
+            189,
+            175,
+            258
+          ],
+          "expected_bay_id": "DRAFT-R3-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-3",
+          "vehicle_class": "car",
+          "box_px": [
+            149,
+            197,
+            236,
+            263
+          ],
+          "expected_bay_id": "DRAFT-R3-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-4",
+          "vehicle_class": "car",
+          "box_px": [
+            227,
+            190,
+            316,
+            260
+          ],
+          "expected_bay_id": "DRAFT-R3-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-5",
+          "vehicle_class": "car",
+          "box_px": [
+            310,
+            168,
+            408,
+            249
+          ],
+          "expected_bay_id": "DRAFT-R3-5",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-6",
+          "vehicle_class": "car",
+          "box_px": [
+            395,
+            182,
+            476,
+            249
+          ],
+          "expected_bay_id": "DRAFT-R3-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-7",
+          "vehicle_class": "car",
+          "box_px": [
+            480,
+            175,
+            546,
+            243
+          ],
+          "expected_bay_id": "DRAFT-R3-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-2",
+          "vehicle_class": "car",
+          "box_px": [
+            58,
+            256,
+            155,
+            326
+          ],
+          "expected_bay_id": "DRAFT-R4-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-3",
+          "vehicle_class": "car",
+          "box_px": [
+            145,
+            254,
+            245,
+            328
+          ],
+          "expected_bay_id": "DRAFT-R4-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-4",
+          "vehicle_class": "car",
+          "box_px": [
+            241,
+            247,
+            329,
+            321
+          ],
+          "expected_bay_id": "DRAFT-R4-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-5",
+          "vehicle_class": "car",
+          "box_px": [
+            315,
+            249,
+            409,
+            322
+          ],
+          "expected_bay_id": "DRAFT-R4-5",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-6",
+          "vehicle_class": "car",
+          "box_px": [
+            412,
+            249,
+            495,
+            314
+          ],
+          "expected_bay_id": "DRAFT-R4-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-7",
+          "vehicle_class": "car",
+          "box_px": [
+            486,
+            252,
+            546,
+            322
+          ],
+          "expected_bay_id": "DRAFT-R4-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-5",
+          "vehicle_class": "car",
+          "box_px": [
+            251,
+            31,
+            313,
+            88
+          ],
+          "expected_bay_id": "DRAFT-R1-5",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-MOV-1",
+          "vehicle_class": "car",
+          "box_px": [
+            412,
+            12,
+            502,
+            43
+          ],
+          "expected_bay_id": null,
+          "expected_motion": "MOVING"
+        }
+      ],
+      "bay_states": {
+        "DRAFT-R1-6": "AVAILABLE",
+        "DRAFT-R1-8": "AVAILABLE",
+        "DRAFT-R1-9": "AVAILABLE",
+        "DRAFT-R1-1": "OCCUPIED",
+        "DRAFT-R1-2": "OCCUPIED",
+        "DRAFT-R1-3": "OCCUPIED",
+        "DRAFT-R1-4": "OCCUPIED",
+        "DRAFT-R1-5": "OCCUPIED",
+        "DRAFT-R1-7": "OCCUPIED",
+        "DRAFT-R2-2": "AVAILABLE",
+        "DRAFT-R2-3": "AVAILABLE",
+        "DRAFT-R2-4": "AVAILABLE",
+        "DRAFT-R2-5": "AVAILABLE",
+        "DRAFT-R2-6": "OCCUPIED",
+        "DRAFT-R2-7": "OCCUPIED",
+        "DRAFT-R2-8": "OCCUPIED",
+        "DRAFT-R2-9": "OCCUPIED",
+        "DRAFT-R3-1": "OCCUPIED",
+        "DRAFT-R3-2": "OCCUPIED",
+        "DRAFT-R3-3": "OCCUPIED",
+        "DRAFT-R3-4": "OCCUPIED",
+        "DRAFT-R3-5": "OCCUPIED",
+        "DRAFT-R3-6": "OCCUPIED",
+        "DRAFT-R3-7": "OCCUPIED",
+        "DRAFT-R3-8": "OCCUPIED",
+        "DRAFT-R4-2": "OCCUPIED",
+        "DRAFT-R4-3": "OCCUPIED",
+        "DRAFT-R4-4": "OCCUPIED",
+        "DRAFT-R4-5": "OCCUPIED",
+        "DRAFT-R4-6": "OCCUPIED",
+        "DRAFT-R4-7": "OCCUPIED"
+      }
+    },
+    {
+      "frame_index": 690,
+      "timestamp_seconds": 23.023,
+      "boxes_annotated": true,
+      "must_be_associated": true,
+      "vehicles": [
+        {
+          "gt_track_id": "WA-R1-1",
+          "vehicle_class": "car",
+          "box_px": [
+            10,
+            44,
+            65,
+            96
+          ],
+          "expected_bay_id": "DRAFT-R1-1",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-2",
+          "vehicle_class": "car",
+          "box_px": [
+            66,
+            40,
+            126,
+            94
+          ],
+          "expected_bay_id": "DRAFT-R1-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-3",
+          "vehicle_class": "car",
+          "box_px": [
+            128,
+            39,
+            189,
+            91
+          ],
+          "expected_bay_id": "DRAFT-R1-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-4",
+          "vehicle_class": "car",
+          "box_px": [
+            190,
+            42,
+            254,
+            94
+          ],
+          "expected_bay_id": "DRAFT-R1-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-7",
+          "vehicle_class": "car",
+          "box_px": [
+            355,
+            31,
+            428,
+            92
+          ],
+          "expected_bay_id": "DRAFT-R1-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-6",
+          "vehicle_class": "car",
+          "box_px": [
+            298,
+            91,
+            365,
+            134
+          ],
+          "expected_bay_id": "DRAFT-R2-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-7",
+          "vehicle_class": "car",
+          "box_px": [
+            357,
+            83,
+            429,
+            129
+          ],
+          "expected_bay_id": "DRAFT-R2-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-8",
+          "vehicle_class": "car",
+          "box_px": [
+            421,
+            86,
+            483,
+            127
+          ],
+          "expected_bay_id": "DRAFT-R2-8",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-9",
+          "vehicle_class": "car",
+          "box_px": [
+            479,
+            84,
+            545,
+            126
+          ],
+          "expected_bay_id": "DRAFT-R2-9",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-1",
+          "vehicle_class": "car",
+          "box_px": [
+            2,
+            192,
+            91,
+            261
+          ],
+          "expected_bay_id": "DRAFT-R3-1",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-2",
+          "vehicle_class": "car",
+          "box_px": [
+            82,
+            189,
+            175,
+            258
+          ],
+          "expected_bay_id": "DRAFT-R3-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-3",
+          "vehicle_class": "car",
+          "box_px": [
+            149,
+            197,
+            236,
+            263
+          ],
+          "expected_bay_id": "DRAFT-R3-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-4",
+          "vehicle_class": "car",
+          "box_px": [
+            227,
+            190,
+            316,
+            260
+          ],
+          "expected_bay_id": "DRAFT-R3-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-5",
+          "vehicle_class": "car",
+          "box_px": [
+            310,
+            168,
+            408,
+            249
+          ],
+          "expected_bay_id": "DRAFT-R3-5",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-6",
+          "vehicle_class": "car",
+          "box_px": [
+            395,
+            182,
+            476,
+            249
+          ],
+          "expected_bay_id": "DRAFT-R3-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-7",
+          "vehicle_class": "car",
+          "box_px": [
+            480,
+            175,
+            546,
+            243
+          ],
+          "expected_bay_id": "DRAFT-R3-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-2",
+          "vehicle_class": "car",
+          "box_px": [
+            58,
+            256,
+            155,
+            326
+          ],
+          "expected_bay_id": "DRAFT-R4-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-3",
+          "vehicle_class": "car",
+          "box_px": [
+            145,
+            254,
+            245,
+            328
+          ],
+          "expected_bay_id": "DRAFT-R4-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-4",
+          "vehicle_class": "car",
+          "box_px": [
+            241,
+            247,
+            329,
+            321
+          ],
+          "expected_bay_id": "DRAFT-R4-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-5",
+          "vehicle_class": "car",
+          "box_px": [
+            315,
+            249,
+            409,
+            322
+          ],
+          "expected_bay_id": "DRAFT-R4-5",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-6",
+          "vehicle_class": "car",
+          "box_px": [
+            412,
+            249,
+            495,
+            314
+          ],
+          "expected_bay_id": "DRAFT-R4-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-7",
+          "vehicle_class": "car",
+          "box_px": [
+            486,
+            252,
+            546,
+            322
+          ],
+          "expected_bay_id": "DRAFT-R4-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-5",
+          "vehicle_class": "car",
+          "box_px": [
+            194,
+            0,
+            281,
+            51
+          ],
+          "expected_bay_id": null,
+          "expected_motion": "MOVING"
+        }
+      ],
+      "bay_states": {
+        "DRAFT-R1-6": "AVAILABLE",
+        "DRAFT-R1-8": "AVAILABLE",
+        "DRAFT-R1-9": "AVAILABLE",
+        "DRAFT-R1-1": "OCCUPIED",
+        "DRAFT-R1-2": "OCCUPIED",
+        "DRAFT-R1-3": "OCCUPIED",
+        "DRAFT-R1-4": "OCCUPIED",
+        "DRAFT-R1-5": "AVAILABLE",
+        "DRAFT-R1-7": "OCCUPIED",
+        "DRAFT-R2-2": "AVAILABLE",
+        "DRAFT-R2-3": "AVAILABLE",
+        "DRAFT-R2-4": "AVAILABLE",
+        "DRAFT-R2-5": "AVAILABLE",
+        "DRAFT-R2-6": "OCCUPIED",
+        "DRAFT-R2-7": "OCCUPIED",
+        "DRAFT-R2-8": "OCCUPIED",
+        "DRAFT-R2-9": "OCCUPIED",
+        "DRAFT-R3-1": "OCCUPIED",
+        "DRAFT-R3-2": "OCCUPIED",
+        "DRAFT-R3-3": "OCCUPIED",
+        "DRAFT-R3-4": "OCCUPIED",
+        "DRAFT-R3-5": "OCCUPIED",
+        "DRAFT-R3-6": "OCCUPIED",
+        "DRAFT-R3-7": "OCCUPIED",
+        "DRAFT-R3-8": "OCCUPIED",
+        "DRAFT-R4-2": "OCCUPIED",
+        "DRAFT-R4-3": "OCCUPIED",
+        "DRAFT-R4-4": "OCCUPIED",
+        "DRAFT-R4-5": "OCCUPIED",
+        "DRAFT-R4-6": "OCCUPIED",
+        "DRAFT-R4-7": "OCCUPIED"
+      }
+    },
+    {
+      "frame_index": 975,
+      "timestamp_seconds": 32.5325,
+      "boxes_annotated": true,
+      "must_be_associated": true,
+      "vehicles": [
+        {
+          "gt_track_id": "WA-R1-1",
+          "vehicle_class": "car",
+          "box_px": [
+            10,
+            44,
+            65,
+            96
+          ],
+          "expected_bay_id": "DRAFT-R1-1",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-2",
+          "vehicle_class": "car",
+          "box_px": [
+            66,
+            40,
+            126,
+            94
+          ],
+          "expected_bay_id": "DRAFT-R1-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-3",
+          "vehicle_class": "car",
+          "box_px": [
+            128,
+            39,
+            189,
+            91
+          ],
+          "expected_bay_id": "DRAFT-R1-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-4",
+          "vehicle_class": "car",
+          "box_px": [
+            190,
+            42,
+            254,
+            94
+          ],
+          "expected_bay_id": "DRAFT-R1-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-7",
+          "vehicle_class": "car",
+          "box_px": [
+            355,
+            31,
+            428,
+            92
+          ],
+          "expected_bay_id": "DRAFT-R1-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-6",
+          "vehicle_class": "car",
+          "box_px": [
+            298,
+            91,
+            365,
+            134
+          ],
+          "expected_bay_id": "DRAFT-R2-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-7",
+          "vehicle_class": "car",
+          "box_px": [
+            357,
+            83,
+            429,
+            129
+          ],
+          "expected_bay_id": "DRAFT-R2-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-8",
+          "vehicle_class": "car",
+          "box_px": [
+            421,
+            86,
+            483,
+            127
+          ],
+          "expected_bay_id": "DRAFT-R2-8",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-9",
+          "vehicle_class": "car",
+          "box_px": [
+            479,
+            84,
+            545,
+            126
+          ],
+          "expected_bay_id": "DRAFT-R2-9",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-1",
+          "vehicle_class": "car",
+          "box_px": [
+            2,
+            192,
+            91,
+            261
+          ],
+          "expected_bay_id": "DRAFT-R3-1",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-2",
+          "vehicle_class": "car",
+          "box_px": [
+            82,
+            189,
+            175,
+            258
+          ],
+          "expected_bay_id": "DRAFT-R3-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-3",
+          "vehicle_class": "car",
+          "box_px": [
+            149,
+            197,
+            236,
+            263
+          ],
+          "expected_bay_id": "DRAFT-R3-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-4",
+          "vehicle_class": "car",
+          "box_px": [
+            227,
+            190,
+            316,
+            260
+          ],
+          "expected_bay_id": "DRAFT-R3-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-5",
+          "vehicle_class": "car",
+          "box_px": [
+            310,
+            168,
+            408,
+            249
+          ],
+          "expected_bay_id": "DRAFT-R3-5",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-6",
+          "vehicle_class": "car",
+          "box_px": [
+            395,
+            182,
+            476,
+            249
+          ],
+          "expected_bay_id": "DRAFT-R3-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-7",
+          "vehicle_class": "car",
+          "box_px": [
+            480,
+            175,
+            546,
+            243
+          ],
+          "expected_bay_id": "DRAFT-R3-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-2",
+          "vehicle_class": "car",
+          "box_px": [
+            58,
+            256,
+            155,
+            326
+          ],
+          "expected_bay_id": "DRAFT-R4-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-3",
+          "vehicle_class": "car",
+          "box_px": [
+            145,
+            254,
+            245,
+            328
+          ],
+          "expected_bay_id": "DRAFT-R4-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-4",
+          "vehicle_class": "car",
+          "box_px": [
+            241,
+            247,
+            329,
+            321
+          ],
+          "expected_bay_id": "DRAFT-R4-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-5",
+          "vehicle_class": "car",
+          "box_px": [
+            315,
+            249,
+            409,
+            322
+          ],
+          "expected_bay_id": "DRAFT-R4-5",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-6",
+          "vehicle_class": "car",
+          "box_px": [
+            412,
+            249,
+            495,
+            314
+          ],
+          "expected_bay_id": "DRAFT-R4-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-7",
+          "vehicle_class": "car",
+          "box_px": [
+            486,
+            252,
+            546,
+            322
+          ],
+          "expected_bay_id": "DRAFT-R4-7",
+          "expected_motion": "STATIONARY"
+        }
+      ],
+      "bay_states": {
+        "DRAFT-R1-6": "AVAILABLE",
+        "DRAFT-R1-8": "AVAILABLE",
+        "DRAFT-R1-9": "AVAILABLE",
+        "DRAFT-R1-1": "OCCUPIED",
+        "DRAFT-R1-2": "OCCUPIED",
+        "DRAFT-R1-3": "OCCUPIED",
+        "DRAFT-R1-4": "OCCUPIED",
+        "DRAFT-R1-5": "AVAILABLE",
+        "DRAFT-R1-7": "OCCUPIED",
+        "DRAFT-R2-2": "AVAILABLE",
+        "DRAFT-R2-3": "AVAILABLE",
+        "DRAFT-R2-4": "AVAILABLE",
+        "DRAFT-R2-5": "AVAILABLE",
+        "DRAFT-R2-6": "OCCUPIED",
+        "DRAFT-R2-7": "OCCUPIED",
+        "DRAFT-R2-8": "OCCUPIED",
+        "DRAFT-R2-9": "OCCUPIED",
+        "DRAFT-R3-1": "OCCUPIED",
+        "DRAFT-R3-2": "OCCUPIED",
+        "DRAFT-R3-3": "OCCUPIED",
+        "DRAFT-R3-4": "OCCUPIED",
+        "DRAFT-R3-5": "OCCUPIED",
+        "DRAFT-R3-6": "OCCUPIED",
+        "DRAFT-R3-7": "OCCUPIED",
+        "DRAFT-R3-8": "OCCUPIED",
+        "DRAFT-R4-2": "OCCUPIED",
+        "DRAFT-R4-3": "OCCUPIED",
+        "DRAFT-R4-4": "OCCUPIED",
+        "DRAFT-R4-5": "OCCUPIED",
+        "DRAFT-R4-6": "OCCUPIED",
+        "DRAFT-R4-7": "OCCUPIED"
+      }
+    },
+    {
+      "frame_index": 1280,
+      "timestamp_seconds": 42.7093,
+      "boxes_annotated": true,
+      "must_be_associated": true,
+      "vehicles": [
+        {
+          "gt_track_id": "WA-R1-1",
+          "vehicle_class": "car",
+          "box_px": [
+            10,
+            44,
+            65,
+            96
+          ],
+          "expected_bay_id": "DRAFT-R1-1",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-2",
+          "vehicle_class": "car",
+          "box_px": [
+            66,
+            40,
+            126,
+            94
+          ],
+          "expected_bay_id": "DRAFT-R1-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-3",
+          "vehicle_class": "car",
+          "box_px": [
+            128,
+            39,
+            189,
+            91
+          ],
+          "expected_bay_id": "DRAFT-R1-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-4",
+          "vehicle_class": "car",
+          "box_px": [
+            190,
+            42,
+            254,
+            94
+          ],
+          "expected_bay_id": "DRAFT-R1-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-7",
+          "vehicle_class": "car",
+          "box_px": [
+            355,
+            31,
+            428,
+            92
+          ],
+          "expected_bay_id": "DRAFT-R1-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-6",
+          "vehicle_class": "car",
+          "box_px": [
+            298,
+            91,
+            365,
+            134
+          ],
+          "expected_bay_id": "DRAFT-R2-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-7",
+          "vehicle_class": "car",
+          "box_px": [
+            357,
+            83,
+            429,
+            129
+          ],
+          "expected_bay_id": "DRAFT-R2-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-8",
+          "vehicle_class": "car",
+          "box_px": [
+            421,
+            86,
+            483,
+            127
+          ],
+          "expected_bay_id": "DRAFT-R2-8",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-9",
+          "vehicle_class": "car",
+          "box_px": [
+            479,
+            84,
+            545,
+            126
+          ],
+          "expected_bay_id": "DRAFT-R2-9",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-1",
+          "vehicle_class": "car",
+          "box_px": [
+            2,
+            192,
+            91,
+            261
+          ],
+          "expected_bay_id": "DRAFT-R3-1",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-2",
+          "vehicle_class": "car",
+          "box_px": [
+            82,
+            189,
+            175,
+            258
+          ],
+          "expected_bay_id": "DRAFT-R3-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-3",
+          "vehicle_class": "car",
+          "box_px": [
+            149,
+            197,
+            236,
+            263
+          ],
+          "expected_bay_id": "DRAFT-R3-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-4",
+          "vehicle_class": "car",
+          "box_px": [
+            227,
+            190,
+            316,
+            260
+          ],
+          "expected_bay_id": "DRAFT-R3-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-5",
+          "vehicle_class": "car",
+          "box_px": [
+            310,
+            168,
+            408,
+            249
+          ],
+          "expected_bay_id": "DRAFT-R3-5",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-6",
+          "vehicle_class": "car",
+          "box_px": [
+            395,
+            182,
+            476,
+            249
+          ],
+          "expected_bay_id": "DRAFT-R3-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-7",
+          "vehicle_class": "car",
+          "box_px": [
+            480,
+            175,
+            546,
+            243
+          ],
+          "expected_bay_id": "DRAFT-R3-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-2",
+          "vehicle_class": "car",
+          "box_px": [
+            58,
+            256,
+            155,
+            326
+          ],
+          "expected_bay_id": "DRAFT-R4-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-3",
+          "vehicle_class": "car",
+          "box_px": [
+            145,
+            254,
+            245,
+            328
+          ],
+          "expected_bay_id": "DRAFT-R4-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-4",
+          "vehicle_class": "car",
+          "box_px": [
+            241,
+            247,
+            329,
+            321
+          ],
+          "expected_bay_id": "DRAFT-R4-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-5",
+          "vehicle_class": "car",
+          "box_px": [
+            315,
+            249,
+            409,
+            322
+          ],
+          "expected_bay_id": "DRAFT-R4-5",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-6",
+          "vehicle_class": "car",
+          "box_px": [
+            412,
+            249,
+            495,
+            314
+          ],
+          "expected_bay_id": "DRAFT-R4-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-7",
+          "vehicle_class": "car",
+          "box_px": [
+            486,
+            252,
+            546,
+            322
+          ],
+          "expected_bay_id": "DRAFT-R4-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-ENT-1",
+          "vehicle_class": "car",
+          "box_px": [
+            277,
+            126,
+            379,
+            173
+          ],
+          "expected_bay_id": null,
+          "expected_motion": "MOVING"
+        }
+      ],
+      "bay_states": {
+        "DRAFT-R1-6": "AVAILABLE",
+        "DRAFT-R1-8": "AVAILABLE",
+        "DRAFT-R1-9": "AVAILABLE",
+        "DRAFT-R1-1": "OCCUPIED",
+        "DRAFT-R1-2": "OCCUPIED",
+        "DRAFT-R1-3": "OCCUPIED",
+        "DRAFT-R1-4": "OCCUPIED",
+        "DRAFT-R1-5": "AVAILABLE",
+        "DRAFT-R1-7": "OCCUPIED",
+        "DRAFT-R2-2": "AVAILABLE",
+        "DRAFT-R2-3": "AVAILABLE",
+        "DRAFT-R2-4": "AVAILABLE",
+        "DRAFT-R2-5": "AVAILABLE",
+        "DRAFT-R2-6": "OCCUPIED",
+        "DRAFT-R2-7": "OCCUPIED",
+        "DRAFT-R2-8": "OCCUPIED",
+        "DRAFT-R2-9": "OCCUPIED",
+        "DRAFT-R3-1": "OCCUPIED",
+        "DRAFT-R3-2": "OCCUPIED",
+        "DRAFT-R3-3": "OCCUPIED",
+        "DRAFT-R3-4": "OCCUPIED",
+        "DRAFT-R3-5": "OCCUPIED",
+        "DRAFT-R3-6": "OCCUPIED",
+        "DRAFT-R3-7": "OCCUPIED",
+        "DRAFT-R3-8": "OCCUPIED",
+        "DRAFT-R4-2": "OCCUPIED",
+        "DRAFT-R4-3": "OCCUPIED",
+        "DRAFT-R4-4": "OCCUPIED",
+        "DRAFT-R4-5": "OCCUPIED",
+        "DRAFT-R4-6": "OCCUPIED",
+        "DRAFT-R4-7": "OCCUPIED"
+      }
+    },
+    {
+      "frame_index": 1315,
+      "timestamp_seconds": 43.8772,
+      "boxes_annotated": true,
+      "must_be_associated": false,
+      "vehicles": [
+        {
+          "gt_track_id": "WA-R1-1",
+          "vehicle_class": "car",
+          "box_px": [
+            10,
+            44,
+            65,
+            96
+          ],
+          "expected_bay_id": "DRAFT-R1-1",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-2",
+          "vehicle_class": "car",
+          "box_px": [
+            66,
+            40,
+            126,
+            94
+          ],
+          "expected_bay_id": "DRAFT-R1-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-3",
+          "vehicle_class": "car",
+          "box_px": [
+            128,
+            39,
+            189,
+            91
+          ],
+          "expected_bay_id": "DRAFT-R1-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-4",
+          "vehicle_class": "car",
+          "box_px": [
+            190,
+            42,
+            254,
+            94
+          ],
+          "expected_bay_id": "DRAFT-R1-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-7",
+          "vehicle_class": "car",
+          "box_px": [
+            355,
+            31,
+            428,
+            92
+          ],
+          "expected_bay_id": "DRAFT-R1-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-6",
+          "vehicle_class": "car",
+          "box_px": [
+            298,
+            91,
+            365,
+            134
+          ],
+          "expected_bay_id": "DRAFT-R2-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-7",
+          "vehicle_class": "car",
+          "box_px": [
+            357,
+            83,
+            429,
+            129
+          ],
+          "expected_bay_id": "DRAFT-R2-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-8",
+          "vehicle_class": "car",
+          "box_px": [
+            421,
+            86,
+            483,
+            127
+          ],
+          "expected_bay_id": "DRAFT-R2-8",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-9",
+          "vehicle_class": "car",
+          "box_px": [
+            479,
+            84,
+            545,
+            126
+          ],
+          "expected_bay_id": "DRAFT-R2-9",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-1",
+          "vehicle_class": "car",
+          "box_px": [
+            2,
+            192,
+            91,
+            261
+          ],
+          "expected_bay_id": "DRAFT-R3-1",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-2",
+          "vehicle_class": "car",
+          "box_px": [
+            82,
+            189,
+            175,
+            258
+          ],
+          "expected_bay_id": "DRAFT-R3-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-3",
+          "vehicle_class": "car",
+          "box_px": [
+            149,
+            197,
+            236,
+            263
+          ],
+          "expected_bay_id": "DRAFT-R3-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-4",
+          "vehicle_class": "car",
+          "box_px": [
+            227,
+            190,
+            316,
+            260
+          ],
+          "expected_bay_id": "DRAFT-R3-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-5",
+          "vehicle_class": "car",
+          "box_px": [
+            310,
+            168,
+            408,
+            249
+          ],
+          "expected_bay_id": "DRAFT-R3-5",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-6",
+          "vehicle_class": "car",
+          "box_px": [
+            395,
+            182,
+            476,
+            249
+          ],
+          "expected_bay_id": "DRAFT-R3-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-7",
+          "vehicle_class": "car",
+          "box_px": [
+            480,
+            175,
+            546,
+            243
+          ],
+          "expected_bay_id": "DRAFT-R3-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-2",
+          "vehicle_class": "car",
+          "box_px": [
+            58,
+            256,
+            155,
+            326
+          ],
+          "expected_bay_id": "DRAFT-R4-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-3",
+          "vehicle_class": "car",
+          "box_px": [
+            145,
+            254,
+            245,
+            328
+          ],
+          "expected_bay_id": "DRAFT-R4-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-4",
+          "vehicle_class": "car",
+          "box_px": [
+            241,
+            247,
+            329,
+            321
+          ],
+          "expected_bay_id": "DRAFT-R4-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-5",
+          "vehicle_class": "car",
+          "box_px": [
+            315,
+            249,
+            409,
+            322
+          ],
+          "expected_bay_id": "DRAFT-R4-5",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-6",
+          "vehicle_class": "car",
+          "box_px": [
+            412,
+            249,
+            495,
+            314
+          ],
+          "expected_bay_id": "DRAFT-R4-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-7",
+          "vehicle_class": "car",
+          "box_px": [
+            486,
+            252,
+            546,
+            322
+          ],
+          "expected_bay_id": "DRAFT-R4-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-ENT-1",
+          "vehicle_class": "car",
+          "box_px": [
+            238,
+            108,
+            325,
+            151
+          ],
+          "expected_bay_id": "DRAFT-R2-5",
+          "expected_motion": "MOVING"
+        }
+      ],
+      "bay_states": {
+        "DRAFT-R1-6": "AVAILABLE",
+        "DRAFT-R1-8": "AVAILABLE",
+        "DRAFT-R1-9": "AVAILABLE",
+        "DRAFT-R1-1": "OCCUPIED",
+        "DRAFT-R1-2": "OCCUPIED",
+        "DRAFT-R1-3": "OCCUPIED",
+        "DRAFT-R1-4": "OCCUPIED",
+        "DRAFT-R1-5": "AVAILABLE",
+        "DRAFT-R1-7": "OCCUPIED",
+        "DRAFT-R2-2": "AVAILABLE",
+        "DRAFT-R2-3": "AVAILABLE",
+        "DRAFT-R2-4": "AVAILABLE",
+        "DRAFT-R2-5": "AVAILABLE",
+        "DRAFT-R2-6": "OCCUPIED",
+        "DRAFT-R2-7": "OCCUPIED",
+        "DRAFT-R2-8": "OCCUPIED",
+        "DRAFT-R2-9": "OCCUPIED",
+        "DRAFT-R3-1": "OCCUPIED",
+        "DRAFT-R3-2": "OCCUPIED",
+        "DRAFT-R3-3": "OCCUPIED",
+        "DRAFT-R3-4": "OCCUPIED",
+        "DRAFT-R3-5": "OCCUPIED",
+        "DRAFT-R3-6": "OCCUPIED",
+        "DRAFT-R3-7": "OCCUPIED",
+        "DRAFT-R3-8": "OCCUPIED",
+        "DRAFT-R4-2": "OCCUPIED",
+        "DRAFT-R4-3": "OCCUPIED",
+        "DRAFT-R4-4": "OCCUPIED",
+        "DRAFT-R4-5": "OCCUPIED",
+        "DRAFT-R4-6": "OCCUPIED",
+        "DRAFT-R4-7": "OCCUPIED"
+      }
+    },
+    {
+      "frame_index": 1365,
+      "timestamp_seconds": 45.5455,
+      "boxes_annotated": true,
+      "must_be_associated": true,
+      "vehicles": [
+        {
+          "gt_track_id": "WA-R1-1",
+          "vehicle_class": "car",
+          "box_px": [
+            10,
+            44,
+            65,
+            96
+          ],
+          "expected_bay_id": "DRAFT-R1-1",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-2",
+          "vehicle_class": "car",
+          "box_px": [
+            66,
+            40,
+            126,
+            94
+          ],
+          "expected_bay_id": "DRAFT-R1-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-3",
+          "vehicle_class": "car",
+          "box_px": [
+            128,
+            39,
+            189,
+            91
+          ],
+          "expected_bay_id": "DRAFT-R1-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-4",
+          "vehicle_class": "car",
+          "box_px": [
+            190,
+            42,
+            254,
+            94
+          ],
+          "expected_bay_id": "DRAFT-R1-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R1-7",
+          "vehicle_class": "car",
+          "box_px": [
+            355,
+            31,
+            428,
+            92
+          ],
+          "expected_bay_id": "DRAFT-R1-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-6",
+          "vehicle_class": "car",
+          "box_px": [
+            298,
+            91,
+            365,
+            134
+          ],
+          "expected_bay_id": "DRAFT-R2-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-7",
+          "vehicle_class": "car",
+          "box_px": [
+            357,
+            83,
+            429,
+            129
+          ],
+          "expected_bay_id": "DRAFT-R2-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-8",
+          "vehicle_class": "car",
+          "box_px": [
+            421,
+            86,
+            483,
+            127
+          ],
+          "expected_bay_id": "DRAFT-R2-8",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R2-9",
+          "vehicle_class": "car",
+          "box_px": [
+            479,
+            84,
+            545,
+            126
+          ],
+          "expected_bay_id": "DRAFT-R2-9",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-1",
+          "vehicle_class": "car",
+          "box_px": [
+            2,
+            192,
+            91,
+            261
+          ],
+          "expected_bay_id": "DRAFT-R3-1",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-2",
+          "vehicle_class": "car",
+          "box_px": [
+            82,
+            189,
+            175,
+            258
+          ],
+          "expected_bay_id": "DRAFT-R3-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-3",
+          "vehicle_class": "car",
+          "box_px": [
+            149,
+            197,
+            236,
+            263
+          ],
+          "expected_bay_id": "DRAFT-R3-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-4",
+          "vehicle_class": "car",
+          "box_px": [
+            227,
+            190,
+            316,
+            260
+          ],
+          "expected_bay_id": "DRAFT-R3-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-5",
+          "vehicle_class": "car",
+          "box_px": [
+            310,
+            168,
+            408,
+            249
+          ],
+          "expected_bay_id": "DRAFT-R3-5",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-6",
+          "vehicle_class": "car",
+          "box_px": [
+            395,
+            182,
+            476,
+            249
+          ],
+          "expected_bay_id": "DRAFT-R3-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R3-7",
+          "vehicle_class": "car",
+          "box_px": [
+            480,
+            175,
+            546,
+            243
+          ],
+          "expected_bay_id": "DRAFT-R3-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-2",
+          "vehicle_class": "car",
+          "box_px": [
+            58,
+            256,
+            155,
+            326
+          ],
+          "expected_bay_id": "DRAFT-R4-2",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-3",
+          "vehicle_class": "car",
+          "box_px": [
+            145,
+            254,
+            245,
+            328
+          ],
+          "expected_bay_id": "DRAFT-R4-3",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-4",
+          "vehicle_class": "car",
+          "box_px": [
+            241,
+            247,
+            329,
+            321
+          ],
+          "expected_bay_id": "DRAFT-R4-4",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-5",
+          "vehicle_class": "car",
+          "box_px": [
+            315,
+            249,
+            409,
+            322
+          ],
+          "expected_bay_id": "DRAFT-R4-5",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-6",
+          "vehicle_class": "car",
+          "box_px": [
+            412,
+            249,
+            495,
+            314
+          ],
+          "expected_bay_id": "DRAFT-R4-6",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-R4-7",
+          "vehicle_class": "car",
+          "box_px": [
+            486,
+            252,
+            546,
+            322
+          ],
+          "expected_bay_id": "DRAFT-R4-7",
+          "expected_motion": "STATIONARY"
+        },
+        {
+          "gt_track_id": "WA-ENT-1",
+          "vehicle_class": "car",
+          "box_px": [
+            233,
+            93,
+            304,
+            141
+          ],
+          "expected_bay_id": "DRAFT-R2-5",
+          "expected_motion": "STATIONARY"
+        }
+      ],
+      "bay_states": {
+        "DRAFT-R1-6": "AVAILABLE",
+        "DRAFT-R1-8": "AVAILABLE",
+        "DRAFT-R1-9": "AVAILABLE",
+        "DRAFT-R1-1": "OCCUPIED",
+        "DRAFT-R1-2": "OCCUPIED",
+        "DRAFT-R1-3": "OCCUPIED",
+        "DRAFT-R1-4": "OCCUPIED",
+        "DRAFT-R1-5": "AVAILABLE",
+        "DRAFT-R1-7": "OCCUPIED",
+        "DRAFT-R2-2": "AVAILABLE",
+        "DRAFT-R2-3": "AVAILABLE",
+        "DRAFT-R2-4": "AVAILABLE",
+        "DRAFT-R2-5": "OCCUPIED",
+        "DRAFT-R2-6": "OCCUPIED",
+        "DRAFT-R2-7": "OCCUPIED",
+        "DRAFT-R2-8": "OCCUPIED",
+        "DRAFT-R2-9": "OCCUPIED",
+        "DRAFT-R3-1": "OCCUPIED",
+        "DRAFT-R3-2": "OCCUPIED",
+        "DRAFT-R3-3": "OCCUPIED",
+        "DRAFT-R3-4": "OCCUPIED",
+        "DRAFT-R3-5": "OCCUPIED",
+        "DRAFT-R3-6": "OCCUPIED",
+        "DRAFT-R3-7": "OCCUPIED",
+        "DRAFT-R3-8": "OCCUPIED",
+        "DRAFT-R4-2": "OCCUPIED",
+        "DRAFT-R4-3": "OCCUPIED",
+        "DRAFT-R4-4": "OCCUPIED",
+        "DRAFT-R4-5": "OCCUPIED",
+        "DRAFT-R4-6": "OCCUPIED",
+        "DRAFT-R4-7": "OCCUPIED"
+      }
+    }
+  ]
+}

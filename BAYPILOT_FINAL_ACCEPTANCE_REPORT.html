@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BayPilot — Final Technical Implementation & Physical Device Acceptance Report</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 18mm 15mm 18mm 15mm;
+    }
+    @page :first {
+      margin: 16mm 15mm 16mm 15mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-page: #ffffff;
+      --bg-surface: #f4f6f9;
+      --bg-surface-alt: #eef2f6;
+      --ink-primary: #0b0f17;
+      --ink-secondary: #334155;
+      --ink-muted: #526075;
+      --border: #d5dde7;
+      --border-strong: #94a3b8;
+      --ok-bg: #ecfdf3;
+      --ok-ink: #0f6b3a;
+      --ok-border: #86efac;
+      --warn-bg: #fffbeb;
+      --warn-ink: #92400e;
+      --warn-border: #fcd34d;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: "Segoe UI", "Inter", "Roboto", Arial, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.46;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    a {
+      color: var(--ink-primary);
+      text-decoration: none;
+    }
+
+    /* Cover Page */
+    .cover {
+      min-height: 252mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      padding: 4mm 0 2mm 0;
+    }
+
+    .cover-top {
+      border-top: 3.5pt solid var(--ink-primary);
+      padding-top: 10mm;
+    }
+
+    .doc-kicker {
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 5mm;
+    }
+
+    .cover-title {
+      font-size: 24pt;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+      margin: 0 0 4mm 0;
+    }
+
+    .cover-subtitle {
+      font-size: 13.5pt;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--ink-secondary);
+      margin: 0 0 8mm 0;
+    }
+
+    .verdict-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-surface);
+      border: 1pt solid var(--border-strong);
+      border-left: 4.5pt solid var(--ink-primary);
+      border-radius: 3mm;
+      padding: 5mm 6mm;
+      margin-bottom: 8mm;
+    }
+
+    .verdict-label {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+    }
+
+    .verdict-text {
+      font-size: 10pt;
+      color: var(--ink-secondary);
+      margin-top: 1.5mm;
+    }
+
+    .badge-ready {
+      display: inline-block;
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border: 1pt solid var(--ok-border);
+      font-weight: 800;
+      font-size: 11pt;
+      padding: 2.2mm 5mm;
+      border-radius: 2mm;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+      margin-left: 4mm;
+    }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 2mm;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .meta-table th,
+    .meta-table td {
+      border: 0.75pt solid var(--border);
+      padding: 2.8mm 3.5mm;
+      text-align: left;
+      vertical-align: top;
+      font-size: 8.8pt;
+    }
+
+    .meta-table th {
+      width: 32%;
+      background: var(--bg-surface);
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .meta-table td {
+      color: var(--ink-secondary);
+      word-break: break-word;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 3.5mm;
+      margin-top: 8mm;
+    }
+
+    .kpi-box {
+      background: var(--bg-surface);
+      border: 0.75pt solid var(--border);
+      border-top: 2.5pt solid var(--ink-primary);
+      border-radius: 2mm;
+      padding: 3.5mm 3mm;
+      text-align: center;
+    }
+
+    .kpi-val {
+      font-size: 14pt;
+      font-weight: 800;
+      color: var(--ink-primary);
+      line-height: 1.1;
+    }
+
+    .kpi-cap {
+      font-size: 7.8pt;
+      color: var(--ink-muted);
+      margin-top: 1.2mm;
+      font-weight: 600;
+    }
+
+    .cover-footer {
+      border-top: 0.75pt solid var(--border);
+      padding-top: 4mm;
+      font-size: 8.2pt;
+      color: var(--ink-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Headings & Sections */
+    .toc-page {
+      page-break-after: always;
+    }
+
+    h1.section-banner {
+      font-size: 15pt;
+      font-weight: 800;
+      color: var(--ink-primary);
+      border-bottom: 1.5pt solid var(--ink-primary);
+      padding-bottom: 2mm;
+      margin: 0 0 4.5mm 0;
+    }
+
+    h2 {
+      font-size: 12.2pt;
+      font-weight: 800;
+      color: var(--ink-primary);
+      background: var(--bg-surface);
+      border-left: 3.5pt solid var(--ink-primary);
+      border-bottom: 0.75pt solid var(--border);
+      padding: 2.2mm 3.5mm;
+      margin: 6mm 0 3mm 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 4mm 0 1.8mm 0;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 2.5mm 0;
+      color: var(--ink-secondary);
+    }
+
+    ul, ol {
+      margin: 0 0 3mm 0;
+      padding-left: 5mm;
+      color: var(--ink-secondary);
+    }
+
+    li {
+      margin-bottom: 1.2mm;
+    }
+
+    code {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 8.2pt;
+      background: var(--bg-surface-alt);
+      border: 0.5pt solid var(--border);
+      border-radius: 1mm;
+      padding: 0.2mm 1.1mm;
+      color: var(--ink-primary);
+    }
+
+    /* Table of Contents */
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6mm;
+      margin-bottom: 6mm;
+    }
+
+    .toc-card {
+      background: var(--bg-surface);
+      border: 0.75pt solid var(--border);
+      border-radius: 2.5mm;
+      padding: 3.5mm 4mm;
+    }
+
+    .toc-card-title {
+      font-size: 9pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-primary);
+      border-bottom: 0.75pt solid var(--border);
+      padding-bottom: 1.5mm;
+      margin-bottom: 2.5mm;
+    }
+
+    .toc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 1.2mm 0;
+      border-bottom: 0.5pt dotted var(--border);
+      font-size: 8.6pt;
+    }
+
+    .toc-item:last-child {
+      border-bottom: none;
+    }
+
+    .toc-sec {
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .toc-tag {
+      font-size: 7.5pt;
+      color: var(--ink-muted);
+      font-family: "Consolas", monospace;
+      margin-left: 2mm;
+    }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2.5mm 0 4mm 0;
+      font-size: 8.4pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      border: 0.75pt solid var(--border);
+      padding: 2mm 2.6mm;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.data-table th {
+      background: var(--ink-primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 8.1pt;
+      letter-spacing: 0.02em;
+    }
+
+    table.data-table tr:nth-child(even) td {
+      background: var(--bg-surface);
+    }
+
+    .pill-pass {
+      display: inline-block;
+      background: var(--ok-bg);
+      color: var(--ok-ink);
+      border: 0.6pt solid var(--ok-border);
+      border-radius: 1.2mm;
+      padding: 0.4mm 1.8mm;
+      font-weight: 700;
+      font-size: 7.5pt;
+    }
+
+    .pill-note {
+      display: inline-block;
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+      border: 0.6pt solid var(--warn-border);
+      border-radius: 1.2mm;
+      padding: 0.4mm 1.8mm;
+      font-weight: 700;
+      font-size: 7.5pt;
+    }
+
+    /* Callouts */
+    .callout {
+      background: var(--bg-surface);
+      border: 0.75pt solid var(--border);
+      border-left: 3pt solid var(--ink-primary);
+      border-radius: 2mm;
+      padding: 2.8mm 3.6mm;
+      margin: 2.5mm 0 3.5mm 0;
+      font-size: 8.7pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Figure Layouts */
+    .figure-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5mm;
+      margin: 3mm 0 4.5mm 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .figure-split {
+      display: grid;
+      grid-template-columns: 60mm 1fr;
+      gap: 5mm;
+      align-items: start;
+      margin: 3mm 0 4.5mm 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .figure-box {
+      background: var(--bg-surface);
+      border: 0.75pt solid var(--border);
+      border-radius: 2.2mm;
+      padding: 2.6mm;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .figure-box img {
+      display: block;
+      margin: 0 auto;
+      width: auto;
+      max-width: 100%;
+      height: 96mm;
+      object-fit: contain;
+      border: 0.6pt solid var(--border-strong);
+      border-radius: 1.5mm;
+      background: #ffffff;
+    }
+
+    .figure-split .figure-box img {
+      height: 106mm;
+    }
+
+    .figure-caption {
+      margin-top: 2mm;
+      font-size: 7.9pt;
+      line-height: 1.35;
+      color: var(--ink-secondary);
+      text-align: left;
+    }
+
+    .figure-caption strong {
+      color: var(--ink-primary);
+    }
+
+    .side-notes {
+      background: var(--bg-surface);
+      border: 0.75pt solid var(--border);
+      border-radius: 2.2mm;
+      padding: 3.2mm 3.8mm;
+      font-size: 8.7pt;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    .mono-wrap {
+      font-family: "Consolas", monospace;
+      font-size: 8pt;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================= COVER PAGE ========================= -->
+  <div class="cover">
+    <div>
+      <div class="cover-top">
+        <div class="doc-kicker">Engineering Implementation &amp; Physical Acceptance Record</div>
+        <h1 class="cover-title">BayPilot — AI-Powered Smart Parking &amp; Facility Management System</h1>
+        <div class="cover-subtitle">Final Technical Implementation &amp; Physical Device Acceptance Report</div>
+      </div>
+
+      <div class="verdict-banner">
+        <div>
+          <div class="verdict-label">Exhibition Release Verdict</div>
+          <div class="verdict-text">
+            End-to-end workflow verified on physical hardware (<strong>OnePlus 12R, Android 16</strong>) over an isolated backend runtime, with zero source regressions and preserved production database integrity.
+          </div>
+        </div>
+        <div class="badge-ready">VERDICT: READY</div>
+      </div>
+
+      <table class="meta-table">
+        <tr><th>System Name</th><td>BayPilot Smart Parking &amp; Facility Management Platform (Workspace: <code>C:\Users\prane\Downloads\Parksmart</code>)</td></tr>
+        <tr><th>Report Date &amp; Target</th><td>December 9, 2026 — Exhibition Acceptance Verification Release</td></tr>
+        <tr><th>Core Stack</th><td>FastAPI (Python) + SQLAlchemy / SQLite + YOLOv8n + ByteTrack + Native Android Kotlin / Jetpack Compose</td></tr>
+        <tr><th>Physical Test Device</th><td>OnePlus 12R (Model <code>CPH2585</code> / <code>OP5D35L1</code>, Android <code>16</code>, Display <code>1264 &times; 2780 px</code>, ADB Serial <code>f26d23c2</code>)</td></tr>
+        <tr><th>Debug APK Artifact</th><td><code>android/app/build/outputs/apk/debug/app-debug.apk</code> &middot; <code>24,432,659</code> bytes</td></tr>
+        <tr><th>APK SHA-256 Checksum</th><td class="mono-wrap">D70963B5414774BACF0286A270B6A8386853AC2732CB52ADB3BF30F6F8702743</td></tr>
+        <tr><th>Production DB SHA-256</th><td class="mono-wrap">D00231A094ED01D927F1FD7D8441D43366E674D84226A9E38B308EF20E65B749 (verified unchanged post-test)</td></tr>
+        <tr><th>Operational Safety Scope</th><td>Isolated runtime clone <code>exhibition_demo.db</code>; live RTSP CCTV, Razorpay billing, and physical barrier actuators disabled</td></tr>
+      </table>
+
+      <div class="kpi-strip">
+        <div class="kpi-box">
+          <div class="kpi-val">852 / 852</div>
+          <div class="kpi-cap">Automated Tests Passed</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">31 IDs</div>
+          <div class="kpi-cap">Multi-Vehicle Tracks (CCTV)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">HTTP 409</div>
+          <div class="kpi-cap">Server Conflict Verified</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-val">19 Figs</div>
+          <div class="kpi-cap">OnePlus 12R Evidence</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-footer">
+      <span>BayPilot Final Acceptance Deliverable</span>
+      <span>Isolated Backend Runtime &middot; OnePlus 12R Hardware Verified</span>
+    </div>
+  </div>
+
+  <!-- ========================= TABLE OF CONTENTS ========================= -->
+  <div class="toc-page">
+    <h1 class="section-banner">Table of Contents</h1>
+
+    <div class="toc-grid">
+      <div class="toc-card">
+        <div class="toc-card-title">Sections 1 – 9 (Core Platform &amp; AI Admin)</div>
+        <div class="toc-item"><a href="#sec1" class="toc-sec">1. Project Overview and Objectives</a><span class="toc-tag">&sect;1</span></div>
+        <div class="toc-item"><a href="#sec2" class="toc-sec">2. System Architecture and Technologies</a><span class="toc-tag">&sect;2</span></div>
+        <div class="toc-item"><a href="#sec3" class="toc-sec">3. New Map — Manual Four-Corner Bay Mapping</a><span class="toc-tag">&sect;3</span></div>
+        <div class="toc-item"><a href="#sec4" class="toc-sec">4. Automatic Vehicle Detection &amp; ByteTrack</a><span class="toc-tag">&sect;4</span></div>
+        <div class="toc-item"><a href="#sec5" class="toc-sec">5. Manual Tracking Implementation</a><span class="toc-tag">&sect;5</span></div>
+        <div class="toc-item"><a href="#sec6" class="toc-sec">6. Hybrid Tracking &amp; Duplicate Suppression</a><span class="toc-tag">&sect;6</span></div>
+        <div class="toc-item"><a href="#sec7" class="toc-sec">7. Synchronized Video + BayMap Monitoring</a><span class="toc-tag">&sect;7</span></div>
+        <div class="toc-item"><a href="#sec8" class="toc-sec">8. Automatic Occupancy &amp; Bay Association</a><span class="toc-tag">&sect;8</span></div>
+        <div class="toc-item"><a href="#sec9" class="toc-sec">9. Admin Dashboard &amp; Override Audit</a><span class="toc-tag">&sect;9</span></div>
+      </div>
+
+      <div class="toc-card">
+        <div class="toc-card-title">Sections 10 – 17 (Customer, QA &amp; Verdict)</div>
+        <div class="toc-item"><a href="#sec10" class="toc-sec">10. Customer BayMap &amp; Reservation Flow</a><span class="toc-tag">&sect;10</span></div>
+        <div class="toc-item"><a href="#sec11" class="toc-sec">11. Double-Booking Prevention &amp; API Validation</a><span class="toc-tag">&sect;11</span></div>
+        <div class="toc-item"><a href="#sec12" class="toc-sec">12. Automated Test Results</a><span class="toc-tag">&sect;12</span></div>
+        <div class="toc-item"><a href="#sec13" class="toc-sec">13. Physical OnePlus 12R Acceptance Results</a><span class="toc-tag">&sect;13</span></div>
+        <div class="toc-item"><a href="#sec14" class="toc-sec">14. APK Details and SHA-256 Checksum</a><span class="toc-tag">&sect;14</span></div>
+        <div class="toc-item"><a href="#sec15" class="toc-sec">15. Database Integrity Verification</a><span class="toc-tag">&sect;15</span></div>
+        <div class="toc-item"><a href="#sec16" class="toc-sec">16. Known Limitations &amp; Future Improvements</a><span class="toc-tag">&sect;16</span></div>
+        <div class="toc-item"><a href="#sec17" class="toc-sec">17. Final Exhibition Readiness Verdict</a><span class="toc-tag">&sect;17</span></div>
+      </div>
+    </div>
+
+    <div class="toc-card">
+      <div class="toc-card-title">Index of Physical-Device Screenshot Figures (OnePlus 12R Captures)</div>
+      <div class="toc-grid" style="margin-bottom:0; gap:4mm;">
+        <div>
+          <div class="toc-item"><span><strong>Figure 1:</strong> BayPilot Unified Login Screen</span><span class="toc-tag">&sect;2</span></div>
+          <div class="toc-item"><span><strong>Figure 2:</strong> Operator Dashboard &amp; Live Counts</span><span class="toc-tag">&sect;2</span></div>
+          <div class="toc-item"><span><strong>Figure 3:</strong> New Map Studio Video Selection</span><span class="toc-tag">&sect;3</span></div>
+          <div class="toc-item"><span><strong>Figure 4:</strong> Reference Frame Canvas (1280&times;720)</span><span class="toc-tag">&sect;3</span></div>
+          <div class="toc-item"><span><strong>Figure 5:</strong> Four-Corner Polygon Placement (Bay 01)</span><span class="toc-tag">&sect;3</span></div>
+          <div class="toc-item"><span><strong>Figure 6:</strong> Reopened Persisted 5-Bay Map</span><span class="toc-tag">&sect;3</span></div>
+          <div class="toc-item"><span><strong>Figure 7:</strong> Automatic Aisle Movement (No False Occ.)</span><span class="toc-tag">&sect;4</span></div>
+          <div class="toc-item"><span><strong>Figure 8:</strong> Automatic Parked Bay 02 &amp; Car Icon</span><span class="toc-tag">&sect;4</span></div>
+          <div class="toc-item"><span><strong>Figure 9:</strong> Manual Tracking M-1 Interpolated Aisle</span><span class="toc-tag">&sect;5</span></div>
+        </div>
+        <div>
+          <div class="toc-item"><span><strong>Figure 10:</strong> Manual Tracking M-1 Parked in Bay 03</span><span class="toc-tag">&sect;5</span></div>
+          <div class="toc-item"><span><strong>Figure 11:</strong> Manual Vehicle Exit &rarr; AVAILABLE</span><span class="toc-tag">&sect;5</span></div>
+          <div class="toc-item"><span><strong>Figure 12:</strong> Hybrid Dual Coexistence (T-1 + M-1)</span><span class="toc-tag">&sect;6</span></div>
+          <div class="toc-item"><span><strong>Figure 13:</strong> Hybrid Overlap Suppression (MAN M-1)</span><span class="toc-tag">&sect;6</span></div>
+          <div class="toc-item"><span><strong>Figure 14:</strong> Multi-Vehicle CCTV Monitor (19 Bays)</span><span class="toc-tag">&sect;7</span></div>
+          <div class="toc-item"><span><strong>Figure 15:</strong> Admin Manual Override Audit History</span><span class="toc-tag">&sect;9</span></div>
+          <div class="toc-item"><span><strong>Figure 16:</strong> Customer Exact-Polygon BayMap (L4)</span><span class="toc-tag">&sect;10</span></div>
+          <div class="toc-item"><span><strong>Figure 17:</strong> Customer 1 Reservation (RES-6C5759D7)</span><span class="toc-tag">&sect;10</span></div>
+          <div class="toc-item"><span><strong>Figure 18 &amp; 19:</strong> Customer 2 Conflict Block</span><span class="toc-tag">&sect;11</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================= SECTION 1 ========================= -->
+  <h2 id="sec1">1. Project Overview and Objectives</h2>
+  <p>
+    <strong>BayPilot</strong> is an end-to-end AI-assisted smart parking and facility management platform designed to unify video-based parking bay mapping, multi-object vehicle detection and tracking, operator oversight, and geometry-consistent customer stall reservations. Rather than relying on hardcoded grid schematics or simulated slot lists, BayPilot anchors every administrator action and customer reservation to normalized polygon coordinates derived directly from uploaded parking video frames.
+  </p>
+  <p>The final exhibition release focused on completing and verifying five core engineering objectives:</p>
+  <ul>
+    <li><strong>Unlimited Four-Corner Manual Mapping (New Map):</strong> Enable operators to upload parking videos, scrub to any reference frame, plot <code>N</code> arbitrary quadrilateral parking bays with type metadata (<code>Standard</code>, <code>EV</code>, <code>ADA</code>), edit/undo/redo corners, save drafts, reopen maps intact, and publish verified layouts.</li>
+    <li><strong>Reliable Multi-Modal Vehicle Tracking:</strong> Provide <strong>Automatic</strong> tracking (YOLOv8n + two-stage ByteTrack), <strong>Manual</strong> keyframe tracking for correcting missed detections, and <strong>Hybrid</strong> tracking where manual tracks override overlapping AI tracks without duplicate boxes.</li>
+    <li><strong>Simultaneous Video + BayMap Monitoring:</strong> Render uploaded video playback alongside the geometry-preserving BayMap schematic on a single split screen with backward-seek deterministic state reconstruction.</li>
+    <li><strong>Aisle-Safe Vehicle-to-Bay Association:</strong> Use road-plane ground-contact coordinates, lower-chassis vehicle footprints, foreground masks, and consecutive-frame stationary confirmation so moving aisle traffic does not trigger false <code>OCCUPIED</code> transitions.</li>
+    <li><strong>Server-Authoritative Customer Booking &amp; Conflict Protection:</strong> Expose published bay geometries to customers, prevent booking of <code>OCCUPIED</code>, <code>RESERVED</code>, <code>MAINTENANCE</code>, and <code>UNKNOWN</code> bays, and enforce concurrent booking safety with HTTP <code>409 Conflict</code> validation.</li>
+  </ul>
+
+  <!-- ========================= SECTION 2 ========================= -->
+  <h2 id="sec2">2. System Architecture and Technologies</h2>
+  <p>
+    BayPilot follows a three-tier client-backend-AI architecture styled on mobile with a unified White, Platinum-Slate (<code>#F4F6F9</code>), and Obsidian design system (retaining semantic parking colors strictly for <code>AVAILABLE</code> green, <code>OCCUPIED</code> red, <code>UNKNOWN</code>/<code>RESERVED</code> amber, and <code>MAINTENANCE</code> grey):
+  </p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:18%;">Layer</th>
+        <th style="width:28%;">Core Technologies</th>
+        <th style="width:54%;">Implemented Modules &amp; Responsibilities</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>AI &amp; Vision Pipeline</strong></td>
+        <td>Python, Ultralytics <code>YOLOv8n</code> (<code>yolov8n.pt</code>), OpenCV, NumPy, ByteTrack Kalman Filter</td>
+        <td><code>ai/detector.py</code> (<code>YOLOVehicleDetector</code> filtering COCO classes <code>2, 3, 5, 7</code>), <code>ai/tracker.py</code> (two-stage association, ground-contact &amp; footprint estimation), <code>ai/polygon_matcher.py</code> (1-to-1 bay association &amp; confirmation), <code>ai/evaluation/occupancy_replay.py</code> (Automatic/Manual/Hybrid deterministic replay engine).</td>
+      </tr>
+      <tr>
+        <td><strong>Backend API &amp; Persistence</strong></td>
+        <td>FastAPI, Uvicorn, SQLAlchemy ORM, SQLite / Alembic, JWT Auth</td>
+        <td><code>backend/app/api/routes/space_discovery.py</code> (chunked uploads, manual mapping, replay &amp; publish), <code>reservations.py</code> &amp; <code>reservation_service.py</code> (slot hold validation, HTTP <code>409</code>/<code>400</code> checks), <code>admin.py</code> (slot overrides &amp; <code>audit_logs</code>), <code>models/entities.py</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Native Android Client</strong></td>
+        <td>Kotlin, Jetpack Compose, Material 3, StateFlow ViewModels, Retrofit</td>
+        <td>Unified auth &amp; theme (<code>AuthScreen.kt</code>, <code>Theme.kt</code>), operator portal &amp; New Map canvas (<code>AdminPortalScreen.kt</code>, <code>AdminNewMapWorkspace.kt</code>, <code>AdminViewModel.kt</code>), geometry-preserving maps &amp; customer flow (<code>PreservedPolygonBayMap.kt</code>, <code>ParkingLayoutScreen.kt</code>, <code>ReservationSuccessScreen.kt</code>).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="figure-pair">
+    <div class="figure-box">
+      <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_01_launch.png" alt="Login screen" />
+      <div class="figure-caption"><strong>Figure 1:</strong> BayPilot unified sign-in screen on OnePlus 12R showing Platinum-Slate surface contrast, high-contrast Obsidian actions, and role quick-fill controls for physical testing.</div>
+    </div>
+    <div class="figure-box">
+      <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_02_admin_dashboard.png" alt="Admin dashboard" />
+      <div class="figure-caption"><strong>Figure 2:</strong> Operator Dashboard summarizing real-time facility inventory (<code>Total 20 | Avail 6 | Occup 11 | Other 3</code> on B1) alongside dedicated New Map and Video Mapping workflows.</div>
+    </div>
+  </div>
+
+  <!-- ========================= SECTION 3 ========================= -->
+  <h2 id="sec3">3. New Map — Manual Four-Corner Parking-Bay Mapping</h2>
+  <p>
+    Implemented inside <code>AdminNewMapWorkspace.kt</code> and backed by chunked upload + manual mapping endpoints in <code>space_discovery.py</code>, the <strong>New Map</strong> studio allows administrators to construct authoritative bay geometries without artificial bay-count caps. Operators upload or pick a device video, scrub to a clear reference frame, click <strong>+ Create New Bay</strong>, tap four corners sequentially on the zoomed canvas, adjust bay code/type (<code>Std</code>, <code>EV</code>, <code>ADA</code>), and use <strong>Undo</strong>/<strong>Redo</strong>/<strong>Preview Map</strong> before saving or submitting.
+  </p>
+  <p>
+    Persisted payloads retain original frame dimensions (<code>1280&times;720</code> for Gemini; <code>546&times;360</code> for WhatsApp CCTV), reference timestamp, video SHA-256 checksum, normalized <code>[0..1]</code> corner coordinates, map version, and timestamps so identical polygons reconstruct across portrait and landscape viewports. During acceptance testing, <code>Bay 01..Bay 05</code> were plotted on Level <code>L4</code>, reopened intact via <code>Saved Manual Maps</code> (<code>map-disc-bedd5b7b8de34794</code>), and submitted cleanly.
+  </p>
+
+  <div class="figure-pair">
+    <div class="figure-box">
+      <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_03_new_map.png" alt="New Map upload screen" />
+      <div class="figure-caption"><strong>Figure 3:</strong> New Map Studio video upload entry allowing device selection via Android storage picker before chunked upload to FastAPI.</div>
+    </div>
+    <div class="figure-box">
+      <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_04_new_map_video.png" alt="Loaded reference video frame" />
+      <div class="figure-caption"><strong>Figure 4:</strong> Uploaded <code>gemini_car_entry_parking.mp4</code> (<code>1280&times;720</code>, ref <code>0.0s</code>) ready on the interactive zoom/pan mapping canvas with <code>+ Create New Bay</code> enabled.</div>
+    </div>
+  </div>
+
+  <div class="figure-pair">
+    <div class="figure-box">
+      <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_05_bay01_confirm.png" alt="Four corner placement on Bay 01" />
+      <div class="figure-caption"><strong>Figure 5:</strong> Sequential four-corner vertex placement (<code>1–4</code>) forming quadrilateral <code>Bay 01</code> over stall <code>13</code> prior to tapping <code>Confirm Bay</code>.</div>
+    </div>
+    <div class="figure-box">
+      <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_06_reopened_map.png" alt="Reopened 5-bay manual map" />
+      <div class="figure-caption"><strong>Figure 6:</strong> Reopened map <code>map-disc-bedd5b7b8de34794</code> (<code>5</code> bays: <code>Bay 01..Bay 05</code>, including <code>Bay 03 EV</code> and <code>Bay 04 ADA</code>) with exact polygon coordinates restored.</div>
+    </div>
+  </div>
+
+  <!-- ========================= SECTION 4 ========================= -->
+  <h2 id="sec4">4. Automatic Vehicle Detection and ByteTrack Tracking</h2>
+  <p>
+    Automatic mode executes <code>YOLOVehicleDetector.detect_vehicles_with_status()</code> paired with <code>ByteTrackVehicleTracker.update()</code> across sampled video frames. Class filtering strictly targets road vehicles using COCO class IDs <code>{2: "car", 3: "motorcycle", 5: "bus", 7: "truck"}</code>, separating high-confidence detections from low-confidence candidates for ByteTrack's second-stage Kalman association and stationary anchor recovery.
+  </p>
+  <p>
+    On <code>gemini_car_entry_parking.mp4</code> (replay <code>repl-c12c1745f4344034</code>, <code>60</code> sampled frames at <code>6.0 fps</code>), the detector achieved detections across <code>49/60</code> frames with <code>0.908 fps</code> offline CPU throughput (<code>648.57 ms</code> avg inference latency, <code>155.26 MB</code> peak traced memory). ByteTrack assigned <strong>1 unique track ID (<code>T-1</code>)</strong> across the entire clip with <strong>0 ID switches</strong>, <code>max_lost = 0</code>, and <code>max_recovered = 0</code>.
+  </p>
+
+  <div class="figure-pair">
+    <div class="figure-box">
+      <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_08_auto_aisle_4s.png" alt="Automatic tracking aisle transit" />
+      <div class="figure-caption"><strong>Figure 7:</strong> Automatic Mode at <code>4.1s</code> — entering vehicle tracked as <code>T-1 &middot; car 91% [MOVE]</code> in the driving lane; all <code>5</code> mapped bays stay GREEN <code>AVAILABLE</code> with zero false occupancy.</div>
+    </div>
+    <div class="figure-box">
+      <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_09b_auto_diag.png" alt="Automatic parked transition Bay 02" />
+      <div class="figure-caption"><strong>Figure 8:</strong> Automatic Mode at <code>9.1s</code> — <code>T-1 &middot; car 89% &rarr; Bay 02 [PARK]</code> confirmed stationary inside stall <code>12</code>; Live BayMap updates <code>Bay 02</code> to RED with a car silhouette and <code>T-1</code> tag.</div>
+    </div>
+  </div>
+
+  <!-- ========================= SECTION 5 ========================= -->
+  <h2 id="sec5">5. Manual Tracking Implementation</h2>
+  <p>
+    When camera glare, heavy occlusion, or extreme angles cause AI misses, <strong>Manual Tracking</strong> allows the admin to pause on any frame, tap <strong>+ Add Vehicle Manually</strong>, drag a vehicle bounding box directly over the video, select class (<code>Car</code>, <code>Motorcycle</code>, <code>Bus</code>, <code>Truck</code>), associate a bay or <code>Aisle / Unassigned</code>, append subsequent keyframes, call <strong>Mark Exit Here</strong>, edit/delete tracks, and run deterministic <code>MANUAL_ONLY</code> replay. Manual tracks render in sky-blue/cyan dashed boxes (<code>MAN&middot;INT</code> / <code>MANUAL</code>), clearly distinguishable from AI tracks.
+  </p>
+  <p>
+    On the OnePlus 12R, track <code>M-1</code> (<code>car</code>) was created with keyframe 1 at <code>2.0s</code> (aisle), keyframe 2 at <code>5.6s</code> (parked in <code>Bay 03 EV</code>), and exit at <code>8.2s</code> (<code>60</code> snapshots computed at <code>76.6 fps</code>). Seeking backward from <code>9.1s</code> to <code>6.6s</code> cleanly reconstructed <code>Bay 03 &middot; MAN M-1</code> without retaining later exit or occupied state.
+  </p>
+
+  <div class="figure-pair">
+    <div class="figure-box">
+      <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_11_manual_interp_3s.png" alt="Manual keyframe interpolation" />
+      <div class="figure-caption"><strong>Figure 9:</strong> Manual Tracking at <code>3.5s</code> — interpolated box <code>MANUAL &middot; M-1 &middot; car [MAN&middot;INT]</code> glides along the aisle between <code>2.0s</code> and <code>5.6s</code> keyframes without prematurely occupying bays.</div>
+    </div>
+    <div class="figure-box">
+      <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_12_manual_parked_6s.png" alt="Manual track parked in Bay 03" />
+      <div class="figure-caption"><strong>Figure 10:</strong> Manual Tracking at <code>6.6s</code> — <code>M-1</code> occupies <code>Bay 03</code>; Live BayMap transitions <code>Bay 03</code> to RED <code>OCCUPIED</code> with car icon and sky-blue <code>MAN M-1</code> label.</div>
+    </div>
+  </div>
+
+  <div class="figure-split">
+    <div class="figure-box">
+      <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_13_manual_exited_9s.png" alt="Manual exit back to available" />
+      <div class="figure-caption"><strong>Figure 11:</strong> Manual exit confirmed at <code>9.1s</code> (post-<code>8.2s</code> exit mark); <code>Bay 03</code> clears back to GREEN <code>AVAILABLE</code>.</div>
+    </div>
+    <div class="side-notes">
+      <h3>Verified Manual Tracking Operations</h3>
+      <ul>
+        <li><strong>Track Creation &amp; Keyframes:</strong> Created unique track <code>M-1</code> on Gemini at <code>2.0s</code> and <code>5.6s</code> and <code>M-1</code> on WhatsApp CCTV at <code>14.26s</code>.</li>
+        <li><strong>Linear Keyframe Interpolation:</strong> Smooth bounding-box interpolation rendered between timestamps (<code>[MAN&middot;INT]</code> badge).</li>
+        <li><strong>Exit Confirmation &amp; Seek Determinism:</strong> Marking exit at <code>8.2s</code> cleared <code>Bay 03</code> by <code>9.1s</code>; backward seek to <code>6.6s</code> restored <code>Bay 03 &middot; MAN M-1</code> reliably.</li>
+        <li><strong>Track Management &amp; Deletion:</strong> Created and verified deletion of a second manual track <code>M-2</code> via <code>Manual Tracks</code> UI with immediate backend persistence.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ========================= SECTION 6 ========================= -->
+  <h2 id="sec6">6. Hybrid Tracking and Duplicate Suppression</h2>
+  <p>
+    In <strong>Hybrid</strong> mode, <code>ai/evaluation/occupancy_replay.py</code> runs <code>YOLOVehicleDetector</code> + <code>ByteTrackVehicleTracker</code> normally while giving active manual tracks precedence via <code>_manual_overrides_ai_detection()</code>. An AI track is suppressed for that timestamp whenever: (a) <code>replaces_track_id</code> matches explicitly, (b) bounding-box IoU <code>&ge; 0.30</code>, or (c) normalized center distance <code>&le; 0.055</code> with matching vehicle class. Non-overlapping AI tracks remain unaffected.
+  </p>
+
+  <div class="figure-pair">
+    <div class="figure-box">
+      <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_14_hybrid_6s.png" alt="Hybrid coexistence T-1 and M-1" />
+      <div class="figure-caption"><strong>Figure 12:</strong> Hybrid coexistence on Gemini (<code>6.6s</code>, <code>repl-6b53b69004284232</code>) — gold AI track <code>T-1 &middot; car 91%</code> enters <code>Bay 02</code> while cyan dashed <code>MANUAL &middot; M-1</code> simultaneously occupies <code>Bay 03</code>.</div>
+    </div>
+    <div class="figure-box">
+      <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_21_hybrid_dedup_multivehicle.png" alt="Hybrid deduplication on WhatsApp CCTV" />
+      <div class="figure-caption"><strong>Figure 13:</strong> Hybrid duplicate suppression on multi-vehicle CCTV (<code>15.9s</code>, <code>repl-8d9778a13b334e44</code>) — manual box <code>M-1</code> on <code>B3-15</code> suppresses AI <code>T-1</code> (AI active tracks <code>26 &rarr; 25</code>) while the other <code>25</code> AI tracks run uninterrupted.</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Overlap Threshold Verification:</strong> During Hybrid validation on WhatsApp CCTV (<code>B3-15</code>, bottom row), an initial off-center manual box (<code>norm_box [0.5755, 0.7835, 0.6819, 0.9313]</code>, IoU <code>&lt; 0.30</code> against AI <code>T-1</code>) intentionally left <code>T-1</code> active, preventing false neighbor suppression. Re-drawing <code>M-1</code> over the vehicle body (<code>[0.6076, 0.7225, 0.7485, 0.8879]</code> at <code>14.26s</code>) yielded <code>T-1</code> suppression (<code>AI T-1 = []</code>, <code>transition_reason = MANUAL_TRACK_OVERRIDE</code>) while keeping all adjacent vehicles tracked by ByteTrack.
+  </div>
+
+  <!-- ========================= SECTION 7 ========================= -->
+  <h2 id="sec7">7. Synchronized Video + BayMap Monitoring</h2>
+  <p>
+    Immediately after submitting any manual or AI-assisted layout, the app opens the unified <strong>Video + BayMap Monitor</strong> page featuring a resizable vertical split in portrait (<code>Drag to resize split &middot; Double-tap reset</code>), side-by-side landscape support, transport controls (<code>Play/Pause</code>, <code>Restart</code>, <code>-1s/+1s</code>, <code>0.5x–2.0x</code>), box/ID overlay toggle, real-time detection diagnostics (frame number, timestamp, detections, active/lost/recovered counts, inference FPS, tracker status), and automatic BayMap synchronization.
+  </p>
+  <p>
+    Historical replay runs strictly in isolation from customer-facing inventory (indicated by the amber <code>MONITOR REPLAY (ISOLATED)</code> banner) until an administrator explicitly approves and publishes the layout on the facility floor.
+  </p>
+
+  <div class="figure-split">
+    <div class="figure-box">
+      <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_20_whatsapp_multivehicle_auto.png" alt="WhatsApp CCTV multi-vehicle monitoring" />
+      <div class="figure-caption"><strong>Figure 14:</strong> Multi-vehicle CCTV monitoring (<code>14.3s / 45.6s</code>, <code>Automatic</code>, <code>B3</code> draft with <code>19</code> bays) — simultaneous YOLOv8n + ByteTrack overlays alongside <code>14</code> RED <code>OCCUPIED</code> bays and <code>5</code> GREEN <code>AVAILABLE</code> bays (<code>04, 07, 09, 10, 11</code>).</div>
+    </div>
+    <div class="side-notes">
+      <h3>WhatsApp CCTV Replay Telemetry (<code>repl-bc8f3a4ae327409a</code>)</h3>
+      <table class="data-table" style="margin-top:2mm;">
+        <thead><tr><th>Metric</th><th>Observed Value</th></tr></thead>
+        <tbody>
+          <tr><td>Video Clip</td><td><code>45.7s</code>, <code>546&times;360</code>, <code>29.9 fps</code></td></tr>
+          <tr><td>Sampled Frames Processed</td><td><code>274</code> snapshots</td></tr>
+          <tr><td>Total Processing Time</td><td><code>106.003s</code> (<code>2.585 fps</code>)</td></tr>
+          <tr><td>Avg Inference Latency</td><td><code>175.57 ms</code> (<code>43.66 MB</code> peak RAM)</td></tr>
+          <tr><td>Unique ByteTrack IDs</td><td><code>31</code> persistent IDs across clip</td></tr>
+          <tr><td>Detections / Frame</td><td>Min <code>19</code> &middot; Avg <code>25.5</code> &middot; Max <code>28</code></td></tr>
+          <tr><td>Active Tracks / Frame</td><td>Min <code>18</code> &middot; Avg <code>25.4</code> &middot; Max <code>28</code></td></tr>
+          <tr><td>Occupancy Summary</td><td><code>14</code> Occupied &middot; <code>5</code> Available &middot; <code>0</code> Unknown</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:2mm; font-size:8.2pt;">
+        Every red occupied stall on <code>LIVE BAYMAP &middot; 19 BAYS</code> aligns with visibly parked cars across top, middle, and bottom aisles while bays <code>04, 07, 09, 10, 11</code> stay open green.
+      </p>
+    </div>
+  </div>
+
+  <!-- ========================= SECTION 8 ========================= -->
+  <h2 id="sec8">8. Automatic Occupancy Updates and Vehicle-to-Bay Association</h2>
+  <p>
+    Rather than naively assigning bounding-box centers to nearest slots, <code>ai/tracker.py</code> and <code>ai/polygon_matcher.py</code> perform road-plane geometric association:
+  </p>
+  <ol>
+    <li><strong>Ground-Contact &amp; Chassis Footprint Projection:</strong> Each detection computes a bottom-biased road-contact point (<code>GROUND_CONTACT_Y_FRACTION = 0.80</code>) and lower-chassis footprint box (<code>y = 0.62..0.94</code>, <code>x</code> inset <code>10%</code>) so tall vehicle roofs do not bleed onto adjacent stalls in oblique CCTV angles.</li>
+    <li><strong>1-to-1 Polygon Association &amp; Foreground Verification:</strong> <code>MultiFrameSlotMatcher</code> scores ground-contact containment + chassis overlap against actual mapped quadrilateral coordinates, optionally modulated by shadow-mitigated frame-differencing masks (<code>extract_vehicle_foreground_mask</code>).</li>
+    <li><strong>Kinematics &amp; Multi-Frame Confirmation:</strong> Moving vehicles passing through the lane stay in <code>MOVING</code> state without triggering occupancy; bays enter pending state upon entry and transition to <code>OCCUPIED</code> only after becoming stationary and meeting consecutive-frame confirmation (<code>AVAILABLE &rarr; OCCUPIED</code> at <code>8.83s</code> on Gemini <code>Bay 02</code>). Confirmed departure cleanly restores <code>AVAILABLE</code>.</li>
+  </ol>
+
+  <!-- ========================= SECTION 9 ========================= -->
+  <h2 id="sec9">9. Admin Dashboard and Manual Override Audit</h2>
+  <p>
+    When administrators publish a draft or manual map to an operational floor (tested on Nexus Grand Mall <code>floor_id=6</code> / <code>L4</code>), newly created bays initialize safely as <code>UNKNOWN</code> (<code>SPACE_DISCOVERY_LAYOUT_PUBLISHED</code>, <code>audit_logs.id = 463</code>) so unverified historical playback never falsely advertises availability to customers. Operators then confirm or override individual bay statuses with mandatory operator reasons, recorded atomically in <code>audit_logs</code> (<code>SLOT_STATUS_OVERRIDE</code>) and visible inside <strong>Floor &amp; Cams</strong>.
+  </p>
+
+  <div class="figure-split">
+    <div class="figure-box">
+      <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_16b_audit_history.png" alt="Manual override audit history" />
+      <div class="figure-caption"><strong>Figure 15:</strong> <code>Floor &amp; Cams</code> audit trail displaying timestamped operator overrides (<code>admin@parksmart.com</code>) with old/new states and recorded reasons on <code>L4</code>.</div>
+    </div>
+    <div class="side-notes">
+      <h3>Verified L4 Publication &amp; Override Matrix</h3>
+      <table class="data-table" style="margin-top:2mm;">
+        <thead><tr><th>Bay / Type</th><th>Published</th><th>Audit Reason &amp; Final State</th></tr></thead>
+        <tbody>
+          <tr><td><code>BAY 01</code> (Std)</td><td><code>UNKNOWN</code></td><td><code>Verified clear on-site</code> &rarr; <strong>AVAILABLE</strong> (<code>id=464</code>)</td></tr>
+          <tr><td><code>BAY 02</code> (Std)</td><td><code>UNKNOWN</code></td><td><code>Vehicle parked confirmed</code> &rarr; <strong>OCCUPIED</strong> (<code>id=465</code>)</td></tr>
+          <tr><td><code>BAY 03</code> (EV)</td><td><code>UNKNOWN</code></td><td><code>Verified clear on-site</code> &rarr; <strong>AVAILABLE</strong> (<code>id=466</code>)</td></tr>
+          <tr><td><code>BAY 04</code> (ADA)</td><td><code>UNKNOWN</code></td><td><code>Scheduled bay maintenance</code> &rarr; <strong>MAINTENANCE</strong> (<code>id=467</code>)</td></tr>
+          <tr><td><code>BAY 05</code> (Std)</td><td><code>UNKNOWN</code></td><td>Left unverified &rarr; <strong>UNKNOWN</strong> (non-bookable)</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:8.2pt; margin-top:2mm;">
+        All <code>4</code> manual overrides were confirmed directly inside SQLite <code>audit_logs</code> alongside <code>SPACE_DISCOVERY_LAYOUT_PUBLISHED</code>.
+      </p>
+    </div>
+  </div>
+
+  <!-- ========================= SECTION 10 ========================= -->
+  <h2 id="sec10">10. Customer BayMap and Reservation Workflow</h2>
+  <p>
+    Logging into the customer experience (tested as Customer 1 <strong>Rahul Sharma</strong>, <code>demo@parksmart.com</code>) and opening <strong>Nexus Grand Mall &rarr; L4</strong> renders the identical 5-bay polygon layout published by the operator (<code>BAY 01..BAY 05</code>). Visual semantic rules match the exhibition design requirements verbatim: <code>BAY 01</code> green <code>AVAILABLE</code>, <code>BAY 02</code> red <code>OCCUPIED</code> with a car silhouette oriented to stall geometry, <code>BAY 03</code> green with an EV charging icon, <code>BAY 04</code> grey with a maintenance wrench, and <code>BAY 05</code> amber with a <code>?</code> indicator.
+  </p>
+  <p>
+    Customer 1 selected <code>BAY 01</code>, reviewed time/pricing (<code>07:00 PM – 09:00 PM</code>, <code>&#8377;80 / 2 Hours</code>), and completed reservation hold <strong><code>RES-6C5759D7</code></strong>, verified in <code>exhibition_demo.db</code> (<code>reservations.id = 32</code>, <code>slot_id = 55</code>, <code>user_id = 2</code>, <code>status = PENDING_PAYMENT</code>, <code>audit_logs.id = 468</code>).
+  </p>
+
+  <div class="figure-pair">
+    <div class="figure-box">
+      <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_17_customer_exact_l4.png" alt="Customer exact polygon BayMap on L4" />
+      <div class="figure-caption"><strong>Figure 16:</strong> Customer exact-polygon BayMap on <code>L4</code> rendering identical operator geometry: green <code>BAY 01</code>, red car silhouette <code>BAY 02</code>, green EV <code>BAY 03</code>, maintenance wrench <code>BAY 04</code>, and amber <code>?</code> <code>BAY 05</code>.</div>
+    </div>
+    <div class="figure-box">
+      <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_18_customer_booked.png" alt="Customer 1 reservation confirmation" />
+      <div class="figure-caption"><strong>Figure 17:</strong> Confirmed reservation hold <code>RES-6C5759D7</code> on <code>L4 &middot; BAY 01</code> for Customer 1 (<code>&#8377;80</code>, <code>07:00 PM – 09:00 PM</code>), persisted to the backend database.</div>
+    </div>
+  </div>
+
+  <!-- ========================= SECTION 11 ========================= -->
+  <h2 id="sec11">11. Double-Booking Prevention and API Validation</h2>
+  <p>
+    Signing out and authenticating as Customer 2 (<strong>Priya Nair</strong>, <code>customer2@parksmart.com</code>) verified real-time inventory synchronization and server-authoritative booking guards. Priya's <code>L4</code> deck indicator dropped from <code>2 free</code> to <code>1 free</code>, <code>BAY 01</code> rendered amber <strong>RESERVED</strong> with a calendar badge, and tapping any non-bookable bay triggered clear UI rejections before checkout. Directly issuing authenticated overlapping <code>POST /api/reservations</code> requests verified strict backend enforcement:
+  </p>
+
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Target Bay (L4)</th>
+        <th>Bay State</th>
+        <th>Physical Phone UI Message</th>
+        <th>Server <code>POST /api/reservations</code></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>BAY 01</code> (<code>slot_id=55</code>)</td>
+        <td><code>RESERVED</code></td>
+        <td><code>"Bay BAY 01 is reserved for the selected time window and cannot be reserved."</code></td>
+        <td><span class="pill-pass">HTTP 409</span> Double-book rejected</td>
+      </tr>
+      <tr>
+        <td><code>BAY 02</code> (<code>slot_id=56</code>)</td>
+        <td><code>OCCUPIED</code></td>
+        <td><code>"Bay BAY 02 is currently occupied and cannot be reserved."</code></td>
+        <td><span class="pill-pass">HTTP 409</span> Occupied bay rejected</td>
+      </tr>
+      <tr>
+        <td><code>BAY 04</code> (<code>slot_id=58</code>)</td>
+        <td><code>MAINTENANCE</code></td>
+        <td><code>"Bay BAY 04 is under maintenance and cannot be reserved."</code></td>
+        <td><span class="pill-pass">HTTP 400</span> Maintenance rejected</td>
+      </tr>
+      <tr>
+        <td><code>BAY 05</code> (<code>slot_id=59</code>)</td>
+        <td><code>UNKNOWN</code></td>
+        <td><code>"Bay BAY 05 is sensor offline (status unknown) and cannot be reserved."</code></td>
+        <td><span class="pill-pass">HTTP 409</span> Unknown status rejected</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="figure-pair">
+    <div class="figure-box">
+      <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_19_customer2_l4_reserved.png" alt="Customer 2 L4 showing BAY 01 reserved" />
+      <div class="figure-caption"><strong>Figure 18:</strong> Customer 2 (Priya Nair) viewing <code>L4</code> sees identical polygon geometry with <code>BAY 01</code> immediately marked amber <code>RESERVED</code> following Rahul's hold.</div>
+    </div>
+    <div class="figure-box">
+      <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_19b_customer2_reserved_blocked.png" alt="Customer 2 blocked from booking reserved bay" />
+      <div class="figure-caption"><strong>Figure 19:</strong> Customer 2 tapping reserved <code>BAY 01</code> receives client rejection matching the backend's <code>HTTP 409 Conflict</code> concurrent double-booking guard.</div>
+    </div>
+  </div>
+
+  <!-- ========================= SECTION 12 ========================= -->
+  <h2 id="sec12">12. Automated Test Results</h2>
+  <p>
+    No source files were altered during final physical-device acceptance, preserving the previously verified 852-test automated suite. Automated tests serve as regression coverage only and were treated strictly separately from physical OnePlus 12R acceptance.
+  </p>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Suite</th>
+        <th>Scope Covered</th>
+        <th>Passed</th>
+        <th>Failed / Skipped</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>AI Pipeline Suite</strong></td>
+        <td>YOLOv8n detector states, ByteTrack persistence &amp; recovery, polygon matching, replay determinism, manual/hybrid override rules</td>
+        <td><code>177</code></td>
+        <td><code>0</code></td>
+        <td><span class="pill-pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><strong>FastAPI Backend Suite</strong></td>
+        <td>Auth/RBAC, space-discovery uploads &amp; publish guards, manual tracks, replay endpoints, reservation <code>409</code>/<code>400</code> locking, audit logs</td>
+        <td><code>398</code></td>
+        <td><code>0</code></td>
+        <td><span class="pill-pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><strong>Android Unit Suite</strong></td>
+        <td>ViewModels, state reducers, coordinate transforms, New Map undo/redo geometry validation, debug/release control gating</td>
+        <td><code>277</code></td>
+        <td><code>0</code></td>
+        <td><span class="pill-pass">PASS</span></td>
+      </tr>
+      <tr>
+        <td><strong>Combined Automated Total</strong></td>
+        <td>Full cross-stack regression suite prior to final physical device run</td>
+        <td><strong><code>852</code></strong></td>
+        <td><strong><code>0</code></strong></td>
+        <td><span class="pill-pass">852 PASSED</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ========================= SECTION 13 ========================= -->
+  <h2 id="sec13">13. Physical OnePlus 12R Acceptance Results</h2>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:6%;">#</th>
+        <th style="width:32%;">Physical Verification Item</th>
+        <th style="width:49%;">Observed Device Evidence on <code>f26d23c2</code></th>
+        <th style="width:13%;">Outcome</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>ADB Connection &amp; Port Reverse</td><td><code>f26d23c2</code> (Android <code>16</code>, <code>1264&times;2780</code>), <code>reverse tcp:8000 tcp:8000</code></td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr><td>2</td><td>APK Install &amp; Live Connectivity</td><td>Clean streamed install of verified APK; live <code>FASTAPI LIVE</code> Admin &amp; Customer login</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr><td>3</td><td>New Map 4-Corner Draw &amp; Reopen</td><td>Plotted <code>Bay 01..Bay 05</code> (Std/EV/ADA), reopened <code>map-disc-bedd5b7b8de34794</code> intact</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr><td>4</td><td>Automatic Tracking (Gemini)</td><td><code>T-1</code> tracked cleanly through aisle (<code>0</code> false occ.) &rarr; confirmed <code>Bay 02 OCCUPIED</code></td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr><td>5</td><td>Manual Tracking &amp; Seek Back</td><td><code>M-1</code> aisle interpolation &rarr; <code>Bay 03</code> occupied &rarr; exit <code>AVAILABLE</code>; back-seek restored; <code>M-2</code> deleted</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr><td>6</td><td>Hybrid Coexistence (Gemini)</td><td>AI <code>T-1</code> (<code>Bay 02</code>) and Manual <code>M-1</code> (<code>Bay 03</code>) rendered concurrently in distinct styles</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr><td>7</td><td>Multi-Vehicle CCTV (WhatsApp)</td><td><code>274</code> frames, <code>31</code> Track IDs, <code>19–28</code> vehicles/frame &rarr; <code>14</code> occupied + <code>5</code> available bays</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr><td>8</td><td>Hybrid Duplicate Suppression</td><td>Manual <code>M-1</code> on <code>B3-15</code> suppressed AI <code>T-1</code> (<code>AI 26&rarr;25</code>) while preserving <code>25</code> AI tracks</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr><td>9</td><td>Admin Publish &amp; Override Audit</td><td>Published <code>L4</code> as <code>UNKNOWN</code>, applied <code>4</code> overrides with reasons (<code>audit_logs 463–467</code>)</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr><td>10</td><td>Customer Exact BayMap &amp; Hold</td><td>Identical <code>L4</code> polygons shown; Rahul booked <code>BAY 01</code> (<code>RES-6C5759D7</code>, DB <code>id=32</code>)</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr><td>11</td><td>Conflict &amp; Status Guards</td><td>Priya saw <code>BAY 01 RESERVED</code>; blocked UI &amp; server <code>HTTP 409</code>/<code>400</code> across non-bookable bays</td><td><span class="pill-pass">PASS</span></td></tr>
+      <tr><td>12</td><td>Server Health &amp; Safety Isolation</td><td>Zero unhandled <code>500</code>/tracebacks in server logs; clean port-8000 shutdown</td><td><span class="pill-pass">PASS</span></td></tr>
+    </tbody>
+  </table>
+
+  <!-- ========================= SECTION 14 ========================= -->
+  <h2 id="sec14">14. APK Details and SHA-256 Checksum</h2>
+  <table class="meta-table">
+    <tr><th>Artifact Path</th><td><code>C:\Users\prane\Downloads\Parksmart\android\app\build\outputs\apk\debug\app-debug.apk</code></td></tr>
+    <tr><th>Package Identifier</th><td><code>com.parksmart.app</code> (debug exhibition USB build targeting <code>http://127.0.0.1:8000</code> via ADB reverse)</td></tr>
+    <tr><th>Exact Byte Size</th><td><code>24,432,659</code> bytes</td></tr>
+    <tr><th>Verified SHA-256</th><td class="mono-wrap">D70963B5414774BACF0286A270B6A8386853AC2732CB52ADB3BF30F6F8702743</td></tr>
+    <tr><th>Install Verification</th><td>Matched expected checksum verbatim prior to installation (<code>adb -s f26d23c2 install -r</code>).</td></tr>
+  </table>
+
+  <!-- ========================= SECTION 15 ========================= -->
+  <h2 id="sec15">15. Database Integrity Verification</h2>
+  <p>
+    All physical tests ran against a freshly cloned SQLite instance (<code>%TEMP%\baypilot_exhibition_runtime\exhibition_demo.db</code>) launched by <code>scripts/start_exhibition_demo.ps1</code>, followed by verified teardown (<code>PORT_8000_LISTENING=False</code>). Post-test read-only inspection confirmed zero mutation of production storage:
+  </p>
+  <table class="meta-table">
+    <tr><th>Production DB Path</th><td><code>C:\Users\prane\Downloads\Parksmart\parksmart.db</code></td></tr>
+    <tr><th>Production SHA-256 Baseline</th><td class="mono-wrap">D00231A094ED01D927F1FD7D8441D43366E674D84226A9E38B308EF20E65B749 (exact post-test match)</td></tr>
+    <tr><th>Protected Fixture: Res. #27</th><td>Intact — <code>id=27</code>, <code>reservation_code='RES-E4ED6E67'</code>, <code>slot_id=12</code>, <code>status='CHECKED_IN'</code></td></tr>
+    <tr><th>Protected Fixture: Session #20</th><td>Intact — <code>id=20</code>, <code>session_code='SES-4B030C08'</code>, <code>reservation_id=27</code>, <code>status='ACTIVE'</code>, <code>exit_barrier_status='LOCKED'</code></td></tr>
+    <tr><th>Disabled Production Integrations</th><td>Razorpay checkout disabled (empty test keys, <code>PENDING_PAYMENT</code> hold demo), live RTSP ingestion disabled, physical barrier control disabled.</td></tr>
+  </table>
+
+  <!-- ========================= SECTION 16 ========================= -->
+  <h2 id="sec16">16. Known Limitations and Future Improvements</h2>
+  <ul>
+    <li><strong>Offline CPU Replay Throughput:</strong> On CPU-only laptop execution, full <code>45.7s</code> multi-vehicle CCTV replay (<code>274</code> sampled frames) requires <code>~79–106s</code> (<code>2.59–3.47 fps</code>) before timeline playback begins. Moving YOLO inference to GPU/ONNX Runtime or TensorRT would bring processing to real-time or faster-than-real-time speeds.</li>
+    <li><strong>Long Track Label Clipping on Dense Live BayMap:</strong> In high-density schematics (19 bays side-by-side in <code>LIVE BAYMAP</code>), three-character track IDs (e.g., <code>T-10..T-25</code>) truncate visually to two characters due to compact stall badge width; auto-scaling badge font or tap-tooltip expansion is recommended.</li>
+    <li><strong>SurfaceView Seek Lag:</strong> Android's native <code>VideoView</code> occasionally renders one frame behind rapid programmatic seeks until settled (~0.5–1.0s), though interactive play/pause stays synchronized. Migrating to Media3 <code>ExoPlayer</code> frame-accurate scrubbing would improve scrub responsiveness.</li>
+    <li><strong>Override Dialog Primary Button Contrast:</strong> In the Admin <code>Confirm Override</code> dialog, the primary confirm action text exhibits low dark-on-dark contrast despite remaining clickable and functional; a minor Compose theme token fix will improve readability.</li>
+    <li><strong>Evaluation Coverage Scope:</strong> While WhatsApp multi-vehicle occupancy (<code>14 OCCUPIED</code>, <code>5 AVAILABLE</code>) matched visual lot inspection cleanly, formal per-frame pixel-annotated MOTA/IDF1 benchmarking was not executed on the raw WhatsApp video, and AI-mode vehicle exit transitions rely on Manual Exit testing + automated suites because the <code>10s</code> Gemini video concludes while parked.</li>
+    <li><strong>Hardware &amp; Payment Scope:</strong> Live RTSP camera feeds, Razorpay payment gateway webhooks, and physical barrier actuators remain disabled by safety design pending dedicated hardware staging.</li>
+  </ul>
+
+  <!-- ========================= SECTION 17 ========================= -->
+  <h2 id="sec17">17. Final Exhibition Readiness Verdict</h2>
+  <div class="callout" style="border-left:4.5pt solid #0f6b3a; background:#f8fbf9;">
+    <p style="margin-bottom:2mm;">
+      <strong>FINAL VERDICT: READY FOR EXHIBITION DEMONSTRATION.</strong>
+    </p>
+    <p style="margin-bottom:0;">
+      BayPilot passed every automated regression requirement (<code>852 / 852</code> passed) and demonstrated full end-to-end functional reliability on the connected <strong>OnePlus 12R (<code>CPH2585</code>, Android <code>16</code>)</strong> — spanning four-corner New Map creation &amp; reopening, YOLOv8n + ByteTrack Automatic tracking on both single-car and 26-car CCTV footage, keyframe Manual tracking with backward-seek reconstruction, Hybrid duplicate suppression, Admin override auditing, exact-polygon Customer BayMap visualization, reservation persistence, and server-enforced HTTP <code>409</code> double-booking protection, with zero corruption to the production database.
+    </p>
+  </div>
+
+</body>
+</html>

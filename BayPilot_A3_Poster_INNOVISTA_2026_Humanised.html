@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>BayPilot — INNOVISTA 3.0 A3 Poster (Humanised)</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  html, body {
+    width: 1754px;
+    height: 2480px;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    background: #ffffff;
+    color: #17212B;
+    overflow: hidden;
+  }
+  .page {
+    width: 1754px;
+    height: 2480px;
+    padding: 28px 34px 26px 34px;
+    background: linear-gradient(180deg, #E9EDF2 0%, #F4F6F8 52%, #E9EDF2 100%);
+    border: 6px solid #101720;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .inst-header {
+    text-align: center;
+    padding-bottom: 4px;
+  }
+  .inst-trust {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    color: #657383;
+    text-transform: uppercase;
+  }
+  .inst-name {
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    color: #0B1018;
+    line-height: 1.12;
+    margin-top: 2px;
+  }
+  .inst-sub {
+    font-size: 16px;
+    font-weight: 600;
+    color: #475569;
+    margin-top: 2px;
+  }
+  .dept-pill {
+    display: inline-block;
+    margin-top: 7px;
+    background: #101720;
+    color: #DDF2F0;
+    border: 2px solid #168C89;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 5px 54px;
+    border-radius: 6px;
+    letter-spacing: 0.4px;
+  }
+  .event-title {
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #101720;
+    margin-top: 5px;
+    line-height: 1.05;
+  }
+  .event-sub {
+    font-size: 18px;
+    font-weight: 700;
+    color: #168C89;
+    margin-top: 2px;
+  }
+
+  .project-banner {
+    background: linear-gradient(90deg, #0B1018 0%, #151C25 50%, #0B1018 100%);
+    color: #ffffff;
+    border: 2px solid #168C89;
+    border-bottom: 5px solid #168C89;
+    border-radius: 14px;
+    padding: 13px 26px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(16, 23, 32, 0.22);
+  }
+  .project-title {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    line-height: 1.12;
+    color: #FFFFFF;
+  }
+  .project-subtitle {
+    font-size: 19px;
+    font-weight: 500;
+    color: #DDF2F0;
+    margin-top: 4px;
+  }
+
+  .row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .row-arch {
+    display: grid;
+    grid-template-columns: 1.66fr 1fr;
+    gap: 16px;
+  }
+  .row-3-eq {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 15px;
+  }
+  .row-res {
+    display: grid;
+    grid-template-columns: 0.88fr 0.90fr 1.72fr;
+    gap: 14px;
+  }
+
+  .card {
+    background: #FFFFFF;
+    border: 2px solid #151C25;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-hdr {
+    background: #101720;
+    color: #FFFFFF;
+    border-bottom: 3px solid #168C89;
+    font-size: 21px;
+    font-weight: 800;
+    text-align: center;
+    padding: 6px 14px;
+    letter-spacing: 0.3px;
+  }
+  .card-body {
+    padding: 11px 16px;
+    font-size: 15.8px;
+    line-height: 1.40;
+    color: #17212B;
+    flex: 1;
+  }
+  .card-body ul {
+    list-style: none;
+  }
+  .card-body li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 6px;
+  }
+  .card-body li:last-child {
+    margin-bottom: 0;
+  }
+  .card-body li::before {
+    content: "■";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 11px;
+    color: #168C89;
+    line-height: 22px;
+  }
+  .b { font-weight: 700; color: #0B1018; }
+
+  .arch-flow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 10px 8px 6px 8px;
+    height: 100%;
+  }
+  .arch-node {
+    border-radius: 10px;
+    padding: 10px 9px;
+    text-align: center;
+    border: 2px solid #168C89;
+    flex: 1;
+    min-height: 112px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+  }
+  .arch-node .ntitle { font-size: 15px; font-weight: 800; color: #17212B; }
+  .arch-node .nsub { font-size: 12.2px; font-weight: 600; color: #475569; line-height: 1.28; }
+  .n-dark { background: #101720; border-color: #168C89; }
+  .n-dark .ntitle { color: #FFFFFF; }
+  .n-dark .nsub { color: #DDF2F0; }
+  .n-slate { background: #F4F6F8; border-color: #151C25; }
+  .n-mint { background: #DDF2F0; border-color: #168C89; }
+  .arch-arrow {
+    font-size: 22px;
+    font-weight: 900;
+    color: #168C89;
+    flex: 0 0 auto;
+  }
+  .arch-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1.18;
+  }
+  .arch-mini {
+    background: #F4F6F8;
+    border: 1.8px solid #168C89;
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 12.4px;
+    font-weight: 700;
+    color: #17212B;
+    text-align: left;
+    line-height: 1.25;
+  }
+  .arch-caption {
+    background: #E9EDF2;
+    border-top: 1.5px solid #D8E0E8;
+    padding: 6px 14px;
+    font-size: 13.6px;
+    font-weight: 700;
+    color: #101720;
+    text-align: center;
+  }
+
+  .algo-strip {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 12px 14px;
+  }
+  .algo-step {
+    flex: 1;
+    border-radius: 9px;
+    border: 2px solid #8eaab8;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+  }
+  .algo-hdr {
+    font-size: 14.5px;
+    font-weight: 800;
+    text-align: center;
+    padding: 6px 5px;
+    border-bottom: 1.5px solid rgba(0,0,0,0.1);
+  }
+  .algo-list {
+    padding: 8px 9px;
+    font-size: 13px;
+    line-height: 1.34;
+    color: #17212B;
+    list-style: none;
+  }
+  .algo-list li {
+    padding-left: 12px;
+    position: relative;
+    margin-bottom: 5px;
+  }
+  .algo-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    font-weight: 900;
+    color: #168C89;
+  }
+  .c1 { border-color: #657383; } .c1 .algo-hdr { background: #E9EDF2; color: #17212B; }
+  .c2 { border-color: #168C89; } .c2 .algo-hdr { background: #DDF2F0; color: #101720; }
+  .c3 { border-color: #D97706; } .c3 .algo-hdr { background: #FEF3C7; color: #17212B; }
+  .c4 { border-color: #0891B2; } .c4 .algo-hdr { background: #CFFAFE; color: #101720; }
+  .c5 { border-color: #16A34A; } .c5 .algo-hdr { background: #DCFCE7; color: #101720; }
+  .c6 { border-color: #101720; } .c6 .algo-hdr { background: #151C25; color: #FFFFFF; }
+  .algo-arrow {
+    display: flex;
+    align-items: center;
+    font-size: 20px;
+    font-weight: 900;
+    color: #168C89;
+  }
+
+  .sub-box {
+    border: 1.8px solid #151C25;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #FFFFFF;
+    display: flex;
+    flex-direction: column;
+  }
+  .sub-hdr {
+    background: #DDF2F0;
+    color: #101720;
+    font-size: 16.5px;
+    font-weight: 800;
+    text-align: center;
+    padding: 5px 8px;
+    border-bottom: 2px solid #168C89;
+  }
+  table.clean {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+    font-size: 13.2px;
+  }
+  table.clean th {
+    background: #151C25;
+    color: #FFFFFF;
+    text-align: left;
+    padding: 7px 9px;
+    font-weight: 700;
+  }
+  table.clean td {
+    padding: 7px 9px;
+    border-bottom: 1px solid #D8E0E8;
+    color: #17212B;
+    font-weight: 600;
+  }
+  table.clean tr:nth-child(even) td {
+    background: #F4F6F8;
+  }
+  .val-r {
+    text-align: right;
+    font-weight: 800 !important;
+    color: #168C89 !important;
+  }
+  .val-warn {
+    text-align: right;
+    font-weight: 800 !important;
+    color: #D97706 !important;
+  }
+
+  .evidence-grid {
+    display: grid;
+    grid-template-columns: 0.62fr 0.62fr 1.18fr;
+    gap: 8px;
+    padding: 8px;
+    background: #F4F6F8;
+    align-items: stretch;
+    flex: 1;
+  }
+  .ev-item {
+    background: #FFFFFF;
+    border: 1.5px solid #D8E0E8;
+    border-radius: 7px;
+    padding: 5px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .ev-item img {
+    height: 292px;
+    width: 100%;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    border-radius: 4px;
+  }
+  .ev-cap {
+    font-size: 11.4px;
+    font-weight: 700;
+    color: #17212B;
+    margin-top: 4px;
+    line-height: 1.15;
+  }
+
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  .feat-tile {
+    background: #F4F6F8;
+    border: 1.5px solid #D8E0E8;
+    border-radius: 8px;
+    padding: 7px 5px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .feat-ico {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #101720;
+    border: 2px solid #168C89;
+    color: #DDF2F0;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .feat-lbl {
+    font-size: 12.6px;
+    font-weight: 700;
+    color: #17212B;
+    line-height: 1.15;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 16px;
+  }
+  .team-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 17px;
+    font-weight: 800;
+    color: #17212B;
+    padding: 2px 6px;
+  }
+  .guide-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-align: center;
+    font-size: 22px;
+    font-weight: 800;
+    color: #17212B;
+    min-height: 92px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 1. INSTITUTIONAL HEADER -->
+  <div class="inst-header">
+    <div class="inst-trust">SRI KRISHNADEVARAYA EDUCATIONAL TRUST</div>
+    <div class="inst-name">SIR M. VISVESVARAYA INSTITUTE OF TECHNOLOGY</div>
+    <div class="inst-sub">(Affiliated to VTU-Belagavi, Recognized by AICTE and Accredited by NAAC)</div>
+    <div class="dept-pill">Department of Information Science and Engineering</div>
+    <div class="event-title">INNOVISTA 3.0 – 2026</div>
+    <div class="event-sub">5th Semester Engineering Project Exhibition</div>
+  </div>
+
+  <!-- 2. PROJECT TITLE BANNER -->
+  <div class="project-banner">
+    <div class="project-title">BayPilot — Turning Parking Videos Into Live, Bookable Floor Maps</div>
+    <div class="project-subtitle">AI Vehicle Tracking, Custom 4-Corner Video Bay Mapping &amp; Double-Booking-Free Phone Reservations</div>
+  </div>
+
+  <!-- 3. PROBLEM STATEMENT & OBJECTIVES -->
+  <div class="row-2">
+    <div class="card">
+      <div class="card-hdr">Why We Built This (The Problem)</div>
+      <div class="card-body">
+        Drivers in malls and campuses waste fuel circling lots because signs never show which exact bay is free, while floor sensors over every spot are too costly to install. Simple camera scripts also fail outdoors—marking an empty spot as "Full" just because a car drives past it—and weak booking apps let two people reserve the same bay at once. <span class="b">BayPilot solves both problems</span> using ordinary camera video, true angled floor maps, and clash-free phone booking.
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hdr">What BayPilot Aims To Do</div>
+      <div class="card-body">
+        <ul>
+          <li>Let admins tap <span class="b">4 corners around any parking spot</span> on a video frame (or auto-detect clear painted lines).</li>
+          <li>Spot and follow cars, bikes, buses, and trucks with <span class="b">steady IDs across frames</span> using YOLOv8n AI + ByteTrack.</li>
+          <li>Ignore passing aisle cars by checking <span class="b">where tires touch the floor</span>, car speed, and a 3-frame wait rule.</li>
+          <li>Prevent double-bookings completely (<span class="b">HTTP 409 clash alert</span>) and stay safe during offline camera drops.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. HOW SYSTEM CONNECTS & TOOLS/TEST VIDEOS -->
+  <div class="row-arch">
+    <div class="card">
+      <div class="card-hdr">How BayPilot Connects Everything</div>
+      <div class="arch-flow">
+        <div class="arch-node n-dark">
+          <div class="ntitle">Phone &amp; Web Apps</div>
+          <div class="nsub">Android Driver App<br/>+ 13-Tab Web Admin<br/>(USB Tunnel / Internet)</div>
+        </div>
+        <div class="arch-arrow">⇄</div>
+        <div class="arch-node n-slate">
+          <div class="ntitle">Central Server</div>
+          <div class="nsub">78 FastAPI Actions<br/>Login &amp; Clash Lock<br/>Live Phone Sync</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-node n-mint">
+          <div class="ntitle">AI Vision Brain</div>
+          <div class="nsub">YOLOv8n Car Finder<br/>+ ByteTrack IDs<br/>+ Tire Ground Check</div>
+        </div>
+        <div class="arch-arrow">→</div>
+        <div class="arch-stack">
+          <div class="arch-mini">🗄️ <span class="b">Main Parking Database</span><br/>SQLite (15 tables + safe write locks)</div>
+          <div class="arch-mini">🎞️ <span class="b">Safe Video Lab Storage</span><br/>Test clips stay separate from live bays</div>
+          <div class="arch-mini">🔒 <span class="b">Exhibition Safety Boundaries</span><br/>Boom gates simulated; real pay paused</div>
+        </div>
+      </div>
+      <div class="arch-caption">Exact 4-Corner Spot Shapes Stay Identical Across Video Replay, Admin Audit &amp; Customer Maps</div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">Tools Used &amp; Real Test Data</div>
+      <div class="card-body" style="font-size: 14.6px; line-height: 1.36;">
+        <p style="margin-bottom: 6px;"><span class="b">Built With:</span> Android (Kotlin &amp; Jetpack Compose), Web Admin (React 19), Backend (Python FastAPI + SQLite), and AI Vision (YOLOv8n, OpenCV, ByteTrack).</p>
+        <p style="margin-bottom: 4px;"><span class="b">Real Videos &amp; Sample Data Tested On:</span></p>
+        <ul>
+          <li><span class="b">Clean HD Video (720p):</span> Car enters, drives lane, parks cleanly.</li>
+          <li><span class="b">Real Low-Res CCTV (360p):</span> Crowded lot with multiple moving &amp; hidden cars (1,367 frames, 25 ground-truth vehicles).</li>
+          <li><span class="b">Clear Lot Photos:</span> 26 angled bays + 16 overhead bays tested.</li>
+          <li><span class="b">Sample Database:</span> 15 connected tables, 54 bays &amp; 28 bookings.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. HOW BAYPILOT WORKS STEP BY STEP -->
+  <div class="card">
+    <div class="card-hdr">How BayPilot Works — Step by Step</div>
+    <div class="algo-strip">
+      <div class="algo-step c1">
+        <div class="algo-hdr">1. Check Video</div>
+        <ul class="algo-list">
+          <li>Verifies uploaded MP4 safety cleanly</li>
+          <li>Fixes tilted or phone-rotated clips</li>
+          <li>Picks clear frames automatically</li>
+        </ul>
+      </div>
+      <div class="algo-arrow">➜</div>
+      <div class="algo-step c2">
+        <div class="algo-hdr">2. Draw / Find Bays</div>
+        <ul class="algo-list">
+          <li>Tap 4 corners per bay (any count)</li>
+          <li>Or auto-find clear painted lines</li>
+          <li>Blocked areas stay flagged yellow</li>
+        </ul>
+      </div>
+      <div class="algo-arrow">➜</div>
+      <div class="algo-step c3">
+        <div class="algo-hdr">3. Spot Vehicles</div>
+        <ul class="algo-list">
+          <li>Pretrained YOLOv8n runs on CPU</li>
+          <li>Recognizes cars, bikes, buses &amp; trucks</li>
+          <li>Cleans duplicate overlapping boxes</li>
+        </ul>
+      </div>
+      <div class="algo-arrow">➜</div>
+      <div class="algo-step c4">
+        <div class="algo-hdr">4. Follow &amp; Fix IDs</div>
+        <ul class="algo-list">
+          <li>ByteTrack keeps same car ID (T-1)</li>
+          <li>Manual box mode for blurry CCTV</li>
+          <li>Hybrid hides AI/manual duplicates</li>
+        </ul>
+      </div>
+      <div class="algo-arrow">➜</div>
+      <div class="algo-step c5">
+        <div class="algo-hdr">5. Confirm Parked</div>
+        <ul class="algo-list">
+          <li>Checks bottom tire footprint points</li>
+          <li>Ignores fast cars in driving lane</li>
+          <li>Turns bay Red after 3 steady frames</li>
+        </ul>
+      </div>
+      <div class="algo-arrow">➜</div>
+      <div class="algo-step c6">
+        <div class="algo-hdr">6. Book Safely</div>
+        <ul class="algo-list">
+          <li>Scores open spots (EV / walk distance)</li>
+          <li>Locks bay against double-booking</li>
+          <li>15-min grace exit + fair overstay fee</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. RESULTS: STATUS, BENCHMARKS & FULL REAL PICTURES -->
+  <div class="card">
+    <div class="card-hdr">What Works Today, Verified Accuracy &amp; Live Phone Screenshots</div>
+    <div class="card-body" style="padding: 10px 12px;">
+      <div class="row-res">
+        <div class="sub-box">
+          <div class="sub-hdr">Feature Readiness Status</div>
+          <table class="clean">
+            <thead><tr><th>System Part</th><th style="text-align:right;">Status</th></tr></thead>
+            <tbody>
+              <tr><td>Server &amp; 15-Table Database</td><td class="val-r">Working Live</td></tr>
+              <tr><td>Video Bay Discovery &amp; Replay</td><td class="val-r">Working Live</td></tr>
+              <tr><td>4-Corner 'New Map' &amp; Publish</td><td class="val-r">Working Live</td></tr>
+              <tr><td>Auto / Manual / Hybrid Monitor</td><td class="val-r">Working Live</td></tr>
+              <tr><td>Double-Booking Lock &amp; Billing</td><td class="val-r">Working Live</td></tr>
+              <tr><td>890 Automated Software Tests</td><td class="val-r">Verified</td></tr>
+              <tr><td>Boom Gates / Live CCTV / Real Pay</td><td class="val-warn">Simulated / Paused</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sub-box">
+          <div class="sub-hdr">Measured Accuracy &amp; Speed</div>
+          <table class="clean">
+            <thead><tr><th>Real Test Checked</th><th style="text-align:right;">Measured Score</th></tr></thead>
+            <tbody>
+              <tr><td>Clean HD Entry Video</td><td class="val-r">100% Accuracy</td></tr>
+              <tr><td>Auto Painted-Line Finder (Clear)</td><td class="val-r">100% (0.91–0.96 IoU)</td></tr>
+              <tr><td>360p Real CCTV Spot Precision</td><td class="val-r">88.57% / 96.27% Recall</td></tr>
+              <tr><td>360p CCTV ID &amp; Bay Match</td><td class="val-r">0.82 MOTA / 88.2% Bay</td></tr>
+              <tr><td>CPU Speed (360p / YOLO Only)</td><td class="val-r">5.71 / 12.07 FPS</td></tr>
+              <tr><td>AI + Android + Web Auto Tests</td><td class="val-r">492 / 492 Passed</td></tr>
+              <tr><td>Server Tests (292+183+17+397)</td><td class="val-r">889+1* (890 Alone)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sub-box">
+          <div class="sub-hdr">Real OnePlus 12R &amp; AI Vision Proof (Unedited)</div>
+          <div class="evidence-grid">
+            <div class="ev-item">
+              <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/acc_15_hybrid_9s.png" alt="Hybrid Video Monitor" />
+              <div class="ev-cap">OnePlus 12R:<br/>Live Video + BayMap Sync</div>
+            </div>
+            <div class="ev-item">
+              <img src="file:///C:/Users/prane/.gemini/antigravity/brain/ead1b075-8520-494f-a1af-f97ae6654de9/cine_08_mall_to_baymap_f4.png" alt="Customer Floor Map" />
+              <div class="ev-cap">OnePlus 12R:<br/>Customer Booking Map</div>
+            </div>
+            <div class="ev-item">
+              <img src="file:///C:/Users/prane/Downloads/Parksmart/ai/evaluation/results/tracking_association/gemini_sequence_storyboard.png" alt="Vehicle Entry Sequence" />
+              <div class="ev-cap">8-Frame Entry Proof:<br/>Passes Lane Safely -> Parks F-12</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. KEY PRINCIPLES, STANDOUT FEATURES & HONEST LIMITATIONS -->
+  <div class="row-3-eq">
+    <div class="card">
+      <div class="card-hdr">Smart Design Choices</div>
+      <div class="card-body">
+        <ul>
+          <li><span class="b">Same Map Everywhere:</span> Admin video bays and customer phone maps use exact shared proportions.</li>
+          <li><span class="b">Safe Fallback Colors:</span> Offline cameras (>60s) automatically lock unknown bays yellow so no one books blind.</li>
+          <li><span class="b">Draft Lab Safety:</span> Replaying old CCTV never changes live bays until an admin clicks Publish.</li>
+          <li><span class="b">Cheat-Proof Timer:</span> Uses device uptime clock + atomic database locks to prevent billing bugs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">Standout Features</div>
+      <div class="feat-grid">
+        <div class="feat-tile">
+          <div class="feat-ico">N×4</div>
+          <div class="feat-lbl">Unlimited<br/>4-Corner Map</div>
+        </div>
+        <div class="feat-tile">
+          <div class="feat-ico">ID</div>
+          <div class="feat-lbl">AI + Manual<br/>Hybrid Track</div>
+        </div>
+        <div class="feat-tile">
+          <div class="feat-ico">▶</div>
+          <div class="feat-lbl">Split Video +<br/>BayMap View</div>
+        </div>
+        <div class="feat-tile">
+          <div class="feat-ico">🔒</div>
+          <div class="feat-lbl">Double-Book<br/>Protection</div>
+        </div>
+        <div class="feat-tile">
+          <div class="feat-ico">₹/m</div>
+          <div class="feat-lbl">15m Grace &amp;<br/>Fair Fee Math</div>
+        </div>
+        <div class="feat-tile">
+          <div class="feat-ico">✓</div>
+          <div class="feat-lbl">13-Tab Web<br/>Audit Portal</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr">Honest Current Limitations</div>
+      <div class="card-body">
+        <ul>
+          <li><span class="b">Crowded CCTV Flicker:</span> Low-res (546×360) parked car overlap caused 17 brief false-full alerts.</li>
+          <li><span class="b">Laptop CPU Speed:</span> Without a GPU, full replay runs at 2.05–5.71 frames/sec.</li>
+          <li><span class="b">Simulated Hardware:</span> Real boom gates, live CCTV streams &amp; Razorpay payments are safely paused.</li>
+          <li><span class="b">Ticket Icon Only:</span> Android pass displays a stylish QR icon rather than a scannable barcode bitmap.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. CONCLUSION & FUTURE SCOPE -->
+  <div class="card">
+    <div class="card-hdr">Conclusion &amp; What We Would Upgrade Next</div>
+    <div class="card-body" style="text-align: center; font-size: 16px; line-height: 1.44; padding: 10px 26px;">
+      <span class="b">BayPilot</span> brings together AI car detection, unlimited 4-corner manual floor mapping, and clash-free phone reservations into one tested system—achieving <span class="b">100% accuracy</span> on clean test video and <span class="b">889/890 passing checks</span> across all four parts (890/890 alone), demonstrated live on a physical OnePlus 12R. <span class="b">Next upgrades</span> include GPU acceleration for real-time 30 FPS multi-camera CCTV, fine-tuning AI on angled parking lots, adding a live scannable barcode pass, and connecting real Razorpay checkout and boom gate relays.
+    </div>
+  </div>
+
+  <!-- 9. TEAM MEMBERS & PROJECT GUIDE -->
+  <div class="team-grid">
+    <div class="card">
+      <div class="card-hdr">Team Members</div>
+      <div class="card-body" style="padding: 8px 18px;">
+        <div class="team-row"><span>1. [STUDENT NAME 1]</span><span>[USN: 1MV24IS___]</span></div>
+        <div class="team-row"><span>2. [STUDENT NAME 2]</span><span>[USN: 1MV24IS___]</span></div>
+        <div class="team-row"><span>3. [STUDENT NAME 3]</span><span>[USN: 1MV24IS___]</span></div>
+        <div class="team-row"><span>4. [STUDENT NAME 4]</span><span>[USN: 1MV24IS___]</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hdr">Project Guide</div>
+      <div class="card-body guide-box">
+        <div>[Project Guide Name &amp; Designation]</div>
+        <div style="font-size: 14.5px; font-weight: 700; color: #168C89;">Dept. of Information Science &amp; Engineering, Sir MVIT</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

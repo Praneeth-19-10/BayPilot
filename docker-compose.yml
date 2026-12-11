@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: parksmart_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+      POSTGRES_DB: parksmart
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: parksmart_backend
+    restart: always
+    environment:
+      DATABASE_URL: postgresql://postgres:postgrespassword@db:5432/parksmart
+      SECRET_KEY: parksmart_super_secret_jwt_key_for_development_mode_only_change_in_prod_123456
+      AI_SERVICE_API_KEY: parksmart_ai_internal_token_secure_4982
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+  ai-service:
+    build:
+      context: .
+      dockerfile: ai/Dockerfile
+    container_name: parksmart_ai_vision
+    restart: always
+    environment:
+      BACKEND_URL: http://backend:8000
+      AI_API_KEY: parksmart_ai_internal_token_secure_4982
+    ports:
+      - "8001:8001"
+    depends_on:
+      - backend
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: parksmart_frontend
+    restart: always
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

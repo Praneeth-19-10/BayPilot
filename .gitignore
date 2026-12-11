@@ -1,0 +1,81 @@
+# Environment configuration (contains secrets)
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+venv/
+.venv/
+dist/
+build/
+
+# Node / Web Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/coverage/
+
+# AI / Vision artifacts
+yolov8n.pt
+yolov8*.pt
+ai/models/*.pt
+ai/models/*.onnx
+ai/latest_frame.jpg
+
+# AI Evaluation harness — generated results, XML dumps and video footage
+ai/evaluation/results/
+ai/evaluation/footage/*.mp4
+ai/evaluation/footage/**/*.mp4
+*.mp4
+*.avi
+*.mov
+
+# Admin video upload & space discovery isolated job/draft storage
+backend/storage/
+
+# Databases & backups (NEVER commit production DBs or backups)
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+backups/
+
+# Android build outputs, Gradle/Kotlin caches & binaries
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/app/release/
+android/local.properties
+*.apk
+*.aab
+
+# Logs, temporary ADB UI dumps & local scratch outputs
+*.log
+=
+ui_*.xml
+live_*.png
+screenshot_*.png
+p2e*.txt
+brain_scratch/
+BayPilot_OnePlus_12R_Acceptance_Report.pdf
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
